@@ -57,6 +57,7 @@ final class GalleryImagePostType {
             'auth_callback'     => [$this, 'meta_auth_callback'],
         ]);
 
+
         register_post_meta(
             'lahuta_gallery_image', 
             'image_created_date', [
@@ -73,6 +74,7 @@ final class GalleryImagePostType {
                 return current_user_can( 'edit_posts' );
             }
         ]);
+        
 
         register_post_meta(
             'lahuta_gallery_image',

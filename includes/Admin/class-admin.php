@@ -119,11 +119,21 @@ class LahutaAdmin {
                                 <?php echo __('Gallery', 'lahuta-plugin'); ?>
                             </button>
                         </li>
-                        <li class="nav-item lahuta-admin-nav__item" role="presentation">
+                         <li class="nav-item lahuta-admin-nav__item" role="presentation">
                             <button class="nav-link"
                                     id="development-tab"
                                     data-bs-toggle="tab"
                                     data-bs-target="#tab2"
+                                    type="button"
+                                    role="tab">
+                                <?php echo __('Events', 'lahuta-plugin'); ?>
+                            </button>
+                        </li>
+                        <li class="nav-item lahuta-admin-nav__item" role="presentation">
+                            <button class="nav-link"
+                                    id="development-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#tab3"
                                     type="button"
                                     role="tab">
                                 <?php echo __('Plugin Settings', 'lahuta-plugin'); ?>
@@ -133,17 +143,17 @@ class LahutaAdmin {
                             <button class="nav-link"
                                     id="artwork-tab"
                                     data-bs-toggle="tab"
-                                    data-bs-target="#tab3"
+                                    data-bs-target="#tab4"
                                     type="button"
                                     role="tab">
-                                About
+                                <?php echo __('About', 'lahuta-plugin');  ?>
                             </button>
                         </li>
                         <li class="nav-item lahuta-admin-nav__item" role="presentation">
                             <button class="nav-link"
                                     id="development-tab"
                                     data-bs-toggle="tab"
-                                    data-bs-target="#tab4"
+                                    data-bs-target="#tab5"
                                     type="button"
                                     role="tab">
                                 <?php echo __('Shop', 'lahuta-plugin'); ?>
@@ -159,8 +169,15 @@ class LahutaAdmin {
 
                         </div>
 
-                        <div class="tab-pane fade lahuta-admin-tabs__content"
+                         <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="tab2" role="tabpanel"
+                            aria-labelledby="artwork-tab">
+                            <h4>Artwork</h4>
+                            <p>Artists, painters, and illustrators.</p>
+                        </div>
+
+                        <div class="tab-pane fade lahuta-admin-tabs__content"
+                            id="tab3" role="tabpanel"
                             aria-labelledby="development-tab">
                             <!-- Gallery management starts here -->
                             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-plugin-settings.php'; ?>
@@ -168,17 +185,17 @@ class LahutaAdmin {
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"
-                            id="tab3" role="tabpanel"
-                            aria-labelledby="artwork-tab">
-                            <h4>Artwork</h4>
-                            <p>Artists, painters, and illustrators.</p>
+                            id="tab4" role="tabpanel"
+                            aria-labelledby="development-tab">
+                            <h4>About</h4>
+                            <p>About the plugin.</p>
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"
-                            id="tab3" role="tabpanel"
-                            aria-labelledby="artwork-tab">
-                            <h4>Artwork</h4>
-                            <p>Artists, painters, and illustrators.</p>
+                            id="tab5" role="tabpanel"
+                            aria-labelledby="development-tab">
+                            <h4>Shop</h4>
+                            <p>Manage your shop settings.</p>
                         </div>
                     </div>  
 

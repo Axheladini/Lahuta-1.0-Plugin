@@ -10,7 +10,9 @@ use LahutaRestAPI\Admin\LahutaPluginSettings;
 use LahutaRestAPI\PostTypes\GalleryPostType; // Added gallery post type
 use LahutaRestAPI\PostTypes\GalleryCategoryTaxonomy; // Added gallery category taxonomy
 use LahutaRestAPI\PostTypes\GalleryImagePostType;  // Added gallery image post type (single image details)
+use LahutaRestAPI\PostTypes\ArtistEvents; // Added artist events post type
 use LahutaRestAPI\REST\LahutaGalleriesWithImages; // Added REST API endpoint for galleries with images
+
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,6 +52,9 @@ final class Plugin {
     
         $gallery_image_post_type = new GalleryImagePostType();
         $gallery_image_post_type->register();
+
+        $artist_events_post_type = new ArtistEvents();
+        $artist_events_post_type->register();
       
     }
 }

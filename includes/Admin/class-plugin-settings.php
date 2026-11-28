@@ -421,6 +421,12 @@ final class LahutaPluginSettings {
                 'type'    => 'checkbox',
                 'default' => false,
             ),
+            'lahuta-artist-type' => array(
+                'label'   => __( 'Artist type', 'lahuta-plugin' ),
+                'type'    => 'select',
+                'default' => 'grid',
+                'options' => array( 'musician' => 'Musician', 'painter' => 'Painter', 'photographer' => 'Photographer', 'designer' => 'Designer', 'actor' => 'Actor/Actress', 'writer' => 'Writer / Author / Poet' , 'other' => 'Other creative professions'),
+            ),
             /* Sample additional fields for future use 
             'lahuta-gallery-description' => array(
                 'label'   => __( 'Allow gallery description', 'lahuta-plugin' ),
@@ -435,13 +441,8 @@ final class LahutaPluginSettings {
                 'type'       => 'text',
                 'default'    => '',
                 'attributes' => array( 'maxlength' => 100 ),
-            ),
-            'gallery-layout' => array(
-                'label'   => __( 'Gallery layout', 'lahuta-plugin' ),
-                'type'    => 'select',
-                'default' => 'grid',
-                'options' => array( 'grid' => 'Grid', 'list' => 'List' ),
             ),*/
+            
         );
     }
 
