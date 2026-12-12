@@ -1,11 +1,4 @@
 <div class="lahuta-plugin-settings container-fluid">
-    <div class="row">
-        <div class="col-12">
-            <h4><?php //esc_html_e( 'Plugin Settings', 'lahuta-plugin' ); ?></h4>
-            <p><?php esc_html_e( 'Manage general plugin settings.', 'lahuta-plugin' ); ?></p>
-        </div>
-    </div>
-
     <form id="lahuta-plugin-settings-form">
         <div class="row">
             <div class="col-12">

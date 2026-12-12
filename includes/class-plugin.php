@@ -6,6 +6,7 @@ namespace LahutaRestAPI;
 use LahutaRestAPI\Admin\LahutaAdmin;
 use LahutaRestAPI\Admin\GalleryCategoryAdmin;
 use LahutaRestAPI\Admin\AddNewGallery;
+use LahutaRestAPI\Admin\AddNewEvent;
 use LahutaRestAPI\Admin\LahutaPluginSettings;
 use LahutaRestAPI\PostTypes\GalleryPostType; // Added gallery post type
 use LahutaRestAPI\PostTypes\GalleryCategoryTaxonomy; // Added gallery category taxonomy
@@ -42,6 +43,9 @@ final class Plugin {
 
         $plugin_settings = new LahutaPluginSettings();
         $plugin_settings->register();
+
+        $add_new_event = new AddNewEvent();
+        $add_new_event->register();
 
         // Initialize other classes
         $gallery_post_type = new GalleryPostType();

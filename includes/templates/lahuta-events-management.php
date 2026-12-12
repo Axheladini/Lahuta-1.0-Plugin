@@ -1,9 +1,15 @@
 
+<?php
+
+use LahutaRestAPI\Admin\LahutaPluginSettings;
+
+defined( 'ABSPATH' ) || exit;
+?>
 <div class="lahuta-gallery">
     <div class="lahuta-gallery__menu">
         <div
         class="nav nav-pills flex-column"
-        id="settings-tabs"
+        id="lahuta-event-tabs"
         role="tablist"
         aria-orientation="vertical"
         >
@@ -11,7 +17,7 @@
 
             <button
                 class="nav-link active"
-                id="add-gallery-tab"
+                id="lahuta-manage-events-tab"
                 data-bs-toggle="pill"
                 data-bs-target="#events-management"
                 type="button"
@@ -19,7 +25,7 @@
                 aria-controls="events-management"
                 aria-selected="true"
             >
-            <?php echo __('Manage Events', 'lahuta-plugin'); ?>
+            <?php esc_html_e( 'Manage Events', 'lahuta-plugin' ); ?>
             </button>
 
             <button
@@ -32,7 +38,7 @@
                 aria-controls="events-settings"
                 aria-selected="false"
             >
-            <?php echo __('Events Settings', 'lahuta-plugin'); ?>
+            <?php esc_html_e( 'Event Settings', 'lahuta-plugin' ); ?>
             </button>
         </div>
     </div>
@@ -42,13 +48,11 @@
             class="tab-pane fade show active lahuta-gallery__pane"
             id="events-management"
             role="tabpanel"
-            aria-labelledby="add-gallery-tab"
+            aria-labelledby="lahuta-manage-events-tab"
             tabindex="0"
             >
-             <h4 class="lahuta-h4"><?php echo __('Events Management', 'lahuta-plugin'); ?></h4>
-            <!-- Include the add gallery template --> 
-             <?php //include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-gallery-add-new.php'; ?>
-            <!-- Gallery structure ENDS here -->
+            <h4 class="lahuta-h4"><?php esc_html_e( 'Events Management', 'lahuta-plugin' ); ?></h4>
+            <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-events-add-new.php'; ?>
         </div>
 
         <div
@@ -58,11 +62,27 @@
             aria-labelledby="events-settings-tab"
             tabindex="0"
             >
-            <h4 class="lahuta-h4"><?php echo __('Manage your events settings.', 'lahuta-plugin'); ?></h4>
-
-            <!-- Include the events settings template --> 
-            <?php //include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-events-settings.php'; ?>
-            <!-- Events structure ENDS here -->
+            <div class="lahuta-plugin-settings container-fluid">
+                <form id="lahuta-event-settings-form">
+                    <input type="hidden" name="settings_section" value="<?php echo esc_attr( LahutaPluginSettings::EVENT_SECTION ); ?>">
+                    <div class="row">
+                        <div class="col-12">
+                            <?php
+                             $settings = new LahutaPluginSettings();
+                             $settings->render_settings_section( LahutaPluginSettings::EVENT_SECTION );
+                            ?>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mt-3">
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-success"><?php esc_html_e( 'Save Settings', 'lahuta-plugin' ); ?></button>
+                        </div>
+                        <div class="col">
+                            <div id="lahuta-event-settings-message" class="alert d-none mb-0" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

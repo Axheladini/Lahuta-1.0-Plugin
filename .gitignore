@@ -1,3 +1,13 @@
 node_modules/*
 admin/*
+!admin/src/
+admin/src/*
+!admin/src/js/
+admin/src/js/*
+!admin/src/js/lahuta-evnets.js
+!admin/src/js/lahuta-gallery-upload.js
+!admin/src/scss/
+admin/src/scss/*
+!admin/src/scss/admin.scss
+!admin/src/scss/_variables.scss
 /vendor/

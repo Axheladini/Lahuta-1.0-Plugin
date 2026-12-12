@@ -32,6 +32,7 @@ $files = array(
   'includes/Admin/class-plugin-settings.php',
   'includes/Admin/class-gallery-category-admin.php',
   'includes/Admin/class-add-new-gallery.php',
+  'includes/Admin/class-add-new-event.php',
   'includes/PostTypes/class-gallery-post-type.php',
   'includes/PostTypes/class-gallery-category-taxonomy.php',
   'includes/PostTypes/class-gallery-image-post-type.php',

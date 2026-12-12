@@ -44,6 +44,7 @@ final class LahutaGalleriesWithImages {
             array(
                 'post_type'      => self::GALLERY_POST_TYPE,
                 'post_status'    => 'publish',
+                'has_password'   => false,
                 'posts_per_page' => -1,
                 'orderby'        => 'date',
                 'order'          => 'DESC',
@@ -66,6 +67,7 @@ final class LahutaGalleriesWithImages {
             array(
                 'post_type'      => self::IMAGE_POST_TYPE,
                 'post_status'    => 'publish',
+                'has_password'   => false,
                 'posts_per_page' => -1,
                 'meta_query'     => array(
                     array(
