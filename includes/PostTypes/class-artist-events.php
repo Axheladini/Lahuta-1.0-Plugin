@@ -21,44 +21,64 @@ final class ArtistEvents {
        
     }
 
+    /* Register the custom post type for events */
     public function register_post_type(): void {
+
+        $labels = array(
+            'name'               => __( 'Events', 'lahuta-rest-api' ),
+            'singular_name'      => __( 'Event', 'lahuta-rest-api' ),
+            'add_new_item'       => __( 'Add New Event', 'lahuta-rest-api' ),
+            'edit_item'          => __( 'Edit Event', 'lahuta-rest-api' ),
+            'new_item'           => __( 'New Event', 'lahuta-rest-api' ),
+            'view_item'          => __( 'View Event', 'lahuta-rest-api' ),
+            'search_items'       => __( 'Search Events', 'lahuta-rest-api' ),
+            'not_found'          => __( 'No events found', 'lahuta-rest-api' ),
+            'menu_name'          => __( 'Events', 'lahuta-rest-api' ),
+        );
 
         register_post_type(
             'lahuta_events',
             array(
-                'labels' => array(
-                    'name'          => __( 'Lahuta Events', 'lahuta-rest-api' ),
-                    'singular_name' => __( 'Lahuta Event', 'lahuta-rest-api' ),
-                    'add_new_item'  => __( 'Add New Event', 'lahuta-rest-api' ),
-                    'edit_item'     => __( 'Edit Event', 'lahuta-rest-api' ),
+                'labels'          => $labels,
+                'public'          => true,
+                'show_ui'         => true,
+                'show_in_rest'    => true,
+                'rest_base'       => 'events',
+                'has_archive'     => true,
+                'rewrite'         => array(
+                    'slug' => 'events',
                 ),
-                'public'       => true,
-                'show_ui'      => true,
-                'show_in_rest' => true,
-                'supports'     => array(
+                'menu_icon'       => 'dashicons-star-half',
+                'supports'        => array(
                     'title',
                     'editor',
-                    'thumbnail',
-                    'page-attributes',
+                    'excerpt',
+                    'author',
+                    'revisions',
                     'custom-fields',
-                ),
+                )
             )
         );
     }
+   
 
-    /* Register the custom meta field for gallery ID */
+    /* Register the custom meta field for events */
+
+    /*REGISTER ESENTIAL META FIELDS FOR EVENTS*/
     public function register_meta(): void {
 
         register_post_meta(
-            'lahuta_events', 
-            'gallery_id_custom', [
-            'type'              => 'integer',
-            'single'            => true,
-            'show_in_rest'      => true,
-            'sanitize_callback' => 'absint',
-            'auth_callback'     => [$this, 'meta_auth_callback'],
-        ]);
-     
+            'lahuta_events',
+            'lahuta_event_category',
+            array(
+                'type'              => 'string',
+                'single'            => true,
+                'show_in_rest'      => true,
+                'sanitize_callback' => 'sanitize_text_field',
+                'auth_callback'     => array( $this, 'meta_auth_callback' ),
+            )
+        );
+
         register_post_meta(
             'lahuta_events', 
             'event_date', [
@@ -77,6 +97,18 @@ final class ArtistEvents {
         ]);
 
         register_post_meta(
+            'lahuta_events',
+            'start_time',
+            array(
+                'type'              => 'string',
+                'single'            => true,
+                'show_in_rest'      => true,
+                'sanitize_callback' => array( $this, 'sanitize_event_time' ),
+                'auth_callback'     => array( $this, 'meta_auth_callback' ),
+            )
+        );
+
+        register_post_meta(
             'lahuta_events', 
             'ende_date', [
             'type'              => 'string',
@@ -92,6 +124,18 @@ final class ArtistEvents {
                 return current_user_can( 'edit_posts' );
             }
         ]);
+
+        register_post_meta(
+            'lahuta_events',
+            'end_time',
+            array(
+                'type'              => 'string',
+                'single'            => true,
+                'show_in_rest'      => true,
+                'sanitize_callback' => array( $this, 'sanitize_event_time' ),
+                'auth_callback'     => array( $this, 'meta_auth_callback' ),
+            )
+        );
 
         register_post_meta(
             'lahuta_events', 
@@ -343,6 +387,17 @@ final class ArtistEvents {
         $caps
     ) {
         return user_can($user_id, 'edit_post', $post_id);
+    }
+
+    public function sanitize_event_time( $value ): string {
+
+        if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
+            return '';
+        }
+
+        $value = trim( (string) $value );
+
+        return preg_match( '/^(?:[01]\d|2[0-3]):[0-5]\d$/', $value ) ? $value : '';
     }
 
 }

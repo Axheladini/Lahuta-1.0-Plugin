@@ -172,16 +172,17 @@ class LahutaAdmin {
                          <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="tab2" role="tabpanel"
                             aria-labelledby="artwork-tab">
-                            <h4>Artwork</h4>
-                            <p>Artists, painters, and illustrators.</p>
+                            <!-- Gallery events starts here -->
+                            <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-events-management.php'; ?>
+                             <!-- Gallery events ENDS here -->
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="tab3" role="tabpanel"
                             aria-labelledby="development-tab">
-                            <!-- Gallery management starts here -->
+                            <!-- Gallery settings starts here -->
                             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-plugin-settings.php'; ?>
-                             <!-- Gallery management ENDS here -->
+                             <!-- Gallery settings ENDS here -->
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"

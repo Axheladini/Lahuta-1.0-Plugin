@@ -1,15 +1,18 @@
 <div class="lahuta-plugin-settings container-fluid">
     <div class="row">
         <div class="col-12">
-            <h4><?php esc_html_e( 'Plugin Settings', 'lahuta-plugin' ); ?></h4>
-            <p><?php esc_html_e( 'Manage the settings for the Lahuta plugin.', 'lahuta-plugin' ); ?></p>
+            <h4><?php //esc_html_e( 'Plugin Settings', 'lahuta-plugin' ); ?></h4>
+            <p><?php esc_html_e( 'Manage general plugin settings.', 'lahuta-plugin' ); ?></p>
         </div>
     </div>
 
     <form id="lahuta-plugin-settings-form">
         <div class="row">
             <div class="col-12">
-                <?php do_settings_sections( \LahutaRestAPI\Admin\LahutaPluginSettings::SETTINGS_PAGE ); ?>
+                <?php
+                  $settings = new \LahutaRestAPI\Admin\LahutaPluginSettings();
+                  $settings->render_settings_section( 'lahuta_gallery_settings' );
+                ?>
             </div>
         </div>
 
