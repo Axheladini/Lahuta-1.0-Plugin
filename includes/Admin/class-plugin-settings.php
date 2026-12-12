@@ -2,11 +2,15 @@
 
 namespace LahutaRestAPI\Admin;
 
+use LahutaRestAPI\PostTypes\ArtistEvents;
+
 defined( 'ABSPATH' ) || exit;
 
 final class LahutaPluginSettings {
 
     public const SETTINGS_PAGE = 'lahuta-plugin-settings';
+    public const GALLERY_SECTION = 'lahuta_gallery_settings';
+    public const EVENT_SECTION = 'lahuta_event_settings';
 
     private const OPTION_GROUP = 'lahuta_plugin_settings_group';
     private const OPTION_NAME = 'lahuta_plugin_settings';
@@ -119,8 +123,8 @@ final class LahutaPluginSettings {
 
         $field_id = $args['field_id'];
         $field    = $this->get_fields()[ $field_id ];
-        $options  = get_option( self::OPTION_NAME, array() );
-        $value    = is_array( $options ) && array_key_exists( $field_id, $options )
+        $options  = self::get_saved_options();
+        $value    = array_key_exists( $field_id, $options )
             ? $options[ $field_id ]
             : $field['default'];
         $name     = self::OPTION_NAME . '[' . $field_id . ']';
@@ -206,16 +210,20 @@ final class LahutaPluginSettings {
 
     public function render_settings_section( string $section_id ): void {
 
-        $sections = $this->get_sections();
-        if ( ! isset( $sections[ $section_id ] ) ) {
+        $section = $this->get_sections()[ $section_id ] ?? null;
+        if ( null === $section ) {
             return;
         }
 
         printf(
             '<section class="lahuta-settings-section lahuta-settings-section-%1$s"><h5>%2$s</h5>',
             esc_attr( sanitize_html_class( $section_id ) ),
-            esc_html( $sections[ $section_id ]['title'] )
+            esc_html( $section['title'] )
         );
+
+        if ( ! empty( $section['description'] ) ) {
+            printf( '<p class="lahuta-settings-section-description">%s</p>', esc_html( $section['description'] ) );
+        }
 
         foreach ( $this->get_fields() as $field_id => $field ) {
             if ( $section_id !== $field['section'] ) {
@@ -415,6 +423,10 @@ final class LahutaPluginSettings {
 
     public function ajax_save_settings(): void {
 
+        if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+            wp_send_json_error( array( 'message' => __( 'This action requires a POST request.', 'lahuta-plugin' ) ), 405 );
+        }
+
         check_ajax_referer( self::NONCE_ACTION, 'nonce' );
 
         if ( ! current_user_can( 'manage_options' ) ) {
@@ -431,19 +443,33 @@ final class LahutaPluginSettings {
             );
         }
 
-        update_option(
-            self::OPTION_NAME,
-            wp_unslash( $_POST[ self::OPTION_NAME ] )
+        $section_id = $_POST['settings_section'] ?? self::GALLERY_SECTION;
+        if ( ! is_string( $section_id ) || ! isset( $this->get_sections()[ $section_id ] ) ) {
+            wp_send_json_error( array( 'message' => __( 'Unknown settings section.', 'lahuta-plugin' ) ), 400 );
+        }
+
+        $fields = array_filter(
+            $this->get_fields(),
+            static function ( array $field ) use ( $section_id ): bool {
+                return $section_id === $field['section'];
+            }
         );
+        $submitted = array_intersect_key( wp_unslash( $_POST[ self::OPTION_NAME ] ), $fields );
+        update_option( self::OPTION_NAME, array_replace( self::get_saved_options(), $submitted ) );
 
         wp_send_json_success(
             array( 'message' => __( 'Settings saved', 'lahuta-plugin' ) )
         );
     }
 
+    public static function get_saved_options(): array {
+        $options = get_option( self::OPTION_NAME, array() );
+        return is_array( $options ) ? $options : array();
+    }
+
     private function get_fields(): array {
 
-        return array(
+        $fields = array(
             'lahuta-gallery-date-created' => array(
                 'label'   => __( 'Allow gallery date created', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
@@ -459,9 +485,17 @@ final class LahutaPluginSettings {
             'lahuta-artist-type' => array(
                 'label'   => __( 'Artist type', 'lahuta-plugin' ),
                 'type'    => 'select',
-                'default' => 'grid',
+                'default' => 'other',
                 'section' => 'lahuta_gallery_settings',
-                'options' => array( 'other' => 'Other creative professions','musician' => 'Musician', 'painter' => 'Painter', 'photographer' => 'Photographer', 'designer' => 'Designer', 'actor' => 'Actor/Actress', 'writer' => 'Writer / Author / Poet'),
+                'options' => array(
+                    'other'        => __( 'Other creative professions', 'lahuta-plugin' ),
+                    'musician'     => __( 'Musician', 'lahuta-plugin' ),
+                    'painter'      => __( 'Painter', 'lahuta-plugin' ),
+                    'photographer' => __( 'Photographer', 'lahuta-plugin' ),
+                    'designer'     => __( 'Designer', 'lahuta-plugin' ),
+                    'actor'        => __( 'Actor / Actress', 'lahuta-plugin' ),
+                    'writer'       => __( 'Writer / Author / Poet', 'lahuta-plugin' ),
+                ),
             ),
             /* Sample additional fields for future use 
             'lahuta-gallery-description' => array(
@@ -480,6 +514,17 @@ final class LahutaPluginSettings {
             ),*/
             
         );
+
+        foreach ( ArtistEvents::configurable_fields() as $key => $field ) {
+            $fields[ $key ] = array(
+                'label'   => $field['label'],
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::EVENT_SECTION,
+            );
+        }
+
+        return $fields;
     }
 
     private function get_sections(): array {
@@ -487,9 +532,11 @@ final class LahutaPluginSettings {
         return array(
             'lahuta_gallery_settings' => array(
                 'title' => __( 'Gallery Settings', 'lahuta-plugin' ),
+                'description' => __( 'Manage general plugin settings.', 'lahuta-plugin' ),
             ),
             'lahuta_event_settings' => array(
                 'title' => __( 'Event Settings', 'lahuta-plugin' ),
+                'description' => __( 'Choose which fields appear when users add or edit an event.', 'lahuta-plugin' ),
             ),
         );
     }

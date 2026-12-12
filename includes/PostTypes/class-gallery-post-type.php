@@ -72,7 +72,10 @@ final class GalleryPostType {
             'type'              => 'integer',
             'single'            => true,
             'show_in_rest'      => true,
-            'sanitize_callback' => 'absint',
+            'sanitize_callback' => static function ( $value ): int {
+                $id = is_int( $value ) || is_string( $value ) ? filter_var( $value, FILTER_VALIDATE_INT ) : false;
+                return $id > 0 && term_exists( $id, 'lahuta_gallery_category' ) ? $id : 0;
+            },
             'auth_callback'     => [$this, 'meta_auth_callback'],
         ]);
 
@@ -83,16 +86,11 @@ final class GalleryPostType {
             'type'              => 'string',
             'single'            => true,
             'show_in_rest'      => true,
-            'sanitize_callback' => function( $value ) {
-
-            
-                $date = \DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $value );
-                return $date && $date->format( 'Y-m-d' ) === $value ? $value : '';
-
+            'sanitize_callback' => static function ( $value ): string {
+                return is_string( $value ) && preg_match( '/\A(\d{4})-(\d{2})-(\d{2})\z/', $value, $parts )
+                    && checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ? $value : '';
             },
-            'auth_callback'     => function(){
-                return current_user_can( 'edit_posts' );
-            }
+            'auth_callback'     => array( $this, 'meta_auth_callback' ),
         ]);
 
 

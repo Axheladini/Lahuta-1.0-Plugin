@@ -35,7 +35,7 @@
         <div class="col-md-5 lahuta-form-holder">
             <div class="card mb-6 lahuta-card">
                 <h4 class="lahuta-h4" id="lahuta-gallery-form-title"><?php esc_html_e( 'Add new gallery', 'lahuta-rest-api' ); ?></h4>
-                <form id="lahuta-gallery-add-new-form" class="lahuta-form" novalidate>
+                <form id="lahuta-gallery-add-new-form" class="lahuta-form lahuta-form--content" novalidate>
                     <input type="hidden" id="galleryId" value="">
                     <div id="lahuta-gallery-message" class="alert d-none" role="alert"></div>
                     <div class="form-group">
@@ -46,10 +46,23 @@
                         </small>
                     </div>
                     <div class="form-group">
-                        <label for="galleryDescription" class="lahuta-form__label"><?php esc_html_e( 'Gallery Description', 'lahuta-rest-api' ); ?></label>
-                        <textarea name="galleryDescription" id="galleryDescription" class="form-control lahuta-form__input" aria-describedby="galleryDescriptionError"></textarea>
+                        <label for="lahutaGalleryDescription" class="lahuta-form__label"><?php esc_html_e( 'Gallery Description', 'lahuta-rest-api' ); ?></label>
+                        <div class="lahuta-form__editor">
+                            <?php
+                            wp_editor(
+                                '',
+                                'lahutaGalleryDescription',
+                                array(
+                                    'textarea_name' => 'galleryDescription',
+                                    'textarea_rows' => 6,
+                                    'editor_class'  => 'form-control lahuta-form__input',
+                                    'media_buttons' => false,
+                                )
+                            );
+                            ?>
+                        </div>
                         <small id="galleryDescriptionError" class="form-text text-muted lahuta-form__error">
-                            <?php esc_html_e( 'Gallery description is required and must be between 5 and 500 characters.', 'lahuta-rest-api' ); ?>
+                            <?php esc_html_e( 'Gallery description is required and must be up to 500 characters.', 'lahuta-rest-api' ); ?>
                         </small>
                     </div>
                     <div class="form-group">
@@ -94,7 +107,7 @@
                             <div id="lahuta-gallery-images-list" class="lahuta-gallery-images__list mt-3"></div>
                         </div>
                     </div>
-                    <div class="form-group pt-4">
+                    <div class="form-group">
                         <button type="submit" class="btn btn-primary lahuta-form__input lahuta-form__input--submit d-none" id="lahuta-gallery-submit" hidden>
                             <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
                             <span class="lahuta-gallery-submit__label"><?php esc_html_e( 'Add Gallery', 'lahuta-rest-api' ); ?></span>

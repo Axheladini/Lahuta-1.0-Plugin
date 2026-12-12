@@ -121,7 +121,7 @@ class LahutaAdmin {
                         </li>
                          <li class="nav-item lahuta-admin-nav__item" role="presentation">
                             <button class="nav-link"
-                                    id="development-tab"
+                                    id="lahuta-events-tab"
                                     data-bs-toggle="tab"
                                     data-bs-target="#tab2"
                                     type="button"
@@ -151,6 +151,18 @@ class LahutaAdmin {
                         </li>
                         <li class="nav-item lahuta-admin-nav__item" role="presentation">
                             <button class="nav-link"
+                                    id="lahuta-contact-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#lahuta-contact-panel"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="lahuta-contact-panel"
+                                    aria-selected="false">
+                                <?php esc_html_e( 'Contact', 'lahuta-plugin' ); ?>
+                            </button>
+                        </li>
+                        <li class="nav-item lahuta-admin-nav__item" role="presentation">
+                            <button class="nav-link"
                                     id="development-tab"
                                     data-bs-toggle="tab"
                                     data-bs-target="#tab5"
@@ -171,7 +183,7 @@ class LahutaAdmin {
 
                          <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="tab2" role="tabpanel"
-                            aria-labelledby="artwork-tab">
+                            aria-labelledby="lahuta-events-tab">
                             <!-- Gallery events starts here -->
                             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-events-management.php'; ?>
                              <!-- Gallery events ENDS here -->
@@ -190,6 +202,13 @@ class LahutaAdmin {
                             aria-labelledby="development-tab">
                             <h4>About</h4>
                             <p>About the plugin.</p>
+                        </div>
+
+                        <div class="tab-pane fade lahuta-admin-tabs__content"
+                            id="lahuta-contact-panel" role="tabpanel"
+                            aria-labelledby="lahuta-contact-tab">
+                            <h4><?php esc_html_e( 'Contact', 'lahuta-plugin' ); ?></h4>
+                            <p><?php esc_html_e( 'Contact information.', 'lahuta-plugin' ); ?></p>
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"
