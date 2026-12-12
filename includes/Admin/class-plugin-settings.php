@@ -10,7 +10,6 @@ final class LahutaPluginSettings {
 
     private const OPTION_GROUP = 'lahuta_plugin_settings_group';
     private const OPTION_NAME = 'lahuta_plugin_settings';
-    private const SETTINGS_SECTION = 'lahuta_plugin_settings_section';
     private const NONCE_ACTION = 'lahuta_plugin_settings_nonce';
     private const AJAX_ACTION = 'lahuta_save_plugin_settings';
     private const INPUT_TYPES = array(
@@ -70,12 +69,14 @@ final class LahutaPluginSettings {
             )
         );
 
-        add_settings_section(
-            self::SETTINGS_SECTION,
-            '',
-            '__return_false',
-            self::SETTINGS_PAGE
-        );
+        foreach ( $this->get_sections() as $section_id => $section ) {
+            add_settings_section(
+                $section_id,
+                $section['title'],
+                '__return_false',
+                self::SETTINGS_PAGE
+            );
+        }
 
         foreach ( $this->get_fields() as $field_id => $field ) {
             add_settings_field(
@@ -83,7 +84,7 @@ final class LahutaPluginSettings {
                 $field['label'],
                 array( $this, 'render_field' ),
                 self::SETTINGS_PAGE,
-                self::SETTINGS_SECTION,
+                $field['section'],
                 array(
                     'label_for' => $field_id,
                     'field_id'  => $field_id,
@@ -201,6 +202,38 @@ final class LahutaPluginSettings {
             esc_attr( is_scalar( $value ) ? (string) $value : '' ),
             $this->render_field_attributes( $field )
         );
+    }
+
+    public function render_settings_section( string $section_id ): void {
+
+        $sections = $this->get_sections();
+        if ( ! isset( $sections[ $section_id ] ) ) {
+            return;
+        }
+
+        printf(
+            '<section class="lahuta-settings-section lahuta-settings-section-%1$s"><h5>%2$s</h5>',
+            esc_attr( sanitize_html_class( $section_id ) ),
+            esc_html( $sections[ $section_id ]['title'] )
+        );
+
+        foreach ( $this->get_fields() as $field_id => $field ) {
+            if ( $section_id !== $field['section'] ) {
+                continue;
+            }
+
+            printf(
+                '<div class="lahuta-setting-row lahuta-setting-row-%1$s"><div class="lahuta-setting-label"><label for="%2$s">%3$s</label></div><div class="lahuta-setting-control">',
+                esc_attr( sanitize_html_class( $field_id ) ),
+                esc_attr( $field_id ),
+                esc_html( $field['label'] )
+            );
+
+            $this->render_field( array( 'field_id' => $field_id ) );
+            echo '</div></div>';
+        }
+
+        echo '</section>';
     }
 
     public function sanitize_options( $input ): array {
@@ -415,17 +448,20 @@ final class LahutaPluginSettings {
                 'label'   => __( 'Allow gallery date created', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
                 'default' => false,
+                'section' => 'lahuta_gallery_settings',
             ),
             'lahuta-image-date-created' => array(
                 'label'   => __( 'Allow image date created', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
                 'default' => false,
+                'section' => 'lahuta_gallery_settings',
             ),
             'lahuta-artist-type' => array(
                 'label'   => __( 'Artist type', 'lahuta-plugin' ),
                 'type'    => 'select',
                 'default' => 'grid',
-                'options' => array( 'musician' => 'Musician', 'painter' => 'Painter', 'photographer' => 'Photographer', 'designer' => 'Designer', 'actor' => 'Actor/Actress', 'writer' => 'Writer / Author / Poet' , 'other' => 'Other creative professions'),
+                'section' => 'lahuta_gallery_settings',
+                'options' => array( 'other' => 'Other creative professions','musician' => 'Musician', 'painter' => 'Painter', 'photographer' => 'Photographer', 'designer' => 'Designer', 'actor' => 'Actor/Actress', 'writer' => 'Writer / Author / Poet'),
             ),
             /* Sample additional fields for future use 
             'lahuta-gallery-description' => array(
@@ -443,6 +479,18 @@ final class LahutaPluginSettings {
                 'attributes' => array( 'maxlength' => 100 ),
             ),*/
             
+        );
+    }
+
+    private function get_sections(): array {
+
+        return array(
+            'lahuta_gallery_settings' => array(
+                'title' => __( 'Gallery Settings', 'lahuta-plugin' ),
+            ),
+            'lahuta_event_settings' => array(
+                'title' => __( 'Event Settings', 'lahuta-plugin' ),
+            ),
         );
     }
 
