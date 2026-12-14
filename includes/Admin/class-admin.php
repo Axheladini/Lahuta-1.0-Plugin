@@ -17,8 +17,8 @@ class LahutaAdmin {
 
     public function add_admin_page() {
         add_menu_page(
-            'Lahuta SPA',              // Page title
-            'Lahuta SPA',              // Menu title
+            'Lahuta Creatives',              // Page title
+            'Lahuta Creatives',              // Menu title
             'manage_options',         // Capability
             'lahuta-admin',              // Menu slug
              array( $this, 'render_lahuta_admin_page' ), // Callback
