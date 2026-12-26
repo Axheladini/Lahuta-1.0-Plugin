@@ -41,6 +41,7 @@ final class GalleryPostType {
                 'labels'          => $labels,
                 'public'          => true,
                 'show_ui'         => true,
+                'show_in_menu' => 'lahuta-admin',
                 'show_in_rest'    => true,
                 'rest_base'       => 'galleries',
                 'has_archive'     => true,

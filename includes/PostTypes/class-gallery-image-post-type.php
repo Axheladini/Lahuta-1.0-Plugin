@@ -36,6 +36,7 @@ final class GalleryImagePostType {
                 'public'       => true,
                 'show_ui'      => true,
                 'show_in_rest' => true,
+                'show_in_menu' => 'lahuta-admin',
                 'supports'     => array(
                     'title',
                     'editor',

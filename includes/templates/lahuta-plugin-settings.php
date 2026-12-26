@@ -1,6 +1,7 @@
 <div class="lahuta-plugin-settings container-fluid">
     <form id="lahuta-plugin-settings-form">
-        <input type="hidden" name="settings_section" value="<?php echo esc_attr( \LahutaRestAPI\Admin\LahutaPluginSettings::PLUGIN_SETTINGS_SECTION ); ?>">
+        <input type="hidden" name="settings_section" 
+                value="<?php echo esc_attr( \LahutaRestAPI\Admin\LahutaPluginSettings::PLUGIN_SETTINGS_SECTION ); ?>">
         <div class="row">
             <div class="col-12">
                 <?php

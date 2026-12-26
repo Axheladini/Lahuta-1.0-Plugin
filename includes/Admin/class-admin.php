@@ -16,20 +16,32 @@ class LahutaAdmin {
     }
 
     public function add_admin_page() {
-        add_menu_page(
-            'Lahuta Creatives',              // Page title
-            'Lahuta Creatives',              // Menu title
-            'manage_options',         // Capability
-            'lahuta-admin',              // Menu slug
-             array( $this, 'render_lahuta_admin_page' ), // Callback
-            'dashicons-admin-generic', // Icon
-            25                        // Position
+        
+       add_menu_page(
+            'Lahuta Creatives',                           // Page title
+            'Lahuta Creatives',                           // Menu title
+            'manage_options',                             // Capability
+            'lahuta-admin',                               // Menu slug
+             array( $this, 'render_lahuta_admin_page' ),  // Callback
+            'dashicons-admin-generic',                    // Icon
+            25                                            // Position
+        );
+
+        add_submenu_page(
+            'lahuta-admin',                                 // Parent slug
+            'Admin page',                                   // Page title
+            'Admin page',                                   // Menu title
+            'manage_options',                               // Capability
+            'lahuta-admin',                                 // Same slug as parent
+            '',                                             // We need this because the next zero needs to be on six parameter
+            0                                               // First submenu position
         );
     }
 
 
     public function lahuta_enqueue_admin_assets( $hook ) {
-        if ( 'toplevel_page_lahuta-admin' !== $hook ) {
+        
+       if ( 'toplevel_page_lahuta-admin' !== $hook ) {
             return;
         }
 
@@ -93,7 +105,8 @@ class LahutaAdmin {
     }
 
     public function render_lahuta_admin_page() {
-        $gallery_categories = GalleryCategoryAdmin::get_categories_data();
+       
+       $gallery_categories = GalleryCategoryAdmin::get_categories_data();
         $gallery_category_load_error = '';
 
         if ( is_wp_error( $gallery_categories ) ) {
@@ -207,30 +220,9 @@ class LahutaAdmin {
                         <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="lahuta-contact-panel" role="tabpanel"
                             aria-labelledby="lahuta-contact-tab">
-                            <h4><?php esc_html_e( 'Contact', 'lahuta-plugin' ); ?></h4>
-                            <div class="lahuta-plugin-settings container-fluid">
-                                <form id="lahuta-contact-settings-form">
-                                    <input type="hidden" name="settings_section" value="<?php echo esc_attr( LahutaPluginSettings::CONTACT_SECTION ); ?>">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <?php
-                                            $settings = new LahutaPluginSettings();
-                                            $settings->render_settings_section( LahutaPluginSettings::CONTACT_SECTION );
-                                            ?>
-                                        </div>
-                                    </div>
-                                    <div class="row align-items-center mt-3">
-                                        <div class="col-auto">
-                                            <button type="submit" class="btn btn-success">
-                                                <?php esc_html_e( 'Save Contact Settings', 'lahuta-plugin' ); ?>
-                                            </button>
-                                        </div>
-                                        <div class="col">
-                                            <div id="lahuta-contact-settings-message" class="alert d-none mb-0" role="status" aria-live="polite"></div>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
+                            <!-- Cpntact page -->
+                            <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-contact-page.php'; ?>
+                            <!-- COntact page ends here -->
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"
