@@ -16,6 +16,7 @@ class LahutaAdmin {
     }
 
     public function add_admin_page() {
+<<<<<<< HEAD
         add_menu_page(
             'Lahuta Events',              // Page title
             'Lahuta Events',              // Menu title
@@ -24,12 +25,34 @@ class LahutaAdmin {
              array( $this, 'render_lahuta_admin_page' ), // Callback
             'dashicons-admin-generic', // Icon
             25                        // Position
+=======
+        
+       add_menu_page(
+            'Lahuta Creatives',                           // Page title
+            'Lahuta Creatives',                           // Menu title
+            'manage_options',                             // Capability
+            'lahuta-admin',                               // Menu slug
+             array( $this, 'render_lahuta_admin_page' ),  // Callback
+            'dashicons-admin-generic',                    // Icon
+            25                                            // Position
+        );
+
+        add_submenu_page(
+            'lahuta-admin',                                 // Parent slug
+            'Admin page',                                   // Page title
+            'Admin page',                                   // Menu title
+            'manage_options',                               // Capability
+            'lahuta-admin',                                 // Same slug as parent
+            '',                                             // We need this because the next zero needs to be on six parameter
+            0                                               // First submenu position
+>>>>>>> feature/contact-page-and-information
         );
     }
 
 
     public function lahuta_enqueue_admin_assets( $hook ) {
-        if ( 'toplevel_page_lahuta-admin' !== $hook ) {
+        
+       if ( 'toplevel_page_lahuta-admin' !== $hook ) {
             return;
         }
 
@@ -93,7 +116,8 @@ class LahutaAdmin {
     }
 
     public function render_lahuta_admin_page() {
-        $gallery_categories = GalleryCategoryAdmin::get_categories_data();
+       
+       $gallery_categories = GalleryCategoryAdmin::get_categories_data();
         $gallery_category_load_error = '';
 
         if ( is_wp_error( $gallery_categories ) ) {
@@ -207,8 +231,9 @@ class LahutaAdmin {
                         <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="lahuta-contact-panel" role="tabpanel"
                             aria-labelledby="lahuta-contact-tab">
-                            <h4><?php esc_html_e( 'Contact', 'lahuta-plugin' ); ?></h4>
-                            <p><?php esc_html_e( 'Contact information.', 'lahuta-plugin' ); ?></p>
+                            <!-- Cpntact page -->
+                            <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-contact-page.php'; ?>
+                            <!-- COntact page ends here -->
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"

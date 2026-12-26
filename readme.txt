@@ -57,6 +57,15 @@ In Lahuta SPA > Events > Event Settings, use the same switches as on the Plugin 
 * When Event gallery is enabled, select an existing published Lahuta gallery. The event stores the gallery's WordPress post ID. Publish the gallery from the Gallery tab first if it isn't listed.
 * URLs must use HTTP or HTTPS. Ticket price accepts nonnegative amounts with up to two decimal places. Capacity accepts whole numbers of zero or more. Dates must be valid calendar dates, and times use 24-hour HH:MM.
 
+Social media and contact links
+==============================
+
+Open Lahuta SPA > Plugin Settings to manage Gallery and Social Media settings together with the single Save Settings button. Instagram, Facebook, YouTube, and Behance are always available on the Contact form and are required. The Social Media section has enable/disable switches for optional platforms: TikTok, Spotify, SoundCloud, Bandcamp, X, LinkedIn, Pinterest, Dribbble, Flickr, 500px, and Goodreads.
+
+Open Lahuta SPA > Contact to enter and save profile links. The four required platforms must have a valid profile URL. Optional platforms appear only when enabled in Plugin Settings, and their previously saved links are retained if they are disabled later. Non-empty values must be HTTP or HTTPS URLs on the matching platform's domain; invalid submissions are rejected with an error.
+
+Contact links and social-media switches are saved in the `lahuta_plugin_settings` WordPress option. Saving uses the authenticated WordPress AJAX endpoint, POST requests, a nonce, and the `manage_options` capability. Submitted values are unslashed, type-checked, validated and sanitized before being stored through the WordPress Options API; rendered form values are escaped. No direct SQL is used.
+
 Implementation and public API
 -----------------------------
 

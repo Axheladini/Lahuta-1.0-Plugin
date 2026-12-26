@@ -4,7 +4,7 @@
  * Description: A plugin for building SPA's for Artists, designers, photographers, and other creatives. Through WordPress REST API.
  * Version: 1.0.0
  * Requires at least: 6.5
- * Requires PHP: 8.4.15
+ * Requires PHP: 8.3.28
  * Author: Agon Xheladini
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -37,7 +37,8 @@ $files = array(
   'includes/PostTypes/class-gallery-category-taxonomy.php',
   'includes/PostTypes/class-gallery-image-post-type.php',
   'includes/PostTypes/class-artist-events.php',
-  'includes/REST/class-lauhta-galleries-with-images.php'
+  'includes/REST/class-lauhta-galleries-with-images.php',
+  'includes/REST/class-contact-api.php'
 );
 
 foreach ( $files as $file ) {
