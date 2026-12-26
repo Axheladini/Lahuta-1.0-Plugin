@@ -16,17 +16,7 @@ class LahutaAdmin {
     }
 
     public function add_admin_page() {
-<<<<<<< HEAD
-        add_menu_page(
-            'Lahuta Events',              // Page title
-            'Lahuta Events',              // Menu title
-            'manage_options',         // Capability
-            'lahuta-admin',              // Menu slug
-             array( $this, 'render_lahuta_admin_page' ), // Callback
-            'dashicons-admin-generic', // Icon
-            25                        // Position
-=======
-        
+ 
        add_menu_page(
             'Lahuta Creatives',                           // Page title
             'Lahuta Creatives',                           // Menu title
@@ -45,7 +35,7 @@ class LahutaAdmin {
             'lahuta-admin',                                 // Same slug as parent
             '',                                             // We need this because the next zero needs to be on six parameter
             0                                               // First submenu position
->>>>>>> feature/contact-page-and-information
+
         );
     }
 
