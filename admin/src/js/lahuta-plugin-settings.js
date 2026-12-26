@@ -1,8 +1,10 @@
 if (window.jQuery) {
     jQuery(document).ready(function($) {
+
         const $forms = $(
             '#lahuta-plugin-settings-form, #lahuta-contact-settings-form'
         );
+        
         const settings = window.LahutaPluginSettings;
 
         if (!$forms.length || !settings) {
