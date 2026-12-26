@@ -55,6 +55,16 @@ The plugin exposes this data through REST for the public frontend to render; it 
 
 The settings class (`LahutaPluginSettings`) owns field definitions, upload validation, sanitization, and public settings access. The Contact API class owns the public GET response and contact-form POST behavior. The Contact tab template renders the fields, and `admin/src/js/lahuta-plugin-settings.js` handles the authenticated multipart save flow, local image preview, and rich-text synchronization.
 
+## Frontend dynamic variables
+
+The Plugin Settings tab includes a **Frontend Styling** section with seven HTML color-picker fields: primary, secondary, accent, background, surface, text, and heading. Values are restricted to valid hexadecimal colors by `sanitize_hex_color()`. Defaults are defined in `LahutaPluginSettings` and mirrored in the active Vue theme at `src/styles/variables.scss`: `#2563eb`, `#1f2937`, `#e8793e`, `#ffffff`, `#f3f4f6`, `#202124`, and `#111827`, in the same order.
+
+When colors change, the settings handler writes Sass variables (`$color-primary`, `$color-secondary`, `$color-accent`, `$color-background`, `$color-surface`, `$color-text`, and `$color-heading`) and corresponding `--lahuta-*` CSS custom properties into `src/styles/variables.scss` under the active theme returned by `get_stylesheet_directory()`. The theme's `src/styles/main.scss` imports that file, so Vite compiles the values into the root `build-assets` CSS.
+
+The active theme must include `src/styles/`, `src/styles/main.scss`, `package.json`, and `vite.config.js`. If the styles directory is missing, the admin save returns instructions to install or upload the complete Vue frontend theme and consult its frontend installation instructions. PHP also verifies that the Sass entry imports `variables.scss` and that the target paths remain inside the active theme.
+
+After writing changed values, the handler runs the fixed command `npm run build` with the active theme as the working directory through `proc_open()`. It does not interpolate submitted values into the command. A successful exit must also produce the theme-root `index.html` and CSS in `build-assets/`. PHP must have `proc_open` enabled, Node.js/npm on its environment `PATH`, and write permission for the theme styles. Build output is recorded in the PHP error log on failure; the AJAX response reports the failure instead of claiming success, and the previous variables file is restored when possible. If colors and build output are already current, the build is skipped.
+
 ## Gallery REST API
 
 The public gallery endpoint in `includes/REST/class-lauhta-galleries-with-images.php` includes only the plugin's intended gallery and image metadata in each `custom_fields` object: gallery category/date and image gallery/date/main-image values. It does not expose arbitrary post metadata.

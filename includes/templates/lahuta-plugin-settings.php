@@ -6,8 +6,9 @@
             <div class="col-12">
                 <?php
                 $settings = new \LahutaRestAPI\Admin\LahutaPluginSettings();
-                $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::GALLERY_SECTION );
                 $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::SOCIAL_SECTION );
+                $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::FRONTEND_STYLING_SECTION );
+                $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::GALLERY_SECTION );
                 ?>
             </div>
         </div>

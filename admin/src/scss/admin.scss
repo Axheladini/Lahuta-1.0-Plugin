@@ -439,7 +439,17 @@
   }
 }
 .lahuta-settings-section{
-  h5{ color: $lahuta_dark !important; font-size: 1.0rem !important;}
+  width: 48% !important;
+  float: left;
+  display: inline-block;
+  h5 {
+    display: inline-block;
+    color: $lahuta_dark !important;
+    font-size: 1.0rem !important;
+    border-bottom: 2px solid $lahuta_dark;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
 }
 .lahuta-setting-row {
   display: inline-block;

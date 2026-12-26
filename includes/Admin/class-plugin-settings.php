@@ -15,11 +15,30 @@ final class LahutaPluginSettings {
     public const SOCIAL_SECTION = 'lahuta_social_settings';
     public const CONTACT_SECTION = 'lahuta_contact_settings';
     public const CONTACT_PAGE_SECTION = 'lahuta_contact_page_settings';
+    public const FRONTEND_STYLING_SECTION = 'lahuta_frontend_styling_settings';
 
     private const OPTION_GROUP = 'lahuta_plugin_settings_group';
     private const OPTION_NAME = 'lahuta_plugin_settings';
     private const NONCE_ACTION = 'lahuta_plugin_settings_nonce';
     private const AJAX_ACTION = 'lahuta_save_plugin_settings';
+    private const FRONTEND_COLOR_FIELDS = array(
+        'primary'    => 'lahuta-frontend-color-primary',
+        'secondary'  => 'lahuta-frontend-color-secondary',
+        'accent'     => 'lahuta-frontend-color-accent',
+        'background' => 'lahuta-frontend-color-background',
+        'surface'    => 'lahuta-frontend-color-surface',
+        'text'       => 'lahuta-frontend-color-text',
+        'heading'    => 'lahuta-frontend-color-heading',
+    );
+    private const DEFAULT_FRONTEND_COLORS = array(
+        'primary'    => '#2563eb',
+        'secondary'  => '#1f2937',
+        'accent'     => '#e8793e',
+        'background' => '#ffffff',
+        'surface'    => '#f3f4f6',
+        'text'       => '#202124',
+        'heading'    => '#111827',
+    );
     private const CONTACT_ADDRESS_ENABLED_FIELD = 'lahuta-contact-address-enabled';
     private const CONTACT_ADDRESS_STREET_FIELD = 'lahuta-contact-address-street';
     private const CONTACT_ADDRESS_LINE_2_FIELD = 'lahuta-contact-address-line-2';
@@ -345,7 +364,8 @@ final class LahutaPluginSettings {
         }
 
         printf(
-            '<input class="regular-text" type="%1$s" id="%2$s" name="%3$s" value="%4$s"%5$s>',
+            '<input class="%1$s" type="%2$s" id="%3$s" name="%4$s" value="%5$s"%6$s>',
+            'color' === $field['type'] ? 'form-control form-control-color' : 'regular-text',
             esc_attr( $field['type'] ),
             esc_attr( $field_id ),
             esc_attr( $name ),
@@ -629,7 +649,11 @@ final class LahutaPluginSettings {
 
         $section_id = $_POST['settings_section'] ?? self::PLUGIN_SETTINGS_SECTION;
         $allowed_sections = array(
-            self::PLUGIN_SETTINGS_SECTION => array( self::GALLERY_SECTION, self::SOCIAL_SECTION ),
+            self::PLUGIN_SETTINGS_SECTION => array(
+                self::GALLERY_SECTION,
+                self::SOCIAL_SECTION,
+                self::FRONTEND_STYLING_SECTION,
+            ),
             self::GALLERY_SECTION         => array( self::GALLERY_SECTION ),
             self::SOCIAL_SECTION          => array( self::SOCIAL_SECTION ),
             self::EVENT_SECTION           => array( self::EVENT_SECTION ),
@@ -732,6 +756,22 @@ final class LahutaPluginSettings {
                 continue;
             }
 
+            if ( 'color' === $field['type'] ) {
+                $value = sanitize_hex_color( $submitted_value );
+                if ( ! $value ) {
+                    wp_send_json_error(
+                        array( 'message' => sprintf(
+                            /* translators: %s: color field label. */
+                            __( 'Enter a valid hexadecimal value for %s.', 'lahuta-plugin' ),
+                            $field['label']
+                        ) ),
+                        400
+                    );
+                }
+                $sanitized[ $field_id ] = $value;
+                continue;
+            }
+
             $value = $this->sanitize_field_value( $field, $submitted_value );
             if ( 'email' === $field['type'] && ! empty( $field['required'] ) && '' === $value ) {
                 wp_send_json_error(
@@ -755,11 +795,274 @@ final class LahutaPluginSettings {
             }
         }
 
+        if ( self::PLUGIN_SETTINGS_SECTION === $section_id ) {
+            $color_result = $this->save_frontend_colors_and_build(
+                array_replace( $saved_options, $sanitized )
+            );
+            if ( is_wp_error( $color_result ) ) {
+                wp_send_json_error(
+                    array( 'message' => $color_result->get_error_message() ),
+                    500
+                );
+            }
+        }
+
         update_option( self::OPTION_NAME, array_replace( $saved_options, $sanitized ) );
 
         wp_send_json_success(
             array( 'message' => __( 'Settings saved', 'lahuta-plugin' ) )
         );
+    }
+
+    private function save_frontend_colors_and_build( array $options ): true|\WP_Error {
+        $theme_directory = get_stylesheet_directory();
+        $styles_directory = trailingslashit( $theme_directory ) . 'src/styles';
+
+        if ( ! is_dir( $styles_directory ) ) {
+            return new \WP_Error(
+                'lahuta_theme_styles_directory_missing',
+                __( 'The active theme is missing src/styles. Install and activate the complete Vue frontend theme, including src/styles/variables.scss, then follow its README.md and the Frontend dynamic variables section in TECHNICAL.md.', 'lahuta-plugin' )
+            );
+        }
+
+        $theme_realpath = realpath( $theme_directory );
+        $styles_realpath = realpath( $styles_directory );
+        $theme_realpath = false !== $theme_realpath ? wp_normalize_path( $theme_realpath ) : false;
+        $styles_realpath = false !== $styles_realpath ? wp_normalize_path( $styles_realpath ) : false;
+        $theme_prefix = false !== $theme_realpath ? trailingslashit( $theme_realpath ) : '';
+        if (
+            false === $theme_realpath
+            || false === $styles_realpath
+            || 0 !== strncasecmp( $styles_realpath, $theme_prefix, strlen( $theme_prefix ) )
+        ) {
+            return new \WP_Error(
+                'lahuta_theme_styles_directory_invalid',
+                __( 'The active theme styles directory is not a valid writable theme path.', 'lahuta-plugin' )
+            );
+        }
+
+        $required_files = array(
+            $theme_realpath . DIRECTORY_SEPARATOR . 'package.json',
+            $theme_realpath . DIRECTORY_SEPARATOR . 'vite.config.js',
+            $styles_realpath . DIRECTORY_SEPARATOR . 'main.scss',
+        );
+        foreach ( $required_files as $required_file ) {
+            if ( ! is_file( $required_file ) || ! is_readable( $required_file ) ) {
+                return new \WP_Error(
+                    'lahuta_vue_frontend_missing',
+                    __( 'The active theme does not contain the complete Vue/Vite frontend. Install and activate the full theme, including package.json, vite.config.js, and src files, then follow its README.md and the Frontend dynamic variables section in TECHNICAL.md.', 'lahuta-plugin' )
+                );
+            }
+        }
+
+        if ( ! is_writable( $styles_realpath ) ) {
+            return new \WP_Error(
+                'lahuta_theme_styles_not_writable',
+                __( 'The active theme src/styles directory is not writable by PHP. Check theme file permissions before saving frontend colors.', 'lahuta-plugin' )
+            );
+        }
+
+        $main_scss = file_get_contents( $styles_realpath . DIRECTORY_SEPARATOR . 'main.scss' );
+        if (
+            ! is_string( $main_scss )
+            || ! preg_match( '/@(?:use|forward|import)\s+[\'"][^\'"]*variables(?:\.scss)?[\'"]/', $main_scss )
+        ) {
+            return new \WP_Error(
+                'lahuta_theme_variables_not_imported',
+                __( 'The active theme src/styles/main.scss must import variables.scss before frontend colors can be applied.', 'lahuta-plugin' )
+            );
+        }
+
+        $variables_file = $styles_realpath . DIRECTORY_SEPARATOR . 'variables.scss';
+        if (
+            is_link( $variables_file )
+            || ( file_exists( $variables_file ) && ! is_file( $variables_file ) )
+            || ( file_exists( $variables_file ) && ! is_writable( $variables_file ) )
+        ) {
+            return new \WP_Error(
+                'lahuta_theme_variables_not_writable',
+                __( 'The active theme src/styles/variables.scss is not writable. Check theme file permissions before saving frontend colors.', 'lahuta-plugin' )
+            );
+        }
+
+        $previous_contents = is_file( $variables_file )
+            ? file_get_contents( $variables_file )
+            : null;
+        if ( false === $previous_contents ) {
+            return new \WP_Error(
+                'lahuta_theme_variables_unreadable',
+                __( 'The active theme src/styles/variables.scss could not be read.', 'lahuta-plugin' )
+            );
+        }
+
+        $colors = self::get_frontend_colors( $options );
+        $new_contents = self::get_frontend_variables_scss( $colors );
+        $variables_changed = $previous_contents !== $new_contents;
+        if ( $variables_changed ) {
+            $bytes_written = file_put_contents( $variables_file, $new_contents, LOCK_EX );
+            if ( false === $bytes_written || strlen( $new_contents ) !== $bytes_written ) {
+                if ( ! $this->restore_frontend_variables_file( $variables_file, $previous_contents ) ) {
+                    error_log( '[Lahuta] Could not restore src/styles/variables.scss after a failed write.' );
+                    return new \WP_Error(
+                        'lahuta_theme_variables_restore_failed',
+                        __( 'Frontend colors could not be written and the previous color file could not be restored. Check the PHP error log and theme file permissions.', 'lahuta-plugin' )
+                    );
+                }
+                return new \WP_Error(
+                    'lahuta_theme_variables_write_failed',
+                    __( 'Frontend colors could not be written to the active theme. Check file permissions and try again.', 'lahuta-plugin' )
+                );
+            }
+        }
+
+        $build_outputs_exist = self::has_frontend_build_outputs( $theme_realpath );
+        if ( ! $variables_changed && $build_outputs_exist ) {
+            return true;
+        }
+
+        $build_result = $this->run_frontend_build( $theme_realpath );
+        if ( is_wp_error( $build_result ) ) {
+            if ( $variables_changed && ! $this->restore_frontend_variables_file( $variables_file, $previous_contents ) ) {
+                error_log( '[Lahuta] Could not restore src/styles/variables.scss after a failed frontend build.' );
+                return new \WP_Error(
+                    'lahuta_theme_variables_restore_failed',
+                    __( 'The frontend build failed and the previous color file could not be restored. Check the PHP error log and theme file permissions.', 'lahuta-plugin' )
+                );
+            }
+            return $build_result;
+        }
+
+        return true;
+    }
+
+    private function run_frontend_build( string $theme_directory ): true|\WP_Error {
+        if ( ! function_exists( 'proc_open' ) ) {
+            return new \WP_Error(
+                'lahuta_frontend_build_unavailable',
+                __( 'PHP cannot start the frontend build because proc_open is unavailable. Enable proc_open or run npm run build manually in the active theme directory.', 'lahuta-plugin' )
+            );
+        }
+
+        $log_file = wp_tempnam( 'lahuta-frontend-build' );
+        if ( ! is_string( $log_file ) || '' === $log_file ) {
+            return new \WP_Error(
+                'lahuta_frontend_build_log_failed',
+                __( 'A temporary log file could not be created for the frontend build.', 'lahuta-plugin' )
+            );
+        }
+
+        $descriptors = array(
+            0 => array( 'pipe', 'r' ),
+            1 => array( 'file', $log_file, 'w' ),
+            2 => array( 'redirect', 1 ),
+        );
+        $process = proc_open( 'npm run build', $descriptors, $pipes, $theme_directory );
+        if ( ! is_resource( $process ) ) {
+            unlink( $log_file );
+            return new \WP_Error(
+                'lahuta_frontend_build_start_failed',
+                __( 'PHP could not start npm run build. Ensure Node.js and npm are available to the web-server user.', 'lahuta-plugin' )
+            );
+        }
+
+        if ( isset( $pipes[0] ) && is_resource( $pipes[0] ) ) {
+            fclose( $pipes[0] );
+        }
+
+        $exit_code = proc_close( $process );
+        $build_output = file_get_contents( $log_file );
+        unlink( $log_file );
+
+        if ( 0 !== $exit_code ) {
+            error_log(
+                sprintf(
+                    '[Lahuta] npm run build failed with exit code %d. Output: %s',
+                    $exit_code,
+                    is_string( $build_output ) ? substr( $build_output, 0, 4000 ) : ''
+                )
+            );
+            return new \WP_Error(
+                'lahuta_frontend_build_failed',
+                sprintf(
+                    /* translators: %d: npm process exit code. */
+                    __( 'The frontend build failed with exit code %d. Check that Node.js and npm are available to PHP, then review the PHP error log.', 'lahuta-plugin' ),
+                    $exit_code
+                )
+            );
+        }
+
+        if ( ! self::has_frontend_build_outputs( $theme_directory ) ) {
+            return new \WP_Error(
+                'lahuta_frontend_build_output_missing',
+                __( 'npm run build completed without producing the expected theme index.html and build-assets CSS. Check the active theme Vite configuration.', 'lahuta-plugin' )
+            );
+        }
+
+        return true;
+    }
+
+    private static function has_frontend_build_outputs( string $theme_directory ): bool {
+        $index_file = $theme_directory . DIRECTORY_SEPARATOR . 'index.html';
+        if ( ! is_file( $index_file ) || ! is_readable( $index_file ) ) {
+            return false;
+        }
+
+        $html = file_get_contents( $index_file );
+        if (
+            ! is_string( $html )
+            || ! preg_match( '/(?:href|src)=["\']\.\/build-assets\/([^"\']+\.css)["\']/', $html, $matches )
+            || ! preg_match( '/(?:href|src)=["\']\.\/build-assets\/([^"\']+\.js)["\']/', $html, $script_matches )
+        ) {
+            return false;
+        }
+
+        $assets_directory = $theme_directory . DIRECTORY_SEPARATOR . 'build-assets';
+        $css_file = $assets_directory . DIRECTORY_SEPARATOR . basename( $matches[1] );
+        $script_file = $assets_directory . DIRECTORY_SEPARATOR . basename( $script_matches[1] );
+
+        return is_file( $css_file )
+            && is_readable( $css_file )
+            && is_file( $script_file )
+            && is_readable( $script_file );
+    }
+
+    private function restore_frontend_variables_file( string $variables_file, ?string $previous_contents ): bool {
+        if ( null === $previous_contents ) {
+            return ! file_exists( $variables_file ) || unlink( $variables_file );
+        }
+
+        $bytes_written = file_put_contents( $variables_file, $previous_contents, LOCK_EX );
+        return false !== $bytes_written && strlen( $previous_contents ) === $bytes_written;
+    }
+
+    private static function get_frontend_colors( array $options ): array {
+        $colors = array();
+        foreach ( self::FRONTEND_COLOR_FIELDS as $color_name => $field_id ) {
+            $value = $options[ $field_id ] ?? self::DEFAULT_FRONTEND_COLORS[ $color_name ];
+            $colors[ $color_name ] = is_string( $value )
+                ? sanitize_hex_color( $value ) ?: self::DEFAULT_FRONTEND_COLORS[ $color_name ]
+                : self::DEFAULT_FRONTEND_COLORS[ $color_name ];
+        }
+
+        return $colors;
+    }
+
+    private static function get_frontend_variables_scss( array $colors ): string {
+        $lines = array( '// Generated from the Lahuta Plugin Settings color controls.' );
+        foreach ( array_keys( self::FRONTEND_COLOR_FIELDS ) as $color_name ) {
+            $variable_name = 'color-' . $color_name;
+            $lines[] = '$' . $variable_name . ': ' . $colors[ $color_name ] . ';';
+        }
+
+        $lines[] = '';
+        $lines[] = ':root {';
+        foreach ( array_keys( self::FRONTEND_COLOR_FIELDS ) as $color_name ) {
+            $variable_name = 'color-' . $color_name;
+            $lines[] = '    --lahuta-' . $color_name . ': #{' . '$' . $variable_name . '};';
+        }
+        $lines[] = '}';
+
+        return implode( "\n", $lines ) . "\n";
     }
 
     public static function get_saved_options(): array {
@@ -1096,6 +1399,19 @@ final class LahutaPluginSettings {
             
         );
 
+        foreach ( self::FRONTEND_COLOR_FIELDS as $color_name => $field_id ) {
+            $fields[ $field_id ] = array(
+                'label'   => sprintf(
+                    /* translators: %s: frontend color name. */
+                    __( '%s color', 'lahuta-plugin' ),
+                    ucfirst( $color_name )
+                ),
+                'type'    => 'color',
+                'default' => self::DEFAULT_FRONTEND_COLORS[ $color_name ],
+                'section' => self::FRONTEND_STYLING_SECTION,
+            );
+        }
+
         foreach ( self::SOCIAL_MEDIA as $social_id => $social ) {
             $required = ! empty( $social['required'] );
             $profile_type = isset( $social['type'] ) ? $social['type'] : 'url';
@@ -1220,6 +1536,10 @@ final class LahutaPluginSettings {
             self::CONTACT_SECTION => array(
                 'title' => __( 'Social Profiles', 'lahuta-plugin' ),
                 'description' => __( 'Instagram, Facebook, YouTube, and Behance profile URLs are required. Other enabled profile URLs are optional.', 'lahuta-plugin' ),
+            ),
+            self::FRONTEND_STYLING_SECTION => array(
+                'title' => __( 'Frontend Styling', 'lahuta-plugin' ),
+                'description' => __( 'Choose the seven main frontend colors. Defaults are in src/styles/variables.scss. Saving updates that file in the active Vue theme and builds its assets with npm run build.', 'lahuta-plugin' ),
             ),
         );
     }
