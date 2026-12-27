@@ -27,15 +27,15 @@ final class ArtistEvents {
     public function register_post_type(): void {
 
         $labels = array(
-            'name'               => __( 'Events', 'lahuta-plugin' ),
-            'singular_name'      => __( 'Event', 'lahuta-plugin' ),
-            'add_new_item'       => __( 'Add New Event', 'lahuta-plugin' ),
-            'edit_item'          => __( 'Edit Event', 'lahuta-plugin' ),
-            'new_item'           => __( 'New Event', 'lahuta-plugin' ),
-            'view_item'          => __( 'View Event', 'lahuta-plugin' ),
-            'search_items'       => __( 'Search Events', 'lahuta-plugin' ),
-            'not_found'          => __( 'No events found', 'lahuta-plugin' ),
-            'menu_name'          => __( 'Events', 'lahuta-plugin' ),
+            'name'               => __( 'Events', 'lahuta-rest-api' ),
+            'singular_name'      => __( 'Event', 'lahuta-rest-api' ),
+            'add_new_item'       => __( 'Add New Event', 'lahuta-rest-api' ),
+            'edit_item'          => __( 'Edit Event', 'lahuta-rest-api' ),
+            'new_item'           => __( 'New Event', 'lahuta-rest-api' ),
+            'view_item'          => __( 'View Event', 'lahuta-rest-api' ),
+            'search_items'       => __( 'Search Events', 'lahuta-rest-api' ),
+            'not_found'          => __( 'No events found', 'lahuta-rest-api' ),
+            'menu_name'          => __( 'Events', 'lahuta-rest-api' ),
         );
 
         register_post_type(
@@ -88,12 +88,12 @@ final class ArtistEvents {
 
     public static function essential_fields(): array {
         return array(
-            'lahuta_event_category'      => array( 'label' => __( 'Event category', 'lahuta-plugin' ), 'type' => 'select' ),
-            'event_date'                 => array( 'label' => __( 'Start date', 'lahuta-plugin' ), 'type' => 'date' ),
-            'lahuta_event_starting_time' => array( 'label' => __( 'Start time', 'lahuta-plugin' ), 'type' => 'time' ),
-            'ende_date'                  => array( 'label' => __( 'End date', 'lahuta-plugin' ), 'type' => 'date' ),
-            'lahuta_event_endning_time'  => array( 'label' => __( 'End time', 'lahuta-plugin' ), 'type' => 'time' ),
-            'lahuta_event_status'        => array( 'label' => __( 'Event status', 'lahuta-plugin' ), 'type' => 'select' ),
+            'lahuta_event_category'      => array( 'label' => __( 'Event category', 'lahuta-rest-api' ), 'type' => 'select' ),
+            'event_date'                 => array( 'label' => __( 'Start date', 'lahuta-rest-api' ), 'type' => 'date' ),
+            'lahuta_event_starting_time' => array( 'label' => __( 'Start time', 'lahuta-rest-api' ), 'type' => 'time' ),
+            'ende_date'                  => array( 'label' => __( 'End date', 'lahuta-rest-api' ), 'type' => 'date' ),
+            'lahuta_event_endning_time'  => array( 'label' => __( 'End time', 'lahuta-rest-api' ), 'type' => 'time' ),
+            'lahuta_event_status'        => array( 'label' => __( 'Event status', 'lahuta-rest-api' ), 'type' => 'select' ),
         );
     }
 
@@ -103,37 +103,37 @@ final class ArtistEvents {
 
     private static function optional_fields(): array {
         return array(
-            'lahuta_event_venue'                 => array( 'label' => __( 'Venue', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_address'               => array( 'label' => __( 'Address', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_city'                  => array( 'label' => __( 'City', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_country'               => array( 'label' => __( 'Country', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_maps_url'              => array( 'label' => __( 'Google Maps', 'lahuta-plugin' ), 'type' => 'url' ),
-            'lahuta_event_ticket_url'            => array( 'label' => __( 'Ticket URL', 'lahuta-plugin' ), 'type' => 'url' ),
-            'lahuta_event_ticket_price'          => array( 'label' => __( 'Ticket price', 'lahuta-plugin' ), 'type' => 'decimal' ),
-            'lahuta_event_booking_required'     => array( 'label' => __( 'Booking required', 'lahuta-plugin' ), 'type' => 'checkbox' ),
-            'lahuta_event_organizer'             => array( 'label' => __( 'Organizer', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_external_url'          => array( 'label' => __( 'External event', 'lahuta-plugin' ), 'type' => 'url' ),
-            'lahuta_event_registration_deadline' => array( 'label' => __( 'Registration deadline', 'lahuta-plugin' ), 'type' => 'date' ),
-            'lahuta_event_gallery'               => array( 'label' => __( 'Event gallery', 'lahuta-plugin' ), 'type' => 'gallery' ),
-            'lahuta_event_video_url'             => array( 'label' => __( 'Video', 'lahuta-plugin' ), 'type' => 'url' ),
-            'lahuta_event_email'                 => array( 'label' => __( 'Contact email', 'lahuta-plugin' ), 'type' => 'email' ),
-            'lahuta_event_phone'                 => array( 'label' => __( 'Contact phone', 'lahuta-plugin' ), 'type' => 'tel' ),
+            'lahuta_event_venue'                 => array( 'label' => __( 'Venue', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_address'               => array( 'label' => __( 'Address', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_city'                  => array( 'label' => __( 'City', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_country'               => array( 'label' => __( 'Country', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_maps_url'              => array( 'label' => __( 'Google Maps', 'lahuta-rest-api' ), 'type' => 'url' ),
+            'lahuta_event_ticket_url'            => array( 'label' => __( 'Ticket URL', 'lahuta-rest-api' ), 'type' => 'url' ),
+            'lahuta_event_ticket_price'          => array( 'label' => __( 'Ticket price', 'lahuta-rest-api' ), 'type' => 'decimal' ),
+            'lahuta_event_booking_required'     => array( 'label' => __( 'Booking required', 'lahuta-rest-api' ), 'type' => 'checkbox' ),
+            'lahuta_event_organizer'             => array( 'label' => __( 'Organizer', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_external_url'          => array( 'label' => __( 'External event', 'lahuta-rest-api' ), 'type' => 'url' ),
+            'lahuta_event_registration_deadline' => array( 'label' => __( 'Registration deadline', 'lahuta-rest-api' ), 'type' => 'date' ),
+            'lahuta_event_gallery'               => array( 'label' => __( 'Event gallery', 'lahuta-rest-api' ), 'type' => 'gallery' ),
+            'lahuta_event_video_url'             => array( 'label' => __( 'Video', 'lahuta-rest-api' ), 'type' => 'url' ),
+            'lahuta_event_email'                 => array( 'label' => __( 'Contact email', 'lahuta-rest-api' ), 'type' => 'email' ),
+            'lahuta_event_phone'                 => array( 'label' => __( 'Contact phone', 'lahuta-rest-api' ), 'type' => 'tel' ),
         );
     }
 
     private static function advanced_fields(): array {
         return array(
-            'lahuta_event_participants'                    => array( 'label' => __( 'Participating artists', 'lahuta-plugin' ), 'type' => 'textarea' ),
-            'lahuta_event_lineup'                           => array( 'label' => __( 'Lineup', 'lahuta-plugin' ), 'type' => 'textarea' ),
-            'lahuta_event_duration'                        => array( 'label' => __( 'Duration', 'lahuta-plugin' ), 'type' => 'time' ),
-            'lahuta_event_medium'                          => array( 'label' => __( 'Medium / technique', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_collection_name'                 => array( 'label' => __( 'Collection name', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_collection_book_title'           => array( 'label' => __( 'Book title', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_collection_film_title'           => array( 'label' => __( 'Film title', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_collection_film_age_restriction' => array( 'label' => __( 'Age restriction', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_collection_film_language'        => array( 'label' => __( 'Language', 'lahuta-plugin' ), 'type' => 'text' ),
-            'lahuta_event_capacity'                        => array( 'label' => __( 'Capacity', 'lahuta-plugin' ), 'type' => 'integer' ),
-            'lahuta_event_online_link'                     => array( 'label' => __( 'Online event', 'lahuta-plugin' ), 'type' => 'url' ),
+            'lahuta_event_participants'                    => array( 'label' => __( 'Participating artists', 'lahuta-rest-api' ), 'type' => 'textarea' ),
+            'lahuta_event_lineup'                           => array( 'label' => __( 'Lineup', 'lahuta-rest-api' ), 'type' => 'textarea' ),
+            'lahuta_event_duration'                        => array( 'label' => __( 'Duration', 'lahuta-rest-api' ), 'type' => 'time' ),
+            'lahuta_event_medium'                          => array( 'label' => __( 'Medium / technique', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_collection_name'                 => array( 'label' => __( 'Collection name', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_collection_book_title'           => array( 'label' => __( 'Book title', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_collection_film_title'           => array( 'label' => __( 'Film title', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_collection_film_age_restriction' => array( 'label' => __( 'Age restriction', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_collection_film_language'        => array( 'label' => __( 'Language', 'lahuta-rest-api' ), 'type' => 'text' ),
+            'lahuta_event_capacity'                        => array( 'label' => __( 'Capacity', 'lahuta-rest-api' ), 'type' => 'integer' ),
+            'lahuta_event_online_link'                     => array( 'label' => __( 'Online event', 'lahuta-rest-api' ), 'type' => 'url' ),
         );
     }
 

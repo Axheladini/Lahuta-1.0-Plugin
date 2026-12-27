@@ -76,7 +76,7 @@ class LahutaContactApi {
         if ( ! \LahutaRestAPI\Admin\LahutaPluginSettings::is_contact_form_enabled() ) {
             return new \WP_Error(
                 self::ERROR_CONTACT_FORM_DISABLED,
-                __( 'The contact form is currently disabled.', 'lahuta-plugin' ),
+                __( 'The contact form is currently disabled.', 'lahuta-rest-api' ),
                 array( 'status' => 403 )
             );
         }
@@ -88,7 +88,7 @@ class LahutaContactApi {
         if ( ! is_string( $raw_name ) || ! is_string( $raw_email ) || ! is_string( $raw_message ) ) {
             return new \WP_Error(
                 self::ERROR_INVALID_CONTACT_DATA,
-                __( 'Please provide valid contact information.', 'lahuta-plugin' ),
+                __( 'Please provide valid contact information.', 'lahuta-rest-api' ),
                 ['status' => 400]
             );
         }
@@ -100,7 +100,7 @@ class LahutaContactApi {
         if ( '' === $name || '' === $message || ! is_email( $email ) ) {
             return new \WP_Error(
                 self::ERROR_INVALID_CONTACT_DATA,
-                __( 'Please provide valid contact information.', 'lahuta-plugin' ),
+                __( 'Please provide valid contact information.', 'lahuta-rest-api' ),
                 ['status' => 400]
             );
         }
@@ -115,16 +115,16 @@ class LahutaContactApi {
         if ( ! is_email( $to ) ) {
             return new \WP_Error(
                 self::ERROR_INVALID_CONTACT_RECIPIENT,
-                __( 'The contact recipient email address is invalid.', 'lahuta-plugin' ),
+                __( 'The contact recipient email address is invalid.', 'lahuta-rest-api' ),
                 ['status' => 500]
             );
         }
 
-        $subject = __( 'Website contact page submision', 'lahuta-plugin' );
+        $subject = __( 'Website contact page submision', 'lahuta-rest-api' );
 
         $body = sprintf(
             /* translators: 1: sender name, 2: sender email, 3: contact message. */
-            __( "Name: %1\$s\nEmail: %2\$s\n\nMessage:\n%3\$s", 'lahuta-plugin' ),
+            __( "Name: %1\$s\nEmail: %2\$s\n\nMessage:\n%3\$s", 'lahuta-rest-api' ),
             $name,
             $email,
             $message
@@ -140,14 +140,14 @@ class LahutaContactApi {
         if (!$sent) {
             return new \WP_Error(
                 self::ERROR_EMAIL_FAILED,
-                __( 'Unable to send the message.', 'lahuta-plugin' ),
+                __( 'Unable to send the message.', 'lahuta-rest-api' ),
                 ['status' => 500]
             );
         }
 
         return new \WP_REST_Response([
             'success' => true,
-            'message' => __( 'Your message has been submitted successfully.', 'lahuta-plugin' ),
+            'message' => __( 'Your message has been submitted successfully.', 'lahuta-rest-api' ),
         ], 200);
     }
 }

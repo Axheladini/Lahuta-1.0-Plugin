@@ -9,6 +9,7 @@
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: lahuta-rest-api
+ * Domain Path: /languages
  *
  * @package LahutaRestAPI
  */
@@ -22,6 +23,18 @@ define('LAHUTA_API_NAMESPACE', 'LahutaRestAPI');
 define('LAHUTA_PLUGIN_FILE', __FILE__ );
 define('LAHUTA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define('LAHUTA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+
+add_action(
+    'init',
+    static function () {
+        load_plugin_textdomain(
+            'lahuta-rest-api',
+            false,
+            dirname( plugin_basename( LAHUTA_PLUGIN_FILE ) ) . '/languages'
+        );
+    },
+    0
+);
 
 //Files for require_once
 $files = array(
@@ -39,7 +52,8 @@ $files = array(
   'includes/PostTypes/class-artist-events.php',
   'includes/REST/class-lauhta-galleries-with-images.php',
   'includes/REST/class-contact-api.php',
-  'includes/REST/class-about-api.php'
+  'includes/REST/class-about-api.php',
+  'includes/REST/class-home-api.php'
 );
 
 foreach ( $files as $file ) {

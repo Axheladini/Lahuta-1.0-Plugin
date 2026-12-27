@@ -75,6 +75,13 @@ Open Lahuta SPA > About to enable or disable the biography, artist image, PDF re
 
 The public About endpoint is `GET /wp-json/wp/v2/lahuta-about`. It includes enabled content and localized default section headings. When the latest-events feature is enabled, the response includes up to three published events ordered by event date, with each event's name, main image URL, and `sug` slug. All Lahuta event-status values are eligible; unpublished WordPress posts are not exposed.
 
+Home page
+=========
+
+Open Lahuta SPA > Home to choose which Home page features are enabled and configure its heading, short introduction, occupation, image description, and main media source. The image source reuses the artist image set on the About tab. The gallery source lets you choose a published Lahuta gallery; if none are published, add and publish a gallery first. The Home tab also has independent switches for the About teaser, latest two galleries, latest four events, and the Contact call to action.
+
+The public Home endpoint is `GET /wp-json/wp/v2/lahuta-home`. It returns feature flags and enabled content, a selected gallery or artist image, up to two latest published galleries, and up to four published events ordered by event date. Selected and latest gallery data includes the name, publication date and local publication time (`H:i`), status, excerpt, permalink, and main image. Event data includes the event name, date, times, status, featured image URL, and permalink. Only public, published content is exposed. The frontend should check each feature's `*_enabled` flag before rendering it.
+
 Implementation and public API
 -----------------------------
 

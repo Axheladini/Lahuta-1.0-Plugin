@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
                 aria-controls="events-management"
                 aria-selected="true"
             >
-            <?php esc_html_e( 'Manage Events', 'lahuta-plugin' ); ?>
+            <?php esc_html_e( 'Manage Events', 'lahuta-rest-api' ); ?>
             </button>
 
             <button
@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
                 aria-controls="events-settings"
                 aria-selected="false"
             >
-            <?php esc_html_e( 'Event Settings', 'lahuta-plugin' ); ?>
+            <?php esc_html_e( 'Event Settings', 'lahuta-rest-api' ); ?>
             </button>
         </div>
     </div>
@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
             aria-labelledby="lahuta-manage-events-tab"
             tabindex="0"
             >
-            <h4 class="lahuta-h4"><?php esc_html_e( 'Events Management', 'lahuta-plugin' ); ?></h4>
+            <h4 class="lahuta-h4"><?php esc_html_e( 'Events Management', 'lahuta-rest-api' ); ?></h4>
             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-events-add-new.php'; ?>
         </div>
 
@@ -75,7 +75,7 @@ defined( 'ABSPATH' ) || exit;
                     </div>
                     <div class="row align-items-center mt-3">
                         <div class="col-auto">
-                            <button type="submit" class="btn btn-success"><?php esc_html_e( 'Save Settings', 'lahuta-plugin' ); ?></button>
+                            <button type="submit" class="btn btn-success"><?php esc_html_e( 'Save Settings', 'lahuta-rest-api' ); ?></button>
                         </div>
                         <div class="col">
                             <div id="lahuta-event-settings-message" class="alert d-none mb-0" role="status" aria-live="polite"></div>

@@ -26,7 +26,7 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
             <div id="lahuta-event-list-message" class="alert d-none" role="status" aria-live="polite"></div>
             <div class="lahuta-category-search mb-3 lahuta-search">
                 <label for="lahuta-event-search" class="form-label lahuta-search">
-                    <?php esc_html_e( 'Filter by event name or status', 'lahuta-plugin' ); ?>
+                    <?php esc_html_e( 'Filter by event name or status', 'lahuta-rest-api' ); ?>
                 </label>
                 <input type="search" id="lahuta-event-search" class="form-control lahuta-search__input" autocomplete="off">
             </div>
@@ -34,21 +34,21 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
                 <table class="table table-striped table-hover align-middle lahuta-table">
                     <thead class="table-light lahuta-table__head">
                         <tr class="lahuta-table__head--row">
-                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Image', 'lahuta-plugin' ); ?></th>
-                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Event', 'lahuta-plugin' ); ?></th>
-                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Start date', 'lahuta-plugin' ); ?></th>
-                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Status', 'lahuta-plugin' ); ?></th>
-                            <th class="lahuta-table__head--cell text-end" scope="col"><?php esc_html_e( 'Actions', 'lahuta-plugin' ); ?></th>
+                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Image', 'lahuta-rest-api' ); ?></th>
+                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Event', 'lahuta-rest-api' ); ?></th>
+                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Start date', 'lahuta-rest-api' ); ?></th>
+                            <th class="lahuta-table__head--cell" scope="col"><?php esc_html_e( 'Status', 'lahuta-rest-api' ); ?></th>
+                            <th class="lahuta-table__head--cell text-end" scope="col"><?php esc_html_e( 'Actions', 'lahuta-rest-api' ); ?></th>
                         </tr>
                     </thead>
                     <tbody class="lahuta-table__body" id="lahuta-event-list">
                         <tr class="lahuta-table__body--row">
-                            <td class="lahuta-table__body--cell" colspan="5"><?php esc_html_e( 'Loading events…', 'lahuta-plugin' ); ?></td>
+                            <td class="lahuta-table__body--cell" colspan="5"><?php esc_html_e( 'Loading events…', 'lahuta-rest-api' ); ?></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <nav aria-label="<?php esc_attr_e( 'Event pages', 'lahuta-plugin' ); ?>">
+            <nav aria-label="<?php esc_attr_e( 'Event pages', 'lahuta-rest-api' ); ?>">
                 <ul id="lahuta-event-pagination" class="pagination justify-content-center"></ul>
             </nav>
             <p id="lahuta-event-page-status" class="text-muted text-center" aria-live="polite"></p>
@@ -56,19 +56,19 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
 
         <div class="col-md-5 lahuta-form-holder">
             <div class="card mb-6 lahuta-card">
-                <h4 class="lahuta-h4" id="lahuta-event-form-title"><?php esc_html_e( 'Add event', 'lahuta-plugin' ); ?></h4>
+                <h4 class="lahuta-h4" id="lahuta-event-form-title"><?php esc_html_e( 'Add event', 'lahuta-rest-api' ); ?></h4>
                 <form id="lahuta-event-form" class="lahuta-form lahuta-form--content" novalidate>
                     <input type="hidden" name="event_id" value="">
                     <div id="lahuta-event-form-message" class="alert d-none" role="alert"></div>
 
                     <div class="form-group">
-                        <label for="lahuta-event-title" class="lahuta-form__label"><?php esc_html_e( 'Event title', 'lahuta-plugin' ); ?></label>
+                        <label for="lahuta-event-title" class="lahuta-form__label"><?php esc_html_e( 'Event title', 'lahuta-rest-api' ); ?></label>
                         <input type="text" name="title" id="lahuta-event-title" class="form-control lahuta-form__input" required aria-describedby="lahuta-event-title-error">
-                        <small class="invalid-feedback" id="lahuta-event-title-error" data-event-error="title"><?php esc_html_e( 'Enter an event title.', 'lahuta-plugin' ); ?></small>
+                        <small class="invalid-feedback" id="lahuta-event-title-error" data-event-error="title"><?php esc_html_e( 'Enter an event title.', 'lahuta-rest-api' ); ?></small>
                     </div>
 
                     <div class="form-group">
-                        <label for="lahuta_event_description" class="lahuta-form__label"><?php esc_html_e( 'Event description', 'lahuta-plugin' ); ?></label>
+                        <label for="lahuta_event_description" class="lahuta-form__label"><?php esc_html_e( 'Event description', 'lahuta-rest-api' ); ?></label>
                         <div class="lahuta-form__editor">
                             <?php
                             wp_editor(
@@ -83,23 +83,23 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
                             );
                             ?>
                         </div>
-                        <small class="invalid-feedback" id="lahuta-event-description-error" data-event-error="description"><?php esc_html_e( 'Enter an event description.', 'lahuta-plugin' ); ?></small>
+                        <small class="invalid-feedback" id="lahuta-event-description-error" data-event-error="description"><?php esc_html_e( 'Enter an event description.', 'lahuta-rest-api' ); ?></small>
                     </div>
 
                     <div class="form-group">
-                        <label for="lahuta-event-choose-thumbnail" class="lahuta-form__label"><?php esc_html_e( 'Event thumbnail', 'lahuta-plugin' ); ?></label>
+                        <label for="lahuta-event-choose-thumbnail" class="lahuta-form__label"><?php esc_html_e( 'Event thumbnail', 'lahuta-rest-api' ); ?></label>
                         <div class="lahuta-form__upload-wrapper">
                             <input type="hidden" name="thumbnail_id" value="">
                             <button type="button" class="lahuta-form__upload-btn" id="lahuta-event-choose-thumbnail" aria-describedby="lahuta-event-thumbnail-error">
                                 <i class="bi bi-image" aria-hidden="true"></i>
-                                <?php esc_html_e( 'Choose an image', 'lahuta-plugin' ); ?>
+                                <?php esc_html_e( 'Choose an image', 'lahuta-rest-api' ); ?>
                             </button>
                             <img class="img-thumbnail d-block mt-2" id="lahuta-event-thumbnail-preview" alt="" width="140" hidden>
                             <button type="button" class="btn btn-link mt-2" id="lahuta-event-remove-thumbnail" hidden>
-                                <?php esc_html_e( 'Remove image', 'lahuta-plugin' ); ?>
+                                <?php esc_html_e( 'Remove image', 'lahuta-rest-api' ); ?>
                             </button>
                         </div>
-                        <small class="invalid-feedback" id="lahuta-event-thumbnail-error" data-event-error="thumbnail_id"><?php esc_html_e( 'Choose a valid image for the event thumbnail.', 'lahuta-plugin' ); ?></small>
+                        <small class="invalid-feedback" id="lahuta-event-thumbnail-error" data-event-error="thumbnail_id"><?php esc_html_e( 'Choose a valid image for the event thumbnail.', 'lahuta-rest-api' ); ?></small>
                     </div>
 
                     <?php foreach ( $event_fields as $key => $field ) :
@@ -112,7 +112,7 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
                             <label for="<?php echo esc_attr( $field_id ); ?>" class="lahuta-form__label"><?php echo esc_html( $field['label'] ); ?></label>
                             <?php if ( 'select' === $type || 'gallery' === $type ) : ?>
                                 <select id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $field_name ); ?>" class="form-select lahuta-form__input lahuta-form__input--select" required aria-describedby="<?php echo esc_attr( $field_id ); ?>-error">
-                                    <option value=""><?php esc_html_e( 'Select an option', 'lahuta-plugin' ); ?></option>
+                                    <option value=""><?php esc_html_e( 'Select an option', 'lahuta-rest-api' ); ?></option>
                                     <?php if ( 'gallery' === $type ) : ?>
                                         <?php foreach ( $event_galleries as $gallery ) : ?>
                                             <option value="<?php echo esc_attr( $gallery->ID ); ?>"><?php echo esc_html( $gallery->post_title ); ?></option>
@@ -124,7 +124,7 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
                                     <?php endif; ?>
                                 </select>
                                 <?php if ( 'gallery' === $type && ! $event_galleries ) : ?>
-                                    <small class="form-text"><?php esc_html_e( 'Publish a gallery in the Gallery tab to select it here.', 'lahuta-plugin' ); ?></small>
+                                    <small class="form-text"><?php esc_html_e( 'Publish a gallery in the Gallery tab to select it here.', 'lahuta-rest-api' ); ?></small>
                                 <?php endif; ?>
                             <?php elseif ( 'checkbox' === $type ) : ?>
                                 <div class="form-check form-switch">
@@ -149,9 +149,9 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
                     <div class="form-group">
                         <button type="submit" class="btn btn-primary lahuta-form__input lahuta-form__input--submit" id="lahuta-event-submit">
                             <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
-                            <span data-event-submit-label><?php esc_html_e( 'Add event', 'lahuta-plugin' ); ?></span>
+                            <span data-event-submit-label><?php esc_html_e( 'Add event', 'lahuta-rest-api' ); ?></span>
                         </button>
-                        <button type="button" class="btn btn-secondary" id="lahuta-event-cancel" hidden><?php esc_html_e( 'Cancel edit', 'lahuta-plugin' ); ?></button>
+                        <button type="button" class="btn btn-secondary" id="lahuta-event-cancel" hidden><?php esc_html_e( 'Cancel edit', 'lahuta-rest-api' ); ?></button>
                     </div>
                 </form>
             </div>

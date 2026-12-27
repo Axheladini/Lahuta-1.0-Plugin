@@ -6,7 +6,7 @@
     $(function() {
         const settings = window.LahutaPluginSettings;
         const $forms = $(
-            '#lahuta-plugin-settings-form, #lahuta-contact-settings-form, #lahuta-about-settings-form'
+            '#lahuta-plugin-settings-form, #lahuta-contact-settings-form, #lahuta-about-settings-form, #lahuta-home-settings-form'
         );
 
         if (!$forms.length || !settings) {
@@ -19,6 +19,12 @@
             '[data-contact-page-image-input], [data-about-image-input]',
             handleContactPageImageChange
         );
+
+        const $homeForm = $forms.filter('#lahuta-home-settings-form');
+        if ($homeForm.length) {
+            $homeForm.on('change', '#lahuta-home-media-source', updateHomeMediaFields);
+            updateHomeMediaFields();
+        }
 
         function handleSettingsSubmit(event) {
             event.preventDefault();
@@ -107,6 +113,16 @@
                 .on('error.contactPageImagePreview', function() {
                     $(this).prop('hidden', true);
                 });
+        }
+
+        function updateHomeMediaFields() {
+            const isImageSource = $('#lahuta-home-media-source').val() === 'image';
+            $('#lahuta-home-image-description')
+                .closest('.lahuta-setting-row')
+                .toggle(isImageSource);
+            $('#lahuta-home-gallery')
+                .closest('.lahuta-setting-row')
+                .toggle(!isImageSource);
         }
 
         function serializeForm($form) {

@@ -45,12 +45,12 @@
                     <div class="form-group">
                     <label for="categoryName" class="lahuta-form__label"><?php esc_html_e( 'Category name', 'lahuta-rest-api' ); ?></label>
                     <input type="text" name="categoryName" id="categoryName" class="form-control lahuta-form__input lahuta-form__input--cat" aria-describedby="categoryName">
-                    <small id="categoryNameError" class="form-text text-muted lahuta-form__error">Category name is required and must be between 5 and 200 characters.</small>
+                    <small id="categoryNameError" class="form-text text-muted lahuta-form__error"><?php esc_html_e( 'Category name is required and must be between 5 and 200 characters.', 'lahuta-rest-api' ); ?></small>
                 </div>
                     <div class="form-group">
                     <label for="categoryDescription" class="lahuta-form__label"><?php esc_html_e( 'Description', 'lahuta-rest-api' ); ?></label>
                     <textarea name="categoryDescription" id="categoryDescription" class="form-control lahuta-form__input lahuta-form__input--desc" rows="3"></textarea>
-                    <small id="categoryDescriptionError" class="form-text text-muted lahuta-form__error">Description is required and must not exceed 500 characters.</small>
+                    <small id="categoryDescriptionError" class="form-text text-muted lahuta-form__error"><?php esc_html_e( 'Description is required and must not exceed 500 characters.', 'lahuta-rest-api' ); ?></small>
                 </div>
                 <div class="form-group">
                     <label for="categoryParent" class="lahuta-form__label"><?php esc_html_e( 'Category parent', 'lahuta-rest-api' ); ?></label>

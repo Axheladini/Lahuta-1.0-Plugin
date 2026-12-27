@@ -114,8 +114,10 @@ final class AddNewGallery {
                     'of'               => __( 'of', 'lahuta-rest-api' ),
                     'previous'         => __( 'Previous', 'lahuta-rest-api' ),
                     'next'             => __( 'Next', 'lahuta-rest-api' ),
+                    /* translators: %s: Gallery title. */
                     'deleteConfirm'    => __( 'Delete the gallery "%s" and all of its images? This cannot be undone.', 'lahuta-rest-api' ),
                     'requestFailed'    => __( 'The request failed. Please try again.', 'lahuta-rest-api' ),
+                    'jqueryMissing'    => __( 'jQuery is not available. Reload the page and try again.', 'lahuta-rest-api' ),
                 ),
             )
         );

@@ -819,5 +819,5 @@ if (window.jQuery) {
 
     }); // end of document ready
 } else {
-    alert('Jquery not loaded or not available');
+    alert(LahutaGallery.strings.jqueryMissing);
 }

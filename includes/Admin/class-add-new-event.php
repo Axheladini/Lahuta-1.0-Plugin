@@ -46,38 +46,38 @@ final class AddNewEvent {
                 'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
                 'nonce'    => wp_create_nonce( self::NONCE_ACTION ),
                 'strings'  => array(
-                    'add'            => __( 'Add event', 'lahuta-plugin' ),
-                    'edit'           => __( 'Edit event', 'lahuta-plugin' ),
-                    'update'         => __( 'Update event', 'lahuta-plugin' ),
-                    'editAction'     => __( 'Edit', 'lahuta-plugin' ),
-                    'deleteAction'   => __( 'Delete', 'lahuta-plugin' ),
+                    'add'            => __( 'Add event', 'lahuta-rest-api' ),
+                    'edit'           => __( 'Edit event', 'lahuta-rest-api' ),
+                    'update'         => __( 'Update event', 'lahuta-rest-api' ),
+                    'editAction'     => __( 'Edit', 'lahuta-rest-api' ),
+                    'deleteAction'   => __( 'Delete', 'lahuta-rest-api' ),
                     /* translators: %s: Event title. */
-                    'deleteConfirm'  => __( 'Delete “%s”?', 'lahuta-plugin' ),
-                    'chooseImage'    => __( 'Choose an event thumbnail', 'lahuta-plugin' ),
-                    'useImage'       => __( 'Use this image', 'lahuta-plugin' ),
-                    'empty'          => __( 'No events found.', 'lahuta-plugin' ),
-                    'error'          => __( 'The event request failed. Please try again.', 'lahuta-plugin' ),
-                    'unavailable'    => __( 'WordPress is temporarily unavailable (HTTP 503). An update may be in progress. Try again when the site is available.', 'lahuta-plugin' ),
-                    'sessionExpired' => __( 'Your WordPress session expired. Sign in again before retrying.', 'lahuta-plugin' ),
-                    'handlerMissing' => __( 'WordPress could not find the event action. Check that you are signed in and the Lahuta plugin is active.', 'lahuta-plugin' ),
-                    'offline'        => __( 'The browser could not reach WordPress. Check the connection to the site and try again.', 'lahuta-plugin' ),
-                    'timeout'        => __( 'WordPress took too long to respond. Check the Events list before retrying a save.', 'lahuta-plugin' ),
-                    'tooLarge'       => __( 'The request exceeds the server size limit (HTTP 413). Shorten the event description and try again.', 'lahuta-plugin' ),
+                    'deleteConfirm'  => __( 'Delete “%s”?', 'lahuta-rest-api' ),
+                    'chooseImage'    => __( 'Choose an event thumbnail', 'lahuta-rest-api' ),
+                    'useImage'       => __( 'Use this image', 'lahuta-rest-api' ),
+                    'empty'          => __( 'No events found.', 'lahuta-rest-api' ),
+                    'error'          => __( 'The event request failed. Please try again.', 'lahuta-rest-api' ),
+                    'unavailable'    => __( 'WordPress is temporarily unavailable (HTTP 503). An update may be in progress. Try again when the site is available.', 'lahuta-rest-api' ),
+                    'sessionExpired' => __( 'Your WordPress session expired. Sign in again before retrying.', 'lahuta-rest-api' ),
+                    'handlerMissing' => __( 'WordPress could not find the event action. Check that you are signed in and the Lahuta plugin is active.', 'lahuta-rest-api' ),
+                    'offline'        => __( 'The browser could not reach WordPress. Check the connection to the site and try again.', 'lahuta-rest-api' ),
+                    'timeout'        => __( 'WordPress took too long to respond. Check the Events list before retrying a save.', 'lahuta-rest-api' ),
+                    'tooLarge'       => __( 'The request exceeds the server size limit (HTTP 413). Shorten the event description and try again.', 'lahuta-rest-api' ),
                     /* translators: %s: HTTP status code. */
-                    'serverError'    => __( 'WordPress or its web server returned HTTP %s. Check the Events list and the WordPress debug log before retrying a save.', 'lahuta-plugin' ),
+                    'serverError'    => __( 'WordPress or its web server returned HTTP %s. Check the Events list and the WordPress debug log before retrying a save.', 'lahuta-rest-api' ),
                     /* translators: %s: HTTP status code. */
-                    'invalidResponse' => __( 'WordPress returned an unexpected response (HTTP %s). Check the WordPress debug log.', 'lahuta-plugin' ),
+                    'invalidResponse' => __( 'WordPress returned an unexpected response (HTTP %s). Check the WordPress debug log.', 'lahuta-rest-api' ),
                     /* translators: %s: HTTP status code. */
-                    'httpStatus'     => __( 'HTTP %s', 'lahuta-plugin' ),
+                    'httpStatus'     => __( 'HTTP %s', 'lahuta-rest-api' ),
                     /* translators: %s: Event save reference. */
-                    'reference'      => __( 'Reference: %s', 'lahuta-plugin' ),
-                    'invalid'        => __( 'Review the highlighted fields.', 'lahuta-plugin' ),
-                    'untitled'       => __( '(No title)', 'lahuta-plugin' ),
-                    'previous'       => __( 'Previous', 'lahuta-plugin' ),
-                    'next'           => __( 'Next', 'lahuta-plugin' ),
+                    'reference'      => __( 'Reference: %s', 'lahuta-rest-api' ),
+                    'invalid'        => __( 'Review the highlighted fields.', 'lahuta-rest-api' ),
+                    'untitled'       => __( '(No title)', 'lahuta-rest-api' ),
+                    'previous'       => __( 'Previous', 'lahuta-rest-api' ),
+                    'next'           => __( 'Next', 'lahuta-rest-api' ),
                     /* translators: %1$s: Current page number. %2$s: Total pages. */
-                    'page'           => __( 'Page %1$s of %2$s', 'lahuta-plugin' ),
-                    'legacyCategory' => __( 'Previously saved category', 'lahuta-plugin' ),
+                    'page'           => __( 'Page %1$s of %2$s', 'lahuta-rest-api' ),
+                    'legacyCategory' => __( 'Previously saved category', 'lahuta-rest-api' ),
                 ),
             )
         );
@@ -101,79 +101,79 @@ final class AddNewEvent {
 
     private static function status_options(): array {
         return array(
-            'upcoming'  => __( 'Upcoming', 'lahuta-plugin' ),
-            'ongoing'   => __( 'Ongoing', 'lahuta-plugin' ),
-            'completed' => __( 'Completed', 'lahuta-plugin' ),
-            'cancelled' => __( 'Cancelled', 'lahuta-plugin' ),
-            'postponed' => __( 'Postponed', 'lahuta-plugin' ),
+            'upcoming'  => __( 'Upcoming', 'lahuta-rest-api' ),
+            'ongoing'   => __( 'Ongoing', 'lahuta-rest-api' ),
+            'completed' => __( 'Completed', 'lahuta-rest-api' ),
+            'cancelled' => __( 'Cancelled', 'lahuta-rest-api' ),
+            'postponed' => __( 'Postponed', 'lahuta-rest-api' ),
         );
     }
 
     private static function category_options( string $artist_type ): array {
         $categories = array(
             'other' => array(
-                'other' => __( 'Other', 'lahuta-plugin' ),
+                'other' => __( 'Other', 'lahuta-rest-api' ),
             ),
             'musician' => array(
-                'concert'          => __( 'Concert', 'lahuta-plugin' ),
-                'live-performance' => __( 'Live Performance', 'lahuta-plugin' ),
-                'tour-date'        => __( 'Tour Date', 'lahuta-plugin' ),
-                'festival'         => __( 'Festival', 'lahuta-plugin' ),
-                'album-release'    => __( 'Album Release', 'lahuta-plugin' ),
-                'listening-session' => __( 'Listening Session', 'lahuta-plugin' ),
-                'music-workshop'   => __( 'Music Workshop', 'lahuta-plugin' ),
-                'meet-greet'       => __( 'Meet & Greet', 'lahuta-plugin' ),
-                'dj-set'           => __( 'DJ Set', 'lahuta-plugin' ),
-                'jam-session'      => __( 'Jam Session', 'lahuta-plugin' ),
+                'concert'          => __( 'Concert', 'lahuta-rest-api' ),
+                'live-performance' => __( 'Live Performance', 'lahuta-rest-api' ),
+                'tour-date'        => __( 'Tour Date', 'lahuta-rest-api' ),
+                'festival'         => __( 'Festival', 'lahuta-rest-api' ),
+                'album-release'    => __( 'Album Release', 'lahuta-rest-api' ),
+                'listening-session' => __( 'Listening Session', 'lahuta-rest-api' ),
+                'music-workshop'   => __( 'Music Workshop', 'lahuta-rest-api' ),
+                'meet-greet'       => __( 'Meet & Greet', 'lahuta-rest-api' ),
+                'dj-set'           => __( 'DJ Set', 'lahuta-rest-api' ),
+                'jam-session'      => __( 'Jam Session', 'lahuta-rest-api' ),
             ),
             'painter' => array(
-                'exhibition'             => __( 'Exhibition', 'lahuta-plugin' ),
-                'art-opening-vernissage' => __( 'Art Opening / Vernissage', 'lahuta-plugin' ),
-                'gallery-presentation'   => __( 'Gallery Presentation', 'lahuta-plugin' ),
-                'art-fair'               => __( 'Art Fair', 'lahuta-plugin' ),
-                'open-studio'            => __( 'Open Studio', 'lahuta-plugin' ),
-                'workshop'               => __( 'Workshop', 'lahuta-plugin' ),
-                'artist-talk'            => __( 'Artist Talk', 'lahuta-plugin' ),
-                'live-painting'          => __( 'Live Painting', 'lahuta-plugin' ),
-                'art-residency'          => __( 'Art Residency', 'lahuta-plugin' ),
+                'exhibition'             => __( 'Exhibition', 'lahuta-rest-api' ),
+                'art-opening-vernissage' => __( 'Art Opening / Vernissage', 'lahuta-rest-api' ),
+                'gallery-presentation'   => __( 'Gallery Presentation', 'lahuta-rest-api' ),
+                'art-fair'               => __( 'Art Fair', 'lahuta-rest-api' ),
+                'open-studio'            => __( 'Open Studio', 'lahuta-rest-api' ),
+                'workshop'               => __( 'Workshop', 'lahuta-rest-api' ),
+                'artist-talk'            => __( 'Artist Talk', 'lahuta-rest-api' ),
+                'live-painting'          => __( 'Live Painting', 'lahuta-rest-api' ),
+                'art-residency'          => __( 'Art Residency', 'lahuta-rest-api' ),
             ),
             'photographer' => array(
-                'photography-exhibition' => __( 'Photography Exhibition', 'lahuta-plugin' ),
-                'film-screening'         => __( 'Film Screening', 'lahuta-plugin' ),
-                'film-premiere'          => __( 'Film Premiere', 'lahuta-plugin' ),
-                'photography-workshop'   => __( 'Photography Workshop', 'lahuta-plugin' ),
-                'photo-walk'             => __( 'Photo Walk', 'lahuta-plugin' ),
-                'portfolio-presentation' => __( 'Portfolio Presentation', 'lahuta-plugin' ),
-                'documentary-screening'  => __( 'Documentary Screening', 'lahuta-plugin' ),
+                'photography-exhibition' => __( 'Photography Exhibition', 'lahuta-rest-api' ),
+                'film-screening'         => __( 'Film Screening', 'lahuta-rest-api' ),
+                'film-premiere'          => __( 'Film Premiere', 'lahuta-rest-api' ),
+                'photography-workshop'   => __( 'Photography Workshop', 'lahuta-rest-api' ),
+                'photo-walk'             => __( 'Photo Walk', 'lahuta-rest-api' ),
+                'portfolio-presentation' => __( 'Portfolio Presentation', 'lahuta-rest-api' ),
+                'documentary-screening'  => __( 'Documentary Screening', 'lahuta-rest-api' ),
             ),
             'designer' => array(
-                'fashion-show'            => __( 'Fashion Show', 'lahuta-plugin' ),
-                'design-exhibition'      => __( 'Design Exhibition', 'lahuta-plugin' ),
-                'product-launch'         => __( 'Product Launch', 'lahuta-plugin' ),
-                'collection-presentation' => __( 'Collection Presentation', 'lahuta-plugin' ),
-                'design-workshop'        => __( 'Design Workshop', 'lahuta-plugin' ),
-                'creative-conference'    => __( 'Creative Conference', 'lahuta-plugin' ),
-                'trade-fair'              => __( 'Trade Fair', 'lahuta-plugin' ),
-                'portfolio-presentation' => __( 'Portfolio Presentation', 'lahuta-plugin' ),
+                'fashion-show'            => __( 'Fashion Show', 'lahuta-rest-api' ),
+                'design-exhibition'      => __( 'Design Exhibition', 'lahuta-rest-api' ),
+                'product-launch'         => __( 'Product Launch', 'lahuta-rest-api' ),
+                'collection-presentation' => __( 'Collection Presentation', 'lahuta-rest-api' ),
+                'design-workshop'        => __( 'Design Workshop', 'lahuta-rest-api' ),
+                'creative-conference'    => __( 'Creative Conference', 'lahuta-rest-api' ),
+                'trade-fair'              => __( 'Trade Fair', 'lahuta-rest-api' ),
+                'portfolio-presentation' => __( 'Portfolio Presentation', 'lahuta-rest-api' ),
             ),
             'actor' => array(
-                'theatre-performance' => __( 'Theatre Performance', 'lahuta-plugin' ),
-                'film-screening'      => __( 'Film Screening', 'lahuta-plugin' ),
-                'premiere'            => __( 'Premiere', 'lahuta-plugin' ),
-                'dance-performance'   => __( 'Dance Performance', 'lahuta-plugin' ),
-                'comedy-show'         => __( 'Comedy Show', 'lahuta-plugin' ),
-                'public-reading'      => __( 'Public Reading', 'lahuta-plugin' ),
-                'festival'            => __( 'Festival', 'lahuta-plugin' ),
-                'live-show'           => __( 'Live Show', 'lahuta-plugin' ),
+                'theatre-performance' => __( 'Theatre Performance', 'lahuta-rest-api' ),
+                'film-screening'      => __( 'Film Screening', 'lahuta-rest-api' ),
+                'premiere'            => __( 'Premiere', 'lahuta-rest-api' ),
+                'dance-performance'   => __( 'Dance Performance', 'lahuta-rest-api' ),
+                'comedy-show'         => __( 'Comedy Show', 'lahuta-rest-api' ),
+                'public-reading'      => __( 'Public Reading', 'lahuta-rest-api' ),
+                'festival'            => __( 'Festival', 'lahuta-rest-api' ),
+                'live-show'           => __( 'Live Show', 'lahuta-rest-api' ),
             ),
             'writer' => array(
-                'book-reading'     => __( 'Book Reading', 'lahuta-plugin' ),
-                'book-launch'      => __( 'Book Launch', 'lahuta-plugin' ),
-                'book-signing'     => __( 'Book Signing', 'lahuta-plugin' ),
-                'literary-festival' => __( 'Literary Festival', 'lahuta-plugin' ),
-                'poetry-reading'   => __( 'Poetry Reading', 'lahuta-plugin' ),
-                'writing-workshop' => __( 'Writing Workshop', 'lahuta-plugin' ),
-                'author-talk'      => __( 'Author Talk', 'lahuta-plugin' ),
+                'book-reading'     => __( 'Book Reading', 'lahuta-rest-api' ),
+                'book-launch'      => __( 'Book Launch', 'lahuta-rest-api' ),
+                'book-signing'     => __( 'Book Signing', 'lahuta-rest-api' ),
+                'literary-festival' => __( 'Literary Festival', 'lahuta-rest-api' ),
+                'poetry-reading'   => __( 'Poetry Reading', 'lahuta-rest-api' ),
+                'writing-workshop' => __( 'Writing Workshop', 'lahuta-rest-api' ),
+                'author-talk'      => __( 'Author Talk', 'lahuta-rest-api' ),
             ),
         );
 
@@ -262,7 +262,7 @@ final class AddNewEvent {
         }
 
         if ( ! $post && ( ! current_user_can( $type->cap->create_posts ) || ! current_user_can( $type->cap->publish_posts ) ) ) {
-            wp_send_json_error( array( 'message' => __( 'You cannot create events.', 'lahuta-plugin' ) ), 403 );
+            wp_send_json_error( array( 'message' => __( 'You cannot create events.', 'lahuta-rest-api' ) ), 403 );
         }
 
         $title        = sanitize_text_field( self::request_text( 'title' ) );
@@ -277,18 +277,18 @@ final class AddNewEvent {
         $meta         = array();
 
         if ( '' === $title ) {
-            $errors['title'] = __( 'Enter an event title.', 'lahuta-plugin' );
+            $errors['title'] = __( 'Enter an event title.', 'lahuta-rest-api' );
         }
         $plain_text = html_entity_decode( wp_strip_all_tags( $description ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
         if ( strlen( $raw_description ) > 262144 ) {
-            $errors['description'] = __( 'The event description is too large. Reduce its size and try again.', 'lahuta-plugin' );
+            $errors['description'] = __( 'The event description is too large. Reduce its size and try again.', 'lahuta-rest-api' );
         } elseif ( '' === trim( str_replace( "\u{00A0}", ' ', $plain_text ) ) ) {
-            $errors['description'] = __( 'Enter an event description.', 'lahuta-plugin' );
+            $errors['description'] = __( 'Enter an event description.', 'lahuta-rest-api' );
         }
         if ( ! $thumbnail_id || ! current_user_can( 'read_post', $thumbnail_id )
             || ! wp_attachment_is_image( $thumbnail_id ) || ! in_array( get_post_mime_type( $thumbnail_id ), self::THUMBNAIL_MIMES, true )
             || ! wp_get_attachment_image_url( $thumbnail_id, 'thumbnail' ) || 'trash' === get_post_status( $thumbnail_id ) ) {
-            $errors['thumbnail_id'] = __( 'Choose a valid image for the event thumbnail.', 'lahuta-plugin' );
+            $errors['thumbnail_id'] = __( 'Choose a valid image for the event thumbnail.', 'lahuta-rest-api' );
         }
 
         $submitted = isset( $_POST['fields'] ) && is_array( $_POST['fields'] ) ? wp_unslash( $_POST['fields'] ) : array();
@@ -305,16 +305,16 @@ final class AddNewEvent {
         $end_time   = 'lahuta_event_endning_time';
         if ( isset( $meta['event_date'], $meta['ende_date'], $meta[ $start_time ], $meta[ $end_time ] ) ) {
             if ( $meta['ende_date'] < $meta['event_date'] ) {
-                $errors['ende_date'] = __( 'The end date must be on or after the start date.', 'lahuta-plugin' );
+                $errors['ende_date'] = __( 'The end date must be on or after the start date.', 'lahuta-rest-api' );
             } elseif ( $meta['ende_date'] === $meta['event_date'] && $meta[ $end_time ] < $meta[ $start_time ] ) {
-                $errors[ $end_time ] = __( 'The end time must be on or after the start time.', 'lahuta-plugin' );
+                $errors[ $end_time ] = __( 'The end time must be on or after the start time.', 'lahuta-rest-api' );
             }
         }
 
         if ( $errors ) {
             wp_send_json_error(
                 array(
-                    'message' => __( 'Review the highlighted fields.', 'lahuta-plugin' ),
+                    'message' => __( 'Review the highlighted fields.', 'lahuta-rest-api' ),
                     'fields'  => $errors,
                 ),
                 422
@@ -354,7 +354,7 @@ final class AddNewEvent {
         wp_send_json_success(
             array(
                 'id'      => $saved_id,
-                'message' => $post ? __( 'Event updated.', 'lahuta-plugin' ) : __( 'Event added.', 'lahuta-plugin' ),
+                'message' => $post ? __( 'Event updated.', 'lahuta-rest-api' ) : __( 'Event added.', 'lahuta-rest-api' ),
             )
         );
     }
@@ -369,10 +369,10 @@ final class AddNewEvent {
         error_log( sprintf( '[Lahuta Events %s] Save failed: %s. Event ID: %d.%s', $reference, $code, $event_id, $detail ) );
 
         $message = match ( $code ) {
-            'db_insert_error', 'db_update_error' => __( 'WordPress could not write the event to the database.', 'lahuta-plugin' ),
-            'invalid_post' => __( 'The event no longer exists. Reload the Events list before making changes.', 'lahuta-plugin' ),
-            'invalid_post_type' => __( 'WordPress has not registered the event post type. Check that the Lahuta plugin loaded correctly.', 'lahuta-plugin' ),
-            default => __( 'WordPress could not confirm the save. Check the Events list before trying again.', 'lahuta-plugin' ),
+            'db_insert_error', 'db_update_error' => __( 'WordPress could not write the event to the database.', 'lahuta-rest-api' ),
+            'invalid_post' => __( 'The event no longer exists. Reload the Events list before making changes.', 'lahuta-rest-api' ),
+            'invalid_post_type' => __( 'WordPress has not registered the event post type. Check that the Lahuta plugin loaded correctly.', 'lahuta-rest-api' ),
+            default => __( 'WordPress could not confirm the save. Check the Events list before trying again.', 'lahuta-rest-api' ),
         };
         wp_send_json_error(
             array(
@@ -389,33 +389,33 @@ final class AddNewEvent {
         $post = $this->require_event( $this->request_id(), 'delete_post' );
 
         if ( ! wp_trash_post( $post->ID ) ) {
-            wp_send_json_error( array( 'message' => __( 'The event could not be deleted.', 'lahuta-plugin' ) ), 500 );
+            wp_send_json_error( array( 'message' => __( 'The event could not be deleted.', 'lahuta-rest-api' ) ), 500 );
         }
 
-        wp_send_json_success( array( 'message' => __( 'Event deleted.', 'lahuta-plugin' ) ) );
+        wp_send_json_success( array( 'message' => __( 'Event deleted.', 'lahuta-rest-api' ) ) );
     }
 
     private function authorize(): void {
         if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
-            wp_send_json_error( array( 'message' => __( 'This action requires a POST request.', 'lahuta-plugin' ) ), 405 );
+            wp_send_json_error( array( 'message' => __( 'This action requires a POST request.', 'lahuta-rest-api' ) ), 405 );
         }
 
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( array( 'message' => __( 'Your account does not have permission to manage events.', 'lahuta-plugin' ) ), 403 );
+            wp_send_json_error( array( 'message' => __( 'Your account does not have permission to manage events.', 'lahuta-rest-api' ) ), 403 );
         }
         if ( ! check_ajax_referer( self::NONCE_ACTION, 'nonce', false ) ) {
-            wp_send_json_error( array( 'message' => __( 'This event form has expired. Copy any unsaved details, reload the page, and try again.', 'lahuta-plugin' ) ), 403 );
+            wp_send_json_error( array( 'message' => __( 'This event form has expired. Copy any unsaved details, reload the page, and try again.', 'lahuta-rest-api' ) ), 403 );
         }
     }
 
     private function require_event( int $id, string $capability ): \WP_Post {
         $post = $id > 0 ? get_post( $id ) : null;
         if ( ! $post || ArtistEvents::POST_TYPE !== $post->post_type || ! in_array( $post->post_status, self::STATUSES, true ) ) {
-            wp_send_json_error( array( 'message' => __( 'This event could not be found.', 'lahuta-plugin' ) ), 404 );
+            wp_send_json_error( array( 'message' => __( 'This event could not be found.', 'lahuta-rest-api' ) ), 404 );
         }
 
         if ( ! current_user_can( $capability, $id ) ) {
-            wp_send_json_error( array( 'message' => __( 'You do not have permission to change this event.', 'lahuta-plugin' ) ), 403 );
+            wp_send_json_error( array( 'message' => __( 'You do not have permission to change this event.', 'lahuta-rest-api' ) ), 403 );
         }
 
         return $post;
@@ -429,7 +429,7 @@ final class AddNewEvent {
 
         $id = is_string( $value ) ? filter_var( $value, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) ) : false;
         if ( false === $id ) {
-            wp_send_json_error( array( 'message' => __( 'The event ID is invalid.', 'lahuta-plugin' ) ), 400 );
+            wp_send_json_error( array( 'message' => __( 'The event ID is invalid.', 'lahuta-rest-api' ) ), 400 );
         }
 
         return $id;
@@ -450,17 +450,25 @@ final class AddNewEvent {
 
     public static function field_error( array $field ): string {
         $messages = array(
-            'select'  => __( 'Select a value for %s.', 'lahuta-plugin' ),
-            'gallery' => __( 'Select an existing gallery for %s.', 'lahuta-plugin' ),
-            'date'    => __( 'Enter a valid date for %s.', 'lahuta-plugin' ),
-            'time'    => __( 'Enter a valid time for %s.', 'lahuta-plugin' ),
-            'url'     => __( 'Enter a valid HTTP or HTTPS URL for %s.', 'lahuta-plugin' ),
-            'email'   => __( 'Enter a valid email address for %s.', 'lahuta-plugin' ),
-            'decimal' => __( 'Enter a nonnegative amount with up to two decimal places for %s.', 'lahuta-plugin' ),
-            'integer' => __( 'Enter a nonnegative whole number for %s.', 'lahuta-plugin' ),
+            /* translators: %s: Event field label. */
+            'select'  => __( 'Select a value for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'gallery' => __( 'Select an existing gallery for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'date'    => __( 'Enter a valid date for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'time'    => __( 'Enter a valid time for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'url'     => __( 'Enter a valid HTTP or HTTPS URL for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'email'   => __( 'Enter a valid email address for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'decimal' => __( 'Enter a nonnegative amount with up to two decimal places for %s.', 'lahuta-rest-api' ),
+            /* translators: %s: Event field label. */
+            'integer' => __( 'Enter a nonnegative whole number for %s.', 'lahuta-rest-api' ),
         );
         /* translators: %s: Event field label. */
-        $message = $messages[ $field['type'] ] ?? __( 'Enter a value for %s.', 'lahuta-plugin' );
+        $message = $messages[ $field['type'] ] ?? __( 'Enter a value for %s.', 'lahuta-rest-api' );
 
         return sprintf( $message, $field['label'] );
     }

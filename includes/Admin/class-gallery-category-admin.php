@@ -64,9 +64,11 @@ final class GalleryCategoryAdmin {
                     'noParent'       => __( 'None', 'lahuta-rest-api' ),
                     'noCategories'   => __( 'No gallery categories yet.', 'lahuta-rest-api' ),
                     'noMatchingCategories' => __( 'No categories match your search.', 'lahuta-rest-api' ),
+                    /* translators: %s: Gallery category name. */
                     'deleteConfirm'  => __( 'Delete "%s"? This will remove the category from assigned galleries.', 'lahuta-rest-api' ),
                     'notFound'       => __( 'Could not find that category. Refresh the category list and try again.', 'lahuta-rest-api' ),
                     'requestFailed'  => __( 'The category request failed. Please try again.', 'lahuta-rest-api' ),
+                    'jqueryMissing'  => __( 'jQuery is not available. Reload the page and try again.', 'lahuta-rest-api' ),
                 ),
             )
         );

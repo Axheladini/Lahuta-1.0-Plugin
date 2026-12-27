@@ -1,7 +1,7 @@
 <div class="lahuta-gallery-cat-mng container-fluid">
     <div class="row">
         <div class="col-md-7">
-            <p><?php esc_html_e( 'Fill in the details below to create a new gallery.', 'lahuta-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Fill in the details below to create a new gallery.', 'lahuta-rest-api' ); ?></p>
             <div id="lahuta-gallery-status" class="mb-3" role="status" aria-live="polite"></div>
             <div class="lahuta-category-search mb-3 lahuta-search">
                 <label for="lahuta-gallery-search" class="form-label lahuta-search">

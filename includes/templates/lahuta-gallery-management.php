@@ -17,7 +17,7 @@
                 aria-controls="galleries"
                 aria-selected="true"
             >
-            <?php /* echo __('Galleries', 'lahuta-plugin'); */ ?>
+            <?php /* esc_html_e( 'Galleries', 'lahuta-rest-api' ); */ ?>
             </button> -->
 
             <button
@@ -30,7 +30,7 @@
                 aria-controls="add-gallery"
                 aria-selected="true"
             >
-            <?php echo __('Manage Galleries', 'lahuta-plugin'); ?>
+            <?php esc_html_e( 'Manage Galleries', 'lahuta-rest-api' ); ?>
             </button>
 
             <button
@@ -43,7 +43,7 @@
                 aria-controls="gallery-categories"
                 aria-selected="false"
             >
-            <?php echo __('Gallery Categories', 'lahuta-plugin'); ?>
+            <?php esc_html_e( 'Gallery Categories', 'lahuta-rest-api' ); ?>
             </button>
         </div>
     </div>
@@ -68,7 +68,7 @@
             aria-labelledby="gallery-categories-tab"
             tabindex="0"
             >
-            <h4 class="lahuta-h4"><?php echo __('Manage your gallery categories.', 'lahuta-plugin'); ?></h4>
+            <h4 class="lahuta-h4"><?php esc_html_e( 'Manage your gallery categories.', 'lahuta-rest-api' ); ?></h4>
 
             <!-- Include the gallery category management template --> 
             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-gallery-category-management.php'; ?>

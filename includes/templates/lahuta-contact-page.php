@@ -14,7 +14,7 @@
         <div class="row align-items-center mt-3">
             <div class="col-auto">
                 <button type="submit" class="btn btn-success">
-                    <?php esc_html_e( 'Save Contact Settings', 'lahuta-plugin' ); ?>
+                    <?php esc_html_e( 'Save Contact Settings', 'lahuta-rest-api' ); ?>
                 </button>
             </div>
             <div class="col">

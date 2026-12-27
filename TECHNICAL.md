@@ -92,6 +92,40 @@ Keep the REST route and response format plugin-agnostic. Add a provider adapter 
 
 Test `/lahuta-about` with no `lang`, with `lang=de`, with another active language, and with an invalid code. Verify that biography, headings, and statement match the selected language; that event results are translated/filtered as configured; that the response keeps the same keys; that disabling a feature still hides its content; and that the active language is restored after the request's scoped work.
 
+# Home module
+
+The Home tab is the first admin tab and is rendered by `includes/templates/lahuta-home-template.php`. It has feature switches and a main-media source selector, followed by fields for the heading, short introduction, occupation, image description, and gallery selection. Home values are stored in the existing `lahuta_plugin_settings` option and are saved through the authenticated settings AJAX handler with its nonce and `manage_options` check. Text fields are sanitized and length-limited; rich text is sanitized with `wp_kses_post()`. The gallery selector includes published Lahuta galleries only and rejects IDs that do not resolve to a published gallery.
+
+When the Home media source is **Artist image**, the endpoint uses the image configured on the About tab and the Home-specific image description. When it is **Gallery**, it returns the selected published gallery and its published main image. If there are no published galleries, the selector explains that a gallery must be added and published first.
+
+`includes/REST/class-home-api.php` registers the public `GET /wp-json/wp/v2/lahuta-home` endpoint. It returns Home feature flags and only returns enabled text content. The optional About teaser uses the saved About biography, returns a plain-text excerpt and provides the About REST endpoint for clients that need the full content. Latest galleries are limited to two published posts; latest events are limited to four published event posts ordered by event date descending. Event results include validated dates and times, status and status label, featured image URL, and permalink. Selected and latest gallery results include their name, publication date and local publication time (`H:i`), status, excerpt, permalink, and main image details. Drafts, private posts, password-protected galleries, and unpublished gallery images are not exposed.
+
+The response shape is:
+
+```json
+{
+  "occupation_enabled": false,
+  "occupation": "",
+  "introduction_enabled": false,
+  "heading": "",
+  "introduction": "",
+  "main_media_source": "image",
+  "main_image": null,
+  "image_description": "",
+  "selected_gallery_id": 0,
+  "selected_gallery": null,
+  "about_section_enabled": false,
+  "about_section": null,
+  "last_galleries_enabled": false,
+  "last_galleries": [],
+  "last_events_enabled": false,
+  "last_events": [],
+  "contact_cta_enabled": false
+}
+```
+
+The frontend should check each feature flag before rendering its content. `main_image` is an object with the attachment ID, URL, and description when an About image is configured and selected; otherwise it is `null`. `selected_gallery` is `null` unless Gallery is selected and a valid published gallery is saved. `last_galleries` and `last_events` are empty arrays when their features are disabled.
+
 # Contact module
 
 ## Admin settings
