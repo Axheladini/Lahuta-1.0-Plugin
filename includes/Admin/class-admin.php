@@ -107,7 +107,7 @@ class LahutaAdmin {
 
     public function render_lahuta_admin_page() {
        
-       $gallery_categories = GalleryCategoryAdmin::get_categories_data();
+        $gallery_categories = GalleryCategoryAdmin::get_categories_data();
         $gallery_category_load_error = '';
 
         if ( is_wp_error( $gallery_categories ) ) {
@@ -118,10 +118,7 @@ class LahutaAdmin {
         ?>
 
         <div class="container-sm lahuta-admin-container">
-            <h3><?php esc_html_e( 'Lahuta', 'lahuta-admin' ); ?></h3>
-            <p><?php esc_html_e( 'Welcome to Lahuta RESTful WP Plugin for creatives', 'lahuta-admin' ); ?></p>
-            
-             
+            <h3 class="lahuta-logo-title"><?php esc_html_e( 'Lahuta.', 'lahuta-admin' ); ?></h3>            
                     <ul class="nav nav-tabs lahuta-admin-nav" id="myTabs" role="tablist">
                         <li class="nav-item lahuta-admin-nav__item" role="presentation">
                             <button class="nav-link active"

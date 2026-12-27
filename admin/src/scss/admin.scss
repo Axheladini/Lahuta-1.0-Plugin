@@ -1,29 +1,46 @@
 @use 'variables' as *;
 
+.lahuta-logo-title{
+   color: $primary !important;
+   margin: 17px !important;
+   font-weight: 600;
+}
 /* Lahuta main tabs style */
 .lahuta-admin-container{
     background-color: $body-bg;
     margin: 0.8rem;
     padding: 12px;
     max-width: 98%;
+    border-radius: 12px !important;
+    border: 1px solid $lahuta_ux_border;
 }
 
 .lahuta-admin-nav{
   &__item {
-    margin-bottom: 0px !important;
+    margin-bottom: 12px;
+    margin-left: 3px;
+    margin-right: 3px;
     .nav-link{
-       margin-left: -1px !important;
-       color: $primary !important;
-        &.active {
-            color: $lahuta_dark !important;
+          margin-left: -1px !important;
+          color: $lahuta-font-first !important;
+          padding: 3px 15px!important;
+          border-radius: 5px !important;
+          font-weight: 400 !important;
+        &.active, &:hover {
+            color: $primary !important;
+            background-color: $lahuta-light !important;
+            border-color: none !important;
+            font-weight: 600 !important;
         }
-
+        &:hover{
+          font-weight: 400 !important;
+        }
     }
   }
 }
 .lahuta-admin-tabs{
   &__content {
-    background-color: #ffffff !important;
+    //background-color: #ffffff !important;
     padding: 1.5rem !important;
   }
 }
