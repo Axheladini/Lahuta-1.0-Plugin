@@ -156,8 +156,10 @@ class LahutaAdmin {
                                     data-bs-toggle="tab"
                                     data-bs-target="#tab4"
                                     type="button"
-                                    role="tab">
-                                <?php echo __('About', 'lahuta-plugin');  ?>
+                                    role="tab"
+                                    aria-controls="tab4"
+                                    aria-selected="false">
+                                <?php esc_html_e( 'About', 'lahuta-plugin' ); ?>
                             </button>
                         </li>
                         <li class="nav-item lahuta-admin-nav__item" role="presentation">
@@ -210,9 +212,8 @@ class LahutaAdmin {
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="tab4" role="tabpanel"
-                            aria-labelledby="development-tab">
-                            <h4>About</h4>
-                            <p>About the plugin.</p>
+                            aria-labelledby="artwork-tab">
+                            <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-about-template.php'; ?>
                         </div>
 
                         <div class="tab-pane fade lahuta-admin-tabs__content"

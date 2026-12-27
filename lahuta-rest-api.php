@@ -38,7 +38,8 @@ $files = array(
   'includes/PostTypes/class-gallery-image-post-type.php',
   'includes/PostTypes/class-artist-events.php',
   'includes/REST/class-lauhta-galleries-with-images.php',
-  'includes/REST/class-contact-api.php'
+  'includes/REST/class-contact-api.php',
+  'includes/REST/class-about-api.php'
 );
 
 foreach ( $files as $file ) {

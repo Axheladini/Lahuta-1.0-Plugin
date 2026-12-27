@@ -15,6 +15,11 @@ final class LahutaPluginSettings {
     public const SOCIAL_SECTION = 'lahuta_social_settings';
     public const CONTACT_SECTION = 'lahuta_contact_settings';
     public const CONTACT_PAGE_SECTION = 'lahuta_contact_page_settings';
+    public const CONTACT_FEATURES_SECTION = 'lahuta_contact_features_settings';
+    public const ABOUT_SECTION = 'lahuta_about_settings';
+    public const ABOUT_FEATURES_SECTION = 'lahuta_about_features_settings';
+    public const ABOUT_LABELS_SECTION = 'lahuta_about_labels_settings';
+    public const ABOUT_CONTENT_SECTION = 'lahuta_about_content_settings';
     public const FRONTEND_STYLING_SECTION = 'lahuta_frontend_styling_settings';
 
     private const OPTION_GROUP = 'lahuta_plugin_settings_group';
@@ -51,13 +56,33 @@ final class LahutaPluginSettings {
     private const CONTACT_PAGE_IMAGE_ENABLED_FIELD = 'lahuta-contact-page-image-enabled';
     private const CONTACT_PAGE_IMAGE_FIELD = 'lahuta-contact-page-image';
     private const CONTACT_FORM_ENABLED_FIELD = 'lahuta-contact-form-enabled';
+    private const CONTACT_PHONE_ENABLED_FIELD = 'lahuta-contact-phone-enabled';
+    private const CONTACT_PHONE_FIELD = 'lahuta-contact-phone';
+    private const ABOUT_BIOGRAPHY_ENABLED_FIELD = 'lahuta-about-biography-enabled';
+    private const ABOUT_BIOGRAPHY_FIELD = 'lahuta-about-biography';
+    private const ABOUT_IMAGE_ENABLED_FIELD = 'lahuta-about-image-enabled';
+    private const ABOUT_IMAGE_FIELD = 'lahuta-about-image';
+    private const ABOUT_RESUME_ENABLED_FIELD = 'lahuta-about-resume-enabled';
+    private const ABOUT_RESUME_FIELD = 'lahuta-about-resume';
+    private const ABOUT_STATEMENT_ENABLED_FIELD = 'lahuta-about-statement-enabled';
+    private const ABOUT_STATEMENT_FIELD = 'lahuta-about-statement';
+    private const ABOUT_EVENTS_ENABLED_FIELD = 'lahuta-about-events-enabled';
+    private const ABOUT_BIOGRAPHY_TITLE_FIELD = 'lahuta-about-biography-title';
+    private const ABOUT_STATEMENT_TITLE_FIELD = 'lahuta-about-statement-title';
+    private const ABOUT_EVENTS_TITLE_FIELD = 'lahuta-about-events-title';
     private const CONTACT_EXTRA_CONTENT_MAX_LENGTH = 20000;
+    private const CONTACT_PHONE_MAX_LENGTH = 32;
+    private const ABOUT_CONTENT_MAX_LENGTH = 20000;
+    private const ABOUT_TITLE_MAX_LENGTH = 100;
     private const CONTACT_PAGE_IMAGE_MAX_PIXELS = 64000000;
     private const CONTACT_PAGE_IMAGE_MIMES = array(
         'jpg|jpeg|jpe' => 'image/jpeg',
         'png'          => 'image/png',
         'gif'          => 'image/gif',
         'webp'         => 'image/webp',
+    );
+    private const ABOUT_RESUME_MIMES = array(
+        'pdf' => 'application/pdf',
     );
     private const CONTACT_EMAIL_SOCIAL_ID = 'lahuta-email';
     private const CONTACT_ADDRESS_FIELDS = array(
@@ -253,6 +278,13 @@ final class LahutaPluginSettings {
         $value    = array_key_exists( $field_id, $options )
             ? $options[ $field_id ]
             : $field['default'];
+        if (
+            self::ABOUT_BIOGRAPHY_TITLE_FIELD === $field_id
+            && is_string( $value )
+            && self::is_legacy_about_biography_title( $value )
+        ) {
+            $value = $field['default'];
+        }
         $name     = self::OPTION_NAME . '[' . $field_id . ']';
 
         if ( 'checkbox' === $field['type'] ) {
@@ -325,25 +357,57 @@ final class LahutaPluginSettings {
         }
 
         if ( 'image' === $field['type'] ) {
+            $input_attribute = self::ABOUT_IMAGE_FIELD === $field_id
+                ? 'data-about-image-input'
+                : 'data-contact-page-image-input';
+            $preview_attribute = self::ABOUT_IMAGE_FIELD === $field_id
+                ? 'data-about-image-preview'
+                : 'data-contact-page-image-preview';
             printf(
-                '<input class="regular-text" type="file" id="%1$s" name="%2$s" accept="image/jpeg,image/png,image/gif,image/webp" data-contact-page-image-input>',
+                '<input class="regular-text" type="file" id="%1$s" name="%2$s" accept="image/jpeg,image/png,image/gif,image/webp" %3$s>',
                 esc_attr( $field_id ),
-                esc_attr( $field_id )
+                esc_attr( $field_id ),
+                esc_attr( $input_attribute )
             );
 
-            $attachment_id = self::get_contact_page_image_id( $value );
+            $attachment_id = self::ABOUT_IMAGE_FIELD === $field_id
+                ? self::get_about_image_id( $value )
+                : self::get_contact_page_image_id( $value );
             $preview_url = $attachment_id
                 ? wp_get_attachment_image_url( $attachment_id, 'medium' )
                 : false;
             if ( $attachment_id ) {
                 $image_alt = get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
                 printf(
-                    '<img class="lahuta-contact-page-image-preview" data-contact-page-image-preview src="%1$s" alt="%2$s" style="display:block;max-width:300px;height:auto;margin-top:12px;">',
+                    '<img class="lahuta-contact-page-image-preview" %1$s src="%2$s" alt="%3$s" style="display:block;max-width:300px;height:auto;margin-top:12px;">',
+                    esc_attr( $preview_attribute ),
                     esc_url( is_string( $preview_url ) ? $preview_url : '' ),
                     esc_attr( is_string( $image_alt ) ? $image_alt : '' )
                 );
             } else {
-                echo '<img class="lahuta-contact-page-image-preview" data-contact-page-image-preview alt="" hidden style="max-width:300px;height:auto;margin-top:12px;">';
+                printf(
+                    '<img class="lahuta-contact-page-image-preview" %1$s alt="" hidden style="max-width:300px;height:auto;margin-top:12px;">',
+                    esc_attr( $preview_attribute )
+                );
+            }
+            return;
+        }
+
+        if ( 'file' === $field['type'] ) {
+            printf(
+                '<input class="regular-text" type="file" id="%1$s" name="%2$s" accept="application/pdf" data-about-resume-input>',
+                esc_attr( $field_id ),
+                esc_attr( $field_id )
+            );
+
+            $resume_id = self::get_about_resume_id( $value );
+            $resume_url = $resume_id ? wp_get_attachment_url( $resume_id ) : false;
+            if ( is_string( $resume_url ) && '' !== $resume_url ) {
+                printf(
+                    '<p><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a></p>',
+                    esc_url( $resume_url ),
+                    esc_html__( 'View saved PDF', 'lahuta-plugin' )
+                );
             }
             return;
         }
@@ -447,7 +511,15 @@ final class LahutaPluginSettings {
 
             if ( 'image' === $type ) {
                 $image_value = $input[ $field_id ] ?? self::get_saved_options()[ $field_id ] ?? 0;
-                $sanitized[ $field_id ] = self::get_contact_page_image_id( $image_value );
+                $sanitized[ $field_id ] = self::ABOUT_IMAGE_FIELD === $field_id
+                    ? self::get_about_image_id( $image_value )
+                    : self::get_contact_page_image_id( $image_value );
+                continue;
+            }
+
+            if ( 'file' === $type ) {
+                $file_value = $input[ $field_id ] ?? self::get_saved_options()[ $field_id ] ?? 0;
+                $sanitized[ $field_id ] = self::get_about_resume_id( $file_value );
                 continue;
             }
 
@@ -518,6 +590,10 @@ final class LahutaPluginSettings {
         if ( 'email' === $type ) {
             $email = sanitize_email( $value );
             return is_email( $email ) ? $email : '';
+        }
+
+        if ( 'tel' === $type ) {
+            return self::sanitize_contact_phone( $value ) ?? '';
         }
 
         if ( 'url' === $type ) {
@@ -657,7 +733,16 @@ final class LahutaPluginSettings {
             self::GALLERY_SECTION         => array( self::GALLERY_SECTION ),
             self::SOCIAL_SECTION          => array( self::SOCIAL_SECTION ),
             self::EVENT_SECTION           => array( self::EVENT_SECTION ),
-            self::CONTACT_SECTION         => array( self::CONTACT_PAGE_SECTION, self::CONTACT_SECTION ),
+            self::CONTACT_SECTION         => array(
+                self::CONTACT_FEATURES_SECTION,
+                self::CONTACT_PAGE_SECTION,
+                self::CONTACT_SECTION,
+            ),
+            self::ABOUT_SECTION           => array(
+                self::ABOUT_FEATURES_SECTION,
+                self::ABOUT_LABELS_SECTION,
+                self::ABOUT_CONTENT_SECTION,
+            ),
         );
         if ( ! is_string( $section_id ) || ! isset( $allowed_sections[ $section_id ] ) ) {
             wp_send_json_error( array( 'message' => __( 'Unknown settings section.', 'lahuta-plugin' ) ), 400 );
@@ -678,7 +763,7 @@ final class LahutaPluginSettings {
         $sanitized     = array();
         $saved_options = self::get_saved_options();
         foreach ( $fields as $field_id => $field ) {
-            if ( 'image' === $field['type'] ) {
+            if ( in_array( $field['type'], array( 'image', 'file' ), true ) ) {
                 continue;
             }
 
@@ -772,6 +857,20 @@ final class LahutaPluginSettings {
                 continue;
             }
 
+            if ( 'tel' === $field['type'] ) {
+                $phone_number = self::sanitize_contact_phone( $submitted_value );
+                if ( null === $phone_number ) {
+                    wp_send_json_error(
+                        array(
+                            'message' => __( 'Enter a valid phone number with 7 to 15 digits. Use only digits, spaces, +, hyphens, parentheses, or periods.', 'lahuta-plugin' ),
+                        ),
+                        400
+                    );
+                }
+                $sanitized[ $field_id ] = $phone_number;
+                continue;
+            }
+
             $value = $this->sanitize_field_value( $field, $submitted_value );
             if ( 'email' === $field['type'] && ! empty( $field['required'] ) && '' === $value ) {
                 wp_send_json_error(
@@ -792,6 +891,33 @@ final class LahutaPluginSettings {
             }
             if ( null !== $uploaded_image_id ) {
                 $sanitized[ self::CONTACT_PAGE_IMAGE_FIELD ] = $uploaded_image_id;
+            }
+        }
+
+        if ( self::ABOUT_SECTION === $section_id ) {
+            $uploaded_image_id = $this->upload_about_image();
+            if ( is_wp_error( $uploaded_image_id ) ) {
+                wp_send_json_error(
+                    array( 'message' => $uploaded_image_id->get_error_message() ),
+                    400
+                );
+            }
+            if ( null !== $uploaded_image_id ) {
+                $sanitized[ self::ABOUT_IMAGE_FIELD ] = $uploaded_image_id;
+            }
+
+            $uploaded_resume_id = $this->upload_about_resume();
+            if ( is_wp_error( $uploaded_resume_id ) ) {
+                if ( null !== $uploaded_image_id ) {
+                    wp_delete_attachment( $uploaded_image_id, true );
+                }
+                wp_send_json_error(
+                    array( 'message' => $uploaded_resume_id->get_error_message() ),
+                    400
+                );
+            }
+            if ( null !== $uploaded_resume_id ) {
+                $sanitized[ self::ABOUT_RESUME_FIELD ] = $uploaded_resume_id;
             }
         }
 
@@ -1080,6 +1206,9 @@ final class LahutaPluginSettings {
         $address_enabled = rest_sanitize_boolean( $options[ self::CONTACT_ADDRESS_ENABLED_FIELD ] ?? false );
         $extra_content_enabled = rest_sanitize_boolean( $options[ self::CONTACT_EXTRA_CONTENT_ENABLED_FIELD ] ?? false );
         $contact_page_image_enabled = rest_sanitize_boolean( $options[ self::CONTACT_PAGE_IMAGE_ENABLED_FIELD ] ?? false );
+        $phone_enabled = rest_sanitize_boolean( $options[ self::CONTACT_PHONE_ENABLED_FIELD ] ?? false );
+        $phone_value = $options[ self::CONTACT_PHONE_FIELD ] ?? '';
+        $phone_number = is_string( $phone_value ) ? self::sanitize_contact_phone( $phone_value ) : null;
         $contact_page_image_id = self::get_contact_page_image_id( $options[ self::CONTACT_PAGE_IMAGE_FIELD ] ?? 0 );
         $contact_page_image_url = '';
         if ( $contact_page_image_enabled && $contact_page_image_id ) {
@@ -1146,7 +1275,88 @@ final class LahutaPluginSettings {
                 ? esc_url_raw( $contact_page_image_url )
                 : '',
             'contact_form_enabled'        => rest_sanitize_boolean( $options[ self::CONTACT_FORM_ENABLED_FIELD ] ?? true ),
+            'phone_enabled'               => $phone_enabled,
+            'phone_number'                => $phone_enabled && null !== $phone_number ? $phone_number : '',
         );
+    }
+
+    public static function get_public_about_settings(): array {
+        $options = self::get_saved_options();
+
+        $biography_enabled = rest_sanitize_boolean( $options[ self::ABOUT_BIOGRAPHY_ENABLED_FIELD ] ?? false );
+        $image_enabled = rest_sanitize_boolean( $options[ self::ABOUT_IMAGE_ENABLED_FIELD ] ?? false );
+        $resume_enabled = rest_sanitize_boolean( $options[ self::ABOUT_RESUME_ENABLED_FIELD ] ?? false );
+        $statement_enabled = rest_sanitize_boolean( $options[ self::ABOUT_STATEMENT_ENABLED_FIELD ] ?? false );
+        $events_enabled = rest_sanitize_boolean( $options[ self::ABOUT_EVENTS_ENABLED_FIELD ] ?? false );
+
+        $biography = $options[ self::ABOUT_BIOGRAPHY_FIELD ] ?? '';
+        $statement = $options[ self::ABOUT_STATEMENT_FIELD ] ?? '';
+        $image_id = self::get_about_image_id( $options[ self::ABOUT_IMAGE_FIELD ] ?? 0 );
+        $image_url = '';
+        if ( $image_enabled && $image_id ) {
+            $image_url = wp_get_original_image_url( $image_id );
+            if ( ! is_string( $image_url ) || '' === $image_url ) {
+                $image_url = wp_get_attachment_image_url( $image_id, 'full' );
+            }
+        }
+
+        $resume_id = self::get_about_resume_id( $options[ self::ABOUT_RESUME_FIELD ] ?? 0 );
+        $resume_url = $resume_enabled && $resume_id ? wp_get_attachment_url( $resume_id ) : false;
+
+        $default_biography_title = __( 'About us', 'lahuta-plugin' );
+        $default_statement_title = __( 'Artist statement', 'lahuta-plugin' );
+        $default_events_title = __( 'Last 3 exhibitions', 'lahuta-plugin' );
+
+        return array(
+            'biography_enabled' => $biography_enabled,
+            'biography_title'   => self::get_about_heading(
+                $options,
+                self::ABOUT_BIOGRAPHY_TITLE_FIELD,
+                $default_biography_title
+            ),
+            'biography'         => $biography_enabled && is_string( $biography )
+                ? wp_kses_post( $biography )
+                : '',
+            'image_enabled'     => $image_enabled,
+            'image'             => is_string( $image_url ) && '' !== $image_url
+                ? esc_url_raw( $image_url )
+                : '',
+            'resume_enabled'    => $resume_enabled,
+            'resume_pdf'        => is_string( $resume_url ) && '' !== $resume_url
+                ? esc_url_raw( $resume_url )
+                : '',
+            'artist_statement_enabled' => $statement_enabled,
+            'artist_statement_title'   => self::get_about_heading(
+                $options,
+                self::ABOUT_STATEMENT_TITLE_FIELD,
+                $default_statement_title
+            ),
+            'artist_statement'         => $statement_enabled && is_string( $statement )
+                ? wp_kses_post( $statement )
+                : '',
+            'last_events_enabled' => $events_enabled,
+            'last_events_title'   => self::get_about_heading(
+                $options,
+                self::ABOUT_EVENTS_TITLE_FIELD,
+                $default_events_title
+            ),
+        );
+    }
+
+    private static function get_about_heading( array $options, string $field_id, string $default ): string {
+        $value = $options[ $field_id ] ?? '';
+        if ( ! is_string( $value ) ) {
+            return $default;
+        }
+
+        $value = trim( sanitize_text_field( $value ) );
+        return '' !== $value && ! self::is_legacy_about_biography_title( $value )
+            ? $value
+            : $default;
+    }
+
+    private static function is_legacy_about_biography_title( string $value ): bool {
+        return __( 'About Artist name', 'lahuta-plugin' ) === trim( sanitize_text_field( $value ) );
     }
 
     private static function get_contact_page_image_id( $value ): int {
@@ -1159,11 +1369,34 @@ final class LahutaPluginSettings {
     }
 
     private function upload_contact_page_image(): int|\WP_Error|null {
-        $file = $_FILES[ self::CONTACT_PAGE_IMAGE_FIELD ] ?? null;
+        return $this->upload_image(
+            self::CONTACT_PAGE_IMAGE_FIELD,
+            'contact_page_image',
+            __( 'contact page image', 'lahuta-plugin' )
+        );
+    }
+
+    private function upload_about_image(): int|\WP_Error|null {
+        return $this->upload_image(
+            self::ABOUT_IMAGE_FIELD,
+            'about_image',
+            __( 'About image', 'lahuta-plugin' )
+        );
+    }
+
+    private function upload_image( string $field_id, string $error_prefix, string $image_label ): int|\WP_Error|null {
+        $file = $_FILES[ $field_id ] ?? null;
         if ( null === $file || ( is_array( $file ) && UPLOAD_ERR_NO_FILE === ( $file['error'] ?? null ) ) ) {
             return null;
         }
 
+        $invalid_message = 'contact_page_image' === $error_prefix
+            ? __( 'The contact page image could not be uploaded. Please try again.', 'lahuta-plugin' )
+            : sprintf(
+                /* translators: %s: image field label. */
+                __( 'The %s could not be uploaded. Please try again.', 'lahuta-plugin' ),
+                $image_label
+            );
         if (
             ! is_array( $file )
             || UPLOAD_ERR_OK !== ( $file['error'] ?? null )
@@ -1173,8 +1406,8 @@ final class LahutaPluginSettings {
             || ! is_uploaded_file( $file['tmp_name'] )
         ) {
             return new \WP_Error(
-                'invalid_contact_page_image',
-                __( 'The contact page image could not be uploaded. Please try again.', 'lahuta-plugin' )
+                'invalid_' . $error_prefix,
+                $invalid_message
             );
         }
 
@@ -1192,15 +1425,27 @@ final class LahutaPluginSettings {
             || empty( $dimensions[1] )
         ) {
             return new \WP_Error(
-                'invalid_contact_page_image',
-                __( 'Choose a valid JPEG, PNG, GIF, or WebP image within the upload limit.', 'lahuta-plugin' )
+                'invalid_' . $error_prefix,
+                'contact_page_image' === $error_prefix
+                    ? __( 'Choose a valid JPEG, PNG, GIF, or WebP image within the upload limit.', 'lahuta-plugin' )
+                    : sprintf(
+                        /* translators: %s: image field label. */
+                        __( 'Choose a valid JPEG, PNG, GIF, or WebP image for %s within the upload limit.', 'lahuta-plugin' ),
+                        $image_label
+                    )
             );
         }
 
         if ( $dimensions[0] * $dimensions[1] > self::CONTACT_PAGE_IMAGE_MAX_PIXELS ) {
             return new \WP_Error(
-                'contact_page_image_too_large',
-                __( 'The contact page image must be at most 64 megapixels.', 'lahuta-plugin' )
+                $error_prefix . '_too_large',
+                'contact_page_image' === $error_prefix
+                    ? __( 'The contact page image must be at most 64 megapixels.', 'lahuta-plugin' )
+                    : sprintf(
+                        /* translators: %s: image field label. */
+                        __( 'The %s must be at most 64 megapixels.', 'lahuta-plugin' ),
+                        $image_label
+                    )
             );
         }
 
@@ -1209,7 +1454,7 @@ final class LahutaPluginSettings {
         require_once ABSPATH . 'wp-admin/includes/image.php';
 
         $attachment_id = media_handle_upload(
-            self::CONTACT_PAGE_IMAGE_FIELD,
+            $field_id,
             0,
             array(),
             array(
@@ -1220,20 +1465,117 @@ final class LahutaPluginSettings {
 
         if ( is_wp_error( $attachment_id ) ) {
             return new \WP_Error(
-                'contact_page_image_upload_failed',
-                __( 'The contact page image could not be saved. Please try again.', 'lahuta-plugin' )
+                $error_prefix . '_upload_failed',
+                'contact_page_image' === $error_prefix
+                    ? __( 'The contact page image could not be saved. Please try again.', 'lahuta-plugin' )
+                    : sprintf(
+                        /* translators: %s: image field label. */
+                        __( 'The %s could not be saved. Please try again.', 'lahuta-plugin' ),
+                        $image_label
+                    )
             );
         }
 
-        $attachment_id = self::get_contact_page_image_id( $attachment_id );
+        $attachment_id = self::ABOUT_IMAGE_FIELD === $field_id
+            ? self::get_about_image_id( $attachment_id )
+            : self::get_contact_page_image_id( $attachment_id );
         if ( ! $attachment_id ) {
             return new \WP_Error(
-                'invalid_contact_page_image',
+                'invalid_' . $error_prefix,
                 __( 'The uploaded file is not a valid image.', 'lahuta-plugin' )
             );
         }
 
         return $attachment_id;
+    }
+
+    private static function get_about_image_id( $value ): int {
+        if ( ! is_scalar( $value ) ) {
+            return 0;
+        }
+
+        $attachment_id = absint( $value );
+        return $attachment_id && wp_attachment_is_image( $attachment_id ) ? $attachment_id : 0;
+    }
+
+    private function upload_about_resume(): int|\WP_Error|null {
+        $file = $_FILES[ self::ABOUT_RESUME_FIELD ] ?? null;
+        if ( null === $file || ( is_array( $file ) && UPLOAD_ERR_NO_FILE === ( $file['error'] ?? null ) ) ) {
+            return null;
+        }
+
+        if (
+            ! is_array( $file )
+            || UPLOAD_ERR_OK !== ( $file['error'] ?? null )
+            || ! isset( $file['tmp_name'], $file['name'] )
+            || ! is_string( $file['tmp_name'] )
+            || ! is_string( $file['name'] )
+            || ! is_uploaded_file( $file['tmp_name'] )
+        ) {
+            return new \WP_Error(
+                'invalid_about_resume',
+                __( 'The resume PDF could not be uploaded. Please try again.', 'lahuta-plugin' )
+            );
+        }
+
+        $bytes = filesize( $file['tmp_name'] );
+        $type = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], self::ABOUT_RESUME_MIMES );
+        $signature = file_get_contents( $file['tmp_name'], false, null, 0, 5 );
+        if (
+            ! $bytes
+            || $bytes > wp_max_upload_size()
+            || 'application/pdf' !== ( $type['type'] ?? '' )
+            || 'pdf' !== ( $type['ext'] ?? '' )
+            || '%PDF-' !== $signature
+        ) {
+            return new \WP_Error(
+                'invalid_about_resume',
+                __( 'Choose a valid PDF file within the upload limit.', 'lahuta-plugin' )
+            );
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+
+        $attachment_id = media_handle_upload(
+            self::ABOUT_RESUME_FIELD,
+            0,
+            array(),
+            array(
+                'test_form' => false,
+                'mimes'     => self::ABOUT_RESUME_MIMES,
+            )
+        );
+
+        if ( is_wp_error( $attachment_id ) ) {
+            return new \WP_Error(
+                'about_resume_upload_failed',
+                __( 'The resume PDF could not be saved. Please try again.', 'lahuta-plugin' )
+            );
+        }
+
+        $attachment_id = self::get_about_resume_id( $attachment_id );
+        if ( ! $attachment_id ) {
+            return new \WP_Error(
+                'invalid_about_resume',
+                __( 'The uploaded file is not a valid PDF.', 'lahuta-plugin' )
+            );
+        }
+
+        return $attachment_id;
+    }
+
+    private static function get_about_resume_id( $value ): int {
+        if ( ! is_scalar( $value ) ) {
+            return 0;
+        }
+
+        $attachment_id = absint( $value );
+        return $attachment_id
+            && 'attachment' === get_post_type( $attachment_id )
+            && 'application/pdf' === get_post_mime_type( $attachment_id )
+                ? $attachment_id
+                : 0;
     }
 
     private static function is_within_max_length( array $field, string $value ): bool {
@@ -1248,6 +1590,24 @@ final class LahutaPluginSettings {
         return $length <= $field['max_length'];
     }
 
+    private static function sanitize_contact_phone( string $value ): ?string {
+        $value = trim( sanitize_text_field( $value ) );
+        if ( '' === $value ) {
+            return '';
+        }
+
+        if ( strlen( $value ) > self::CONTACT_PHONE_MAX_LENGTH || 1 !== preg_match( '/\A\+?[0-9][0-9(). -]*\z/', $value ) ) {
+            return null;
+        }
+
+        $digits = preg_replace( '/\D/', '', $value );
+        if ( ! is_string( $digits ) || strlen( $digits ) < 7 || strlen( $digits ) > 15 ) {
+            return null;
+        }
+
+        return $value;
+    }
+
     private function get_fields(): array {
 
         $fields = array(
@@ -1255,7 +1615,7 @@ final class LahutaPluginSettings {
                 'label'   => __( 'Show address on the contact page', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
                 'default' => false,
-                'section' => self::CONTACT_PAGE_SECTION,
+                'section' => self::CONTACT_FEATURES_SECTION,
             ),
             self::CONTACT_ADDRESS_STREET_FIELD => array(
                 'label'      => __( 'Street and house number', 'lahuta-plugin' ),
@@ -1327,7 +1687,7 @@ final class LahutaPluginSettings {
                 'label'   => __( 'Show additional contact information', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
                 'default' => false,
-                'section' => self::CONTACT_PAGE_SECTION,
+                'section' => self::CONTACT_FEATURES_SECTION,
             ),
             self::CONTACT_EXTRA_CONTENT_FIELD => array(
                 'label'      => __( 'Additional contact information', 'lahuta-plugin' ),
@@ -1340,7 +1700,7 @@ final class LahutaPluginSettings {
                 'label'   => __( 'Show contact page image', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
                 'default' => false,
-                'section' => self::CONTACT_PAGE_SECTION,
+                'section' => self::CONTACT_FEATURES_SECTION,
             ),
             self::CONTACT_PAGE_IMAGE_FIELD => array(
                 'label'   => __( 'Contact page image', 'lahuta-plugin' ),
@@ -1352,7 +1712,114 @@ final class LahutaPluginSettings {
                 'label'   => __( 'Show the contact form', 'lahuta-plugin' ),
                 'type'    => 'checkbox',
                 'default' => true,
-                'section' => self::CONTACT_PAGE_SECTION,
+                'section' => self::CONTACT_FEATURES_SECTION,
+            ),
+            self::CONTACT_PHONE_ENABLED_FIELD => array(
+                'label'   => __( 'Show phone number', 'lahuta-plugin' ),
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::CONTACT_FEATURES_SECTION,
+            ),
+            self::CONTACT_PHONE_FIELD => array(
+                'label'      => __( 'Phone number', 'lahuta-plugin' ),
+                'type'       => 'tel',
+                'default'    => '',
+                'section'    => self::CONTACT_PAGE_SECTION,
+                'max_length' => self::CONTACT_PHONE_MAX_LENGTH,
+                'attributes' => array(
+                    'maxlength'   => self::CONTACT_PHONE_MAX_LENGTH,
+                    'autocomplete' => 'tel',
+                    'placeholder' => __( '+49 30 123456', 'lahuta-plugin' ),
+                ),
+            ),
+            self::ABOUT_BIOGRAPHY_ENABLED_FIELD => array(
+                'label'   => __( 'Show biography / about text', 'lahuta-plugin' ),
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::ABOUT_FEATURES_SECTION,
+            ),
+            self::ABOUT_IMAGE_ENABLED_FIELD => array(
+                'label'   => __( 'Show artist image', 'lahuta-plugin' ),
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::ABOUT_FEATURES_SECTION,
+            ),
+            self::ABOUT_RESUME_ENABLED_FIELD => array(
+                'label'   => __( 'Enable PDF resume / biography', 'lahuta-plugin' ),
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::ABOUT_FEATURES_SECTION,
+            ),
+            self::ABOUT_STATEMENT_ENABLED_FIELD => array(
+                'label'   => __( 'Show artist statement', 'lahuta-plugin' ),
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::ABOUT_FEATURES_SECTION,
+            ),
+            self::ABOUT_EVENTS_ENABLED_FIELD => array(
+                'label'   => __( 'Show the last 3 events', 'lahuta-plugin' ),
+                'type'    => 'checkbox',
+                'default' => false,
+                'section' => self::ABOUT_FEATURES_SECTION,
+            ),
+            self::ABOUT_BIOGRAPHY_TITLE_FIELD => array(
+                'label'      => __( 'Biography section heading', 'lahuta-plugin' ),
+                'type'       => 'text',
+                'default'    => __( 'About us', 'lahuta-plugin' ),
+                'section'    => self::ABOUT_LABELS_SECTION,
+                'max_length' => self::ABOUT_TITLE_MAX_LENGTH,
+                'attributes' => array(
+                    'maxlength'   => self::ABOUT_TITLE_MAX_LENGTH,
+                    'placeholder' => __( 'About us', 'lahuta-plugin' ),
+                ),
+            ),
+            self::ABOUT_STATEMENT_TITLE_FIELD => array(
+                'label'      => __( 'Artist statement section heading', 'lahuta-plugin' ),
+                'type'       => 'text',
+                'default'    => __( 'Artist statement', 'lahuta-plugin' ),
+                'section'    => self::ABOUT_LABELS_SECTION,
+                'max_length' => self::ABOUT_TITLE_MAX_LENGTH,
+                'attributes' => array(
+                    'maxlength'   => self::ABOUT_TITLE_MAX_LENGTH,
+                    'placeholder' => __( 'Artist statement', 'lahuta-plugin' ),
+                ),
+            ),
+            self::ABOUT_EVENTS_TITLE_FIELD => array(
+                'label'      => __( 'Events section heading', 'lahuta-plugin' ),
+                'type'       => 'text',
+                'default'    => __( 'Last 3 exhibitions', 'lahuta-plugin' ),
+                'section'    => self::ABOUT_LABELS_SECTION,
+                'max_length' => self::ABOUT_TITLE_MAX_LENGTH,
+                'attributes' => array(
+                    'maxlength'   => self::ABOUT_TITLE_MAX_LENGTH,
+                    'placeholder' => __( 'Last 3 exhibitions', 'lahuta-plugin' ),
+                ),
+            ),
+            self::ABOUT_BIOGRAPHY_FIELD => array(
+                'label'      => __( 'About the artist', 'lahuta-plugin' ),
+                'type'       => 'wysiwyg',
+                'default'    => '',
+                'section'    => self::ABOUT_CONTENT_SECTION,
+                'max_length' => self::ABOUT_CONTENT_MAX_LENGTH,
+            ),
+            self::ABOUT_IMAGE_FIELD => array(
+                'label'   => __( 'Artist image', 'lahuta-plugin' ),
+                'type'    => 'image',
+                'default' => 0,
+                'section' => self::ABOUT_CONTENT_SECTION,
+            ),
+            self::ABOUT_RESUME_FIELD => array(
+                'label'   => __( 'Resume / biography PDF', 'lahuta-plugin' ),
+                'type'    => 'file',
+                'default' => 0,
+                'section' => self::ABOUT_CONTENT_SECTION,
+            ),
+            self::ABOUT_STATEMENT_FIELD => array(
+                'label'      => __( 'Artist statement', 'lahuta-plugin' ),
+                'type'       => 'wysiwyg',
+                'default'    => '',
+                'section'    => self::ABOUT_CONTENT_SECTION,
+                'max_length' => self::ABOUT_CONTENT_MAX_LENGTH,
             ),
             'lahuta-gallery-date-created' => array(
                 'label'   => __( 'Allow gallery date created', 'lahuta-plugin' ),
@@ -1517,9 +1984,25 @@ final class LahutaPluginSettings {
     private function get_sections(): array {
 
         return array(
+            self::CONTACT_FEATURES_SECTION => array(
+                'title'       => __( 'Contact Page Features', 'lahuta-plugin' ),
+                'description' => __( 'Choose which contact-page features are shown. Disabling a feature keeps its saved content.', 'lahuta-plugin' ),
+            ),
             self::CONTACT_PAGE_SECTION => array(
-                'title' => __( 'Contact Page', 'lahuta-plugin' ),
-                'description' => __( 'Use the rich-text editor for opening hours, external links, or other information you want to show on the contact page. Address fields support street and house number, postal code, city, region, and country.', 'lahuta-plugin' ),
+                'title'       => __( 'Contact Page Content', 'lahuta-plugin' ),
+                'description' => __( 'Enter the contact details and additional information to show. Phone numbers may include 7 to 15 digits with an optional leading plus sign and common formatting characters.', 'lahuta-plugin' ),
+            ),
+            self::ABOUT_FEATURES_SECTION => array(
+                'title'       => __( 'About Page Features', 'lahuta-plugin' ),
+                'description' => __( 'Choose which About page content is enabled. Disabling a feature keeps its saved content.', 'lahuta-plugin' ),
+            ),
+            self::ABOUT_LABELS_SECTION => array(
+                'title'       => __( 'About Page Section Headings', 'lahuta-plugin' ),
+                'description' => __( 'Customize the headings used for the biography, artist statement, and event sections.', 'lahuta-plugin' ),
+            ),
+            self::ABOUT_CONTENT_SECTION => array(
+                'title'       => __( 'About Page Content', 'lahuta-plugin' ),
+                'description' => __( 'Add the biography and artist statement, and upload an artist image or PDF resume.', 'lahuta-plugin' ),
             ),
             self::GALLERY_SECTION => array(
                 'title' => __( 'Gallery Settings', 'lahuta-plugin' ),
@@ -1534,7 +2017,7 @@ final class LahutaPluginSettings {
                 'description' => __( 'Choose which optional social profile fields are available on the Contact tab. Instagram, Facebook, YouTube, and Behance are always required.', 'lahuta-plugin' ),
             ),
             self::CONTACT_SECTION => array(
-                'title' => __( 'Social Profiles', 'lahuta-plugin' ),
+                'title'       => __( 'Social Media', 'lahuta-plugin' ),
                 'description' => __( 'Instagram, Facebook, YouTube, and Behance profile URLs are required. Other enabled profile URLs are optional.', 'lahuta-plugin' ),
             ),
             self::FRONTEND_STYLING_SECTION => array(

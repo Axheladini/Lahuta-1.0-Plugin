@@ -14,6 +14,7 @@ use LahutaRestAPI\PostTypes\GalleryImagePostType;  // Added gallery image post t
 use LahutaRestAPI\PostTypes\ArtistEvents; // Added artist events post type
 use LahutaRestAPI\REST\LahutaGalleriesWithImages; // Added REST API endpoint for galleries with images
 use LahutaRestAPI\REST\LahutaContactApi;
+use LahutaRestAPI\REST\LahutaAboutApi;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,6 +38,7 @@ final class Plugin {
         // Initialize jSon endpoints.
         new LahutaGalleriesWithImages();  // REST API endpoint for galleries with images
         new LahutaContactApi();           // REST API endpoint for Contact form
+        new LahutaAboutApi();             // REST API endpoint for About page settings
 
         $gallery_category_admin = new GalleryCategoryAdmin();
         $gallery_category_admin->register();

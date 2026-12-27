@@ -6,7 +6,7 @@
     $(function() {
         const settings = window.LahutaPluginSettings;
         const $forms = $(
-            '#lahuta-plugin-settings-form, #lahuta-contact-settings-form'
+            '#lahuta-plugin-settings-form, #lahuta-contact-settings-form, #lahuta-about-settings-form'
         );
 
         if (!$forms.length || !settings) {
@@ -14,7 +14,11 @@
         }
 
         $forms.on('submit', handleSettingsSubmit);
-        $forms.on('change', '[data-contact-page-image-input]', handleContactPageImageChange);
+        $forms.on(
+            'change',
+            '[data-contact-page-image-input], [data-about-image-input]',
+            handleContactPageImageChange
+        );
 
         function handleSettingsSubmit(event) {
             event.preventDefault();
@@ -80,7 +84,10 @@
             }
 
             const $input = $(this);
-            const $preview = $input.siblings('[data-contact-page-image-preview]');
+            const previewSelector = $input.is('[data-about-image-input]')
+                ? '[data-about-image-preview]'
+                : '[data-contact-page-image-preview]';
+            const $preview = $input.siblings(previewSelector);
             if (!$preview.length) {
                 return;
             }

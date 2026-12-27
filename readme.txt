@@ -62,9 +62,18 @@ Social media and contact links
 
 Open Lahuta SPA > Plugin Settings to manage Gallery and Social Media settings together with the single Save Settings button. Instagram, Facebook, YouTube, and Behance are always available on the Contact form and are required. The Social Media section has enable/disable switches for optional platforms: TikTok, Spotify, SoundCloud, Bandcamp, X, LinkedIn, Pinterest, Dribbble, Flickr, 500px, and Goodreads.
 
-Open Lahuta SPA > Contact to enter and save profile links. The four required platforms must have a valid profile URL. Optional platforms appear only when enabled in Plugin Settings, and their previously saved links are retained if they are disabled later. Non-empty values must be HTTP or HTTPS URLs on the matching platform's domain; invalid submissions are rejected with an error.
+Open Lahuta SPA > Contact to manage the contact-page features, contact details, and social profiles. Enable phone-number display in Contact Page Features, then enter the number in Contact Page Content. Phone numbers must contain 7 to 15 digits and may use a leading plus sign, spaces, hyphens, parentheses, or periods.
+
+The Social Media section contains the profile links. The four required platforms must have a valid profile URL. Optional platforms appear only when enabled in Plugin Settings, and their previously saved links are retained if they are disabled later. Non-empty values must be HTTP or HTTPS URLs on the matching platform's domain; invalid submissions are rejected with an error.
 
 Contact links and social-media switches are saved in the `lahuta_plugin_settings` WordPress option. Saving uses the authenticated WordPress AJAX endpoint, POST requests, a nonce, and the `manage_options` capability. Submitted values are unslashed, type-checked, validated and sanitized before being stored through the WordPress Options API; rendered form values are escaped. No direct SQL is used.
+
+About page
+==========
+
+Open Lahuta SPA > About to enable or disable the biography, artist image, PDF resume, artist statement, and latest events. The page also lets you customize the biography, statement, and event headings. Add rich text, select an image, or upload a PDF in the content section; leaving an upload empty keeps the existing file.
+
+The public About endpoint is `GET /wp-json/wp/v2/lahuta-about`. It includes enabled content and localized default section headings. When the latest-events feature is enabled, the response includes up to three published events ordered by event date, with each event's name, main image URL, and `sug` slug. All Lahuta event-status values are eligible; unpublished WordPress posts are not exposed.
 
 Implementation and public API
 -----------------------------

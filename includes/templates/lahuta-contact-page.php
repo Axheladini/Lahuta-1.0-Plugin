@@ -5,6 +5,7 @@
             <div class="col-12">
                 <?php
                 $settings = new \LahutaRestAPI\Admin\LahutaPluginSettings();
+                $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::CONTACT_FEATURES_SECTION );
                 $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::CONTACT_PAGE_SECTION );
                 $settings->render_settings_section( \LahutaRestAPI\Admin\LahutaPluginSettings::CONTACT_SECTION );
                 ?>

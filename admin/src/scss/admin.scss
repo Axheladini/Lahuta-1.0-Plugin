@@ -455,10 +455,15 @@
     }
   }
 }
+.lahuta-plugin-settings > form > .row > .col-12 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+}
 .lahuta-settings-section{
-  width: 48% !important;
-  float: left;
-  display: inline-block;
+  box-sizing: border-box;
+  flex: 0 0 48%;
   h5 {
     display: inline-block;
     color: $lahuta_dark !important;
@@ -466,6 +471,12 @@
     border-bottom: 2px solid $lahuta_dark;
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 782px) {
+  .lahuta-settings-section {
+    flex-basis: 100%;
   }
 }
 .lahuta-setting-row {
