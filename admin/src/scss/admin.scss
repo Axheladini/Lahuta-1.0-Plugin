@@ -1,99 +1,399 @@
 @use 'variables' as *;
 
-.lahuta-logo-title{
-   color: $primary !important;
-   margin: 17px !important;
-   font-weight: 600;
-}
-/* Lahuta main tabs style */
-.lahuta-admin-container{
-    background-color: $body-bg;
-    margin: 0.8rem;
-    padding: 12px;
-    max-width: 98%;
-    border-radius: 12px !important;
-    border: 1px solid $lahuta_ux_border;
+.lahuta-logo-title {
+  color: $primary !important;
+  flex: 0 0 auto;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 !important;
 }
 
-.lahuta-admin-nav{
+.lahuta-admin-container {
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 20px 24px;
+  background-color: $body-bg;
+  border: 1px solid $lahuta_ux_border;
+  border-radius: 12px !important;
+}
+
+.lahuta-admin-header {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 12px 12px;
+  border-bottom: 1px solid $lahuta_ux_border;
+}
+
+.lahuta-admin-nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  border: 0 !important;
+
   &__item {
-    margin-bottom: 12px;
-    margin-left: 3px;
-    margin-right: 3px;
-    .nav-link{
-          margin-left: -1px !important;
-          color: $lahuta-font-first !important;
-          padding: 3px 15px!important;
-          border-radius: 5px !important;
-          font-weight: 400 !important;
-        &.active, &:hover {
-            color: $primary !important;
-            background-color: $lahuta-light !important;
-            border-color: none !important;
-            font-weight: 600 !important;
-        }
-        &:hover{
-          font-weight: 400 !important;
-        }
+    margin: 0;
+
+    .nav-link {
+      padding: 8px 14px !important;
+      color: $lahuta-font-first !important;
+      border: 0 !important;
+      border-radius: 6px !important;
+      font-weight: 400 !important;
+
+      &.active {
+        color: $primary !important;
+        background-color: $lahuta-light !important;
+        font-weight: 600 !important;
+      }
+
+      &:hover:not(.active) {
+        color: $primary !important;
+        background-color: $lahuta-tr-even !important;
+      }
     }
   }
 }
-.lahuta-admin-tabs{
+
+.lahuta-admin-tabs {
   &__content {
-    //background-color: #ffffff !important;
-    padding: 1.5rem !important;
+    padding: 28px 12px !important;
   }
 }
 
-// Lahuta Gallery content styles
+.lahuta-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 4px;
+    color: $lahuta-font-first;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: $lahuta-font-sec;
+    font-size: 1rem;
+  }
+
+  > .btn,
+  > div + .btn {
+    flex: 0 0 auto;
+  }
+}
+
+.lahuta-admin-container {
+  .btn-success {
+    padding: 9px 20px;
+    color: #fff !important;
+    background-color: $primary !important;
+    border-color: $primary !important;
+    border-radius: 7px;
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background-color: $secondary !important;
+      border-color: $secondary !important;
+    }
+  }
+
+  .btn:focus-visible,
+  .nav-link:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
+
 .lahuta-gallery {
   display: flex;
-  gap: 2rem;
+  flex-direction: column;
+  gap: 0;
 
   &__menu {
-    flex: 0 0 180px;
-    text-align: left !important;
-    .nav-pills{
-        .nav-link{
-            text-align: left !important;
-            color: $primary !important;
-            font-weight: 400;
-            &.active {
-                background-color: $lahuta_dark !important;
-                font-weight: 400;
-                color: #ffffff !important;
-            }
+    flex: 0 0 auto;
+    width: 100%;
+    margin-bottom: 24px;
+    border-bottom: 1px solid $lahuta_ux_border;
+
+    .nav-pills {
+      display: flex;
+      flex-direction: row !important;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: -1px;
+
+      .nav-link {
+        padding: 10px 14px;
+        color: $lahuta-font-sec !important;
+        background: transparent !important;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        font-weight: 500;
+        text-align: left;
+
+        &.active {
+          color: $primary !important;
+          border-bottom-color: $primary;
+          font-weight: 600;
         }
+
+        &:hover:not(.active) {
+          color: $primary !important;
+        }
+      }
     }
   }
 
   &__content {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 auto;
     width: 100% !important;
+    min-width: 0;
   }
-
 }
 
+.lahuta-page-header + .lahuta-gallery {
+  margin-top: 0;
+}
+
+.lahuta-card {
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid $lahuta-light !important;
+  border-radius: 9px;
+  box-shadow: none;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid $lahuta-light-line;
+  }
+
+  &__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  &__icon {
+    flex: 0 0 auto;
+    padding-top: 2px;
+    color: $primary;
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  &__heading h4 {
+    margin: 0 0 2px !important;
+    color: $lahuta-font-first !important;
+    font-size: 1.15rem !important;
+    font-weight: 650;
+  }
+
+  &__heading p {
+    margin: 0;
+    color: $lahuta-font-sec;
+    font-size: 0.9rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
+.lahuta-card__heading--standalone {
+  margin-bottom: 18px;
+}
+
+.lahuta-form-holder {
+  padding-top: 0 !important;
+}
+
+.lahuta-form__label {
+  display: block;
+  margin-bottom: 6px;
+  color: $lahuta-font-first;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lahuta-form__input {
+  min-height: 38px;
+  padding: 7px 10px !important;
+  background-color: #fff;
+  border: 1px solid $lahuta-light !important;
+  border-radius: 5px !important;
+
+  &:focus {
+    border-color: $primary !important;
+    box-shadow: 0 0 0 2px rgba(41, 77, 53, 0.12);
+  }
+
+  &--cat,
+  &--desc,
+  &--select {
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  &--submit {
+    width: auto;
+    color: #fff !important;
+    background-color: $primary !important;
+    border-color: $primary !important;
+    font-size: 0.875rem !important;
+
+    &:hover {
+      color: #fff !important;
+      background-color: $secondary !important;
+      border-color: $secondary !important;
+    }
+  }
+
+  &--delete {
+    width: auto;
+    color: $lahuta-font-first !important;
+    background-color: $lahuta-tr-even !important;
+    border-color: $lahuta-light !important;
+    font-size: 0.875rem !important;
+
+    &:hover {
+      color: $primary !important;
+      background-color: $lahuta-soft-green !important;
+    }
+  }
+}
+
+.lahuta-form__error {
+  display: none;
+  margin-top: 5px !important;
+  padding-top: 5px !important;
+  color: $lahuta-error !important;
+  font-size: 0.75rem;
+}
+
+.lahuta-form__upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0;
+  padding: 8px 14px;
+  color: #fff;
+  background: $primary;
+  border: 1px solid $primary;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: $secondary;
+    border-color: $secondary;
+  }
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+.lahuta-form__form-check {
+  display: inline-block;
+  width: 100% !important;
+  min-height: 1.5rem;
+  padding: 10px;
+  border: 1px solid $lahuta-light-line;
+  border-radius: 4px;
+  position: relative;
+}
+
+.lahuta-form__custom-radio {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 6px 0 0 6px !important;
+  border: 1px solid $lahuta-soft-green !important;
+  cursor: pointer !important;
+
+  &:checked {
+    background-color: $primary !important;
+    border-color: $primary !important;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba(41, 77, 53, 0.2) !important;
+  }
+}
+
+.lahuta-form__radio-label {
+  margin-left: 5px !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+}
+
+.lahuta-form--content .form-group {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid $lahuta-light-line;
+}
+
+.lahuta-form--content .form-control,
+.lahuta-form--content .form-select {
+  margin-top: 0 !important;
+  border-color: $lahuta-light !important;
+}
+
+.lahuta-gallery-cat-mng .lahuta-form > .form-group {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid $lahuta-light-line;
+}
+
+.lahuta-form--content .lahuta-form__editor,
+.lahuta-form--content .wp-editor-wrap {
+  margin-bottom: 0;
+}
+
+.lahuta-form--content .wp-editor-container,
+.lahuta-setting-control .wp-editor-container {
+  border: 1px solid $lahuta-light !important;
+}
 
 .lahuta-gallery-cat-mng {
   .form-control,
   .form-select {
+    margin-top: 0 !important;
     border-color: $lahuta-light !important;
     outline: none;
-    margin-top: 20px !important;
 
     &:focus,
     &:focus-visible {
-      border-color: $lahuta-light !important;
+      border-color: $primary !important;
       outline: none;
+      box-shadow: 0 0 0 2px rgba(41, 77, 53, 0.12);
     }
-  }
-
-  .lahuta-category-form__actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
   }
 
   .lahuta-category-tree__name {
@@ -105,250 +405,374 @@
     width: 0.75rem;
     height: 0.75rem;
     margin-right: 0.7rem;
-    border-left: 2px solid $lahuta_light !important;
-    border-bottom: 2px solid $lahuta_light !important;
+    border-left: 2px solid $lahuta-light;
+    border-bottom: 2px solid $lahuta-light;
     vertical-align: middle;
   }
 }
 
-.lahuta-search {
-  &__input {
-    border: 1px solid $lahuta-light !important;
-    border-radius: 4px !important;
-  }
-}
-
-.lahuta-card {
+.lahuta-search__input {
   border: 1px solid $lahuta-light !important;
+  border-radius: 5px !important;
 }
 
-.lahuta-form-holder {
-  padding-top: 28px !important;
+.lahuta-search .form-label {
+  color: $lahuta-font-first;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
-.lahuta-form {
-  &__label {
-    color: $lahuta_dark;
-    font-size: 0.875rem;
-    font-weight: 400;
-  }
+.lahuta-table {
+  overflow: hidden;
+  background-color: #fff;
+  border: 1px solid $lahuta-light;
+  border-radius: 7px;
 
-  &__input {
-    padding-bottom: 0 !important;
-    border: 1px solid $lahuta-light !important;
-    border-radius: 4px !important;
-
-    &--cat {
-      width: 100%;
+  &__head {
+    &--row {
+      background-color: $lahuta-tr-even !important;
     }
 
-    &--desc {
-      width: 100%;
-      border-radius: 4px !important;
-    }
-
-    &--select {
-      width: 100%;
-      max-width: 100% !important;
-    }
-
-    &--submit {
-      width: auto;
-      padding-bottom: 7px !important;
-      background-color: $lahuta_dark;
-      border: 1px solid $lahuta_dark !important;
-      color: white !important;
-      font-size: 0.75rem !important;
-
-      &:hover {
-        background-color: $lahuta-light;
-        color: $lahuta-dark !important;
-      }
-    }
-
-    &--delete {
-      width: auto;
-      padding-bottom: 7px !important;
-      background-color: $lahuta-light;
-      border: 1px solid $lahuta-light !important;
-      color: $lahuta-dark !important;
-      font-size: 0.75rem !important;
-
-      &:hover {
-        background-color: $lahuta_dark;
-        color: $lahuta-light !important;
-      }
+    &--cell {
+      color: $lahuta-font-first;
+      background-color: $lahuta-tr-even !important;
+      border-bottom: 1px solid $lahuta-light-line;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
   }
 
-  &__error {
-    font-size: 0.6rem;
-    margin-top: 5px !important;
-    padding-top: 5px !important;
-    color: $lahuta-error !important;
-    display: none;
+  &__body {
+    &--row > * {
+      color: $lahuta-font-first;
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    &--row:nth-child(odd) > * {
+      background-color: #fff !important;
+    }
+
+    &--row:nth-child(even) > * {
+      background-color: $lahuta-tr-even !important;
+    }
   }
 
-  &__upload-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    margin-top: 12px;
-    margin-bottom: 12px;
-    background: $primary;
-    color: #fff;
-    border: 2px solid $primary;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  &__update_btn,
+  &__delete_btn {
+    font-size: 0.8rem !important;
+  }
+
+  &__update_btn {
+    color: #fff !important;
+    background-color: $primary;
+    border: 1px solid $primary !important;
 
     &:hover {
-      background: $secondary;
-      border-color: $secondary;
-      transform: translateY(-2px);
+      background-color: $secondary;
     }
   }
 
-  &__upload-btn i {
-    font-size: 1.2rem;
-  }
+  &__delete_btn {
+    color: $lahuta-font-first !important;
+    background-color: $lahuta-tr-even;
+    border: 1px solid $lahuta-light !important;
 
-  &__form-check {
-    display: inline-block;
-    min-height: 1.5rem;
-    width: 100% !important;
-    padding: 10px;
-    border: 1px solid $lahuta-light-line;
-    border-radius: 4px;
-    position: relative;
-  }
-
-  &__custom-radio {
-    width: 16px !important;
-    height: 16px !important;
-    margin-top: 6px !important;
-    margin-left: 6px !important;
-    border: 1px solid $lahuta-soft-green !important;
-    cursor: pointer !important;
-  }
-
-  &__custom-radio:checked {
-    background-color: $success !important;
-    border-color: $success !important;
-  }
-
-  &__custom-radio:focus {
-    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25) !important;
-  }
-
-  &__radio-label {
-    margin-left: 5px !important;
-    cursor: pointer !important;
-    font-size: 16px !important;
+    &:hover {
+      color: $primary !important;
+      background-color: $lahuta-soft-green;
+    }
   }
 }
 
-   //Lahuta Gallery Category list table starts here
-   .lahuta-table{
+.lahuta-h3,
+.lahuta-h4 {
+  color: $lahuta-font-first !important;
+}
 
-        &__head{
-            &--row {
-                background-color: $lahuta-light !important;
-        
-            }
-            &--cell {
-                font-weight: 600;
-                font-size: 0.80rem;
-                background-color: $third;
-                border-bottom: 1px solid $body-bg; 
-                color: $lahuta_dark;
-            }
-        }
+.lahuta-h4 {
+  font-size: 1rem !important;
+}
 
-        &__body {
-            &--row > * {
-               font-size: 0.75rem;
-               font-weight: 400;
-               color: $lahuta_dark;
-            }
-            &--row:nth-child(odd) > * {
-                background-color: $lahuta-tr-odd !important;
-            }
-            &--row:nth-child(even) > * {
-                background-color: $lahuta-tr-even !important;
-            }
-            &--cell {
-                
-            }
-        }
-        &__update_btn {
-            font-size: 0.75rem !important;
-            background-color: $lahuta_dark;
-            &:hover { 
-                background-color: $lahuta-light;
-                color: $lahuta-dark !important;
-            }
-            border: 1px solid $lahuta-dark !important;
-            color: $lahuta-light !important;
-        }
-        &__delete_btn {
-            font-size: 0.75rem !important;
-            background-color: $lahuta-light;
-            &:hover { 
-                 background-color: $lahuta_dark; 
-                 color: $lahuta-light !important;
-                }
-            border: 1px solid $lahuta-light !important;
-            color: $lahuta-dark !important;
-        }
-   
-   }
-   //Lahuta Gallery Category list table ENDS
+.lahuta-p {
+  color: $primary !important;
+}
 
-// Lahuta Gallery Management styles ends here
-
-.lahuta-h3{ color: $lahuta_dark !important;}
-.lahuta-h4{ color: $lahuta_dark !important; font-size: 1.0rem !important; }
-.lahuta-p{ color: $primary !important; }
-
-.lahuta-gallery-preview{
-
+.lahuta-gallery-preview {
   max-width: 300px;
   max-height: 220px;
-
 }
-@media (max-width: 1111px) {
-  .lahuta-admin-container {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0.5rem;
+
+.lahuta-plugin-settings .form-switch .form-check-input,
+.lahuta-admin-container .form-switch .form-check-input {
+  width: 2.5em;
+  height: 1.35em;
+  margin-top: 0;
+  background-color: #b6bcb8;
+  background-image: var(--bs-form-switch-bg) !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  background-position: left center !important;
+  border-color: #b6bcb8;
+  cursor: pointer;
+}
+
+.lahuta-plugin-settings .form-switch .form-check-input::before,
+.lahuta-admin-container .form-switch .form-check-input::before {
+  display: none !important;
+  content: none !important;
+}
+
+.lahuta-plugin-settings .form-switch .form-check-input:checked,
+.lahuta-admin-container .form-switch .form-check-input:checked {
+  background-color: $primary;
+  background-position: right center !important;
+  border-color: $primary;
+}
+
+.lahuta-plugin-settings .form-switch .form-check-input:focus,
+.lahuta-admin-container .form-switch .form-check-input:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 0.2rem rgba(41, 77, 53, 0.18);
+}
+
+.lahuta-plugin-settings > form > .row > .col-12 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.lahuta-settings-section {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 18px 20px;
+  background-color: #fff;
+  border: 1px solid $lahuta-light !important;
+  border-radius: 9px;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 6px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid $lahuta-light-line;
   }
 
-  .lahuta-gallery {
-    width: 100%;
-    flex-direction: column;
-    gap: 0.75rem;
+  &__icon {
+    flex: 0 0 auto;
+    padding-top: 2px;
+    color: $primary;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
 
-    &__menu,
-    &__content {
+  h5 {
+    margin: 0 0 3px;
+    color: $lahuta-font-first !important;
+    font-size: 1.1rem !important;
+    font-weight: 650;
+  }
+
+  &-description {
+    margin: 0;
+    color: $lahuta-font-sec !important;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+
+.lahuta-settings-section-lahuta_frontend_styling_settings {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.lahuta-settings-section-lahuta_gallery_settings {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.lahuta-settings-section-lahuta_social_settings {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.lahuta-setting-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid $lahuta-light-line;
+  position: relative;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  .lahuta-setting-label {
+    flex: 0 0 48%;
+    min-width: 0;
+    margin: 0;
+
+    label {
+      margin: 0;
+      color: $lahuta-font-first !important;
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+  }
+
+  .lahuta-setting-control {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    margin: 0;
+
+    .form-check {
+      display: flex;
+      justify-content: flex-end;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-check .form-check-input {
+      margin: 0 !important;
+    }
+
+    select,
+    input[type='text'],
+    input[type='number'],
+    input[type='date'],
+    input[type='url'],
+    input[type='email'],
+    textarea,
+    .regular-text {
+      box-sizing: border-box;
       width: 100%;
-      min-width: 0;
-      flex: 0 0 auto;
+      max-width: 260px;
+      min-height: 34px;
+      padding: 5px 9px;
+      color: $lahuta-font-first;
+      background-color: #fff;
+      border: 1px solid $lahuta-light !important;
+      border-radius: 5px;
     }
 
-    &__menu .nav-pills {
-      flex-direction: row !important;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-
-      .nav-link {
-        flex: 1 1 45%;
-        text-align: center !important;
-      }
+    input[type='color'] {
+      width: 145px;
+      height: 34px;
+      padding: 2px 4px;
+      border: 1px solid $lahuta-light !important;
+      border-radius: 5px;
+      cursor: pointer;
     }
+
+    textarea {
+      max-width: 100%;
+    }
+
+    .description {
+      width: 100%;
+      margin: 4px 0 0;
+      color: $lahuta-font-sec;
+      font-size: 0.8rem;
+    }
+
+    .wp-editor-wrap,
+    .wp-editor-container {
+      width: 100%;
+      max-width: 900px;
+    }
+  }
+}
+
+.lahuta-setting-row-lahuta-contact-extra-content {
+  align-items: flex-start;
+
+  .lahuta-setting-label,
+  .lahuta-setting-control {
+    display: block;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 900px;
+  }
+}
+
+.lahuta-setting-row-lahuta-home-gallery .lahuta-setting-control {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.lahuta-setting-row-lahuta-home-gallery .lahuta-setting-control .description {
+  flex: 0 0 100%;
+}
+
+.lahuta-setting-row-lahuta-home-main-image .lahuta-setting-control {
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.lahuta-form-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+#lahuta-event-form .form-control.is-invalid,
+#lahuta-event-form .form-control:invalid {
+  padding-right: 0.75rem;
+  background-image: none;
+}
+
+#lahuta-event-form .form-select.is-invalid,
+#lahuta-event-form .form-select:invalid {
+  --bs-form-select-bg-icon: none;
+  padding-right: 2.25rem;
+}
+
+.lahuta-gallery-add-new.container-fluid {
+  width: 100%;
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+
+  > .row {
+    margin-right: 0;
+    margin-left: 0;
+
+    > * {
+      width: 100%;
+      max-width: 100%;
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .lahuta-admin-container {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    padding: 16px;
+  }
+
+  .lahuta-admin-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .lahuta-settings-section-lahuta_frontend_styling_settings,
+  .lahuta-settings-section-lahuta_gallery_settings,
+  .lahuta-settings-section-lahuta_social_settings {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .lahuta-gallery-cat-mng.container-fluid {
@@ -369,160 +793,92 @@
       }
     }
   }
-
-  .lahuta-gallery__pane,
-  .lahuta-form-holder,
-  .lahuta-card,
-  .lahuta-table {
-    width: 100%;
-    max-width: 100%;
-  }
-}
-
-/* Lahuta Gallery Add New styles */
-.lahuta-gallery-add-new.container-fluid {
-    width: 100%;
-    max-width: none;
-    padding-right: 0;
-    padding-left: 0;
-
-    > .row {
-      margin-right: 0;
-      margin-left: 0;
-
-      > * {
-        width: 100%;
-        max-width: 100%;
-        padding-right: 0;
-        padding-left: 0;
-      }
-    }
-  }
-
-.lahuta-gallery-cat-mng .lahuta-form--content {
-  .form-group {
-    margin-top: 0;
-    padding-top: 3px;
-  }
-
-  .form-control.lahuta-form__input,
-  .form-select.lahuta-form__input {
-    margin-top: 3px !important;
-    margin-bottom: 20px !important;
-    padding-bottom: 3px !important;
-  }
-
-  .lahuta-form__editor {
-    margin-bottom: 3px;
-  }
-}
-
-#lahuta-event-form {
-  .form-control.is-invalid,
-  .form-control:invalid {
-    background-image: none;
-    padding-right: 0.75rem;
-  }
-
-  .form-select.is-invalid,
-  .form-select:invalid {
-    --bs-form-select-bg-icon: none;
-    padding-right: 2.25rem;
-  }
-}
-
-.lahuta-plugin-settings .form-switch .form-check-input {
-    background-image: var(--bs-form-switch-bg) !important;
-    background-repeat: no-repeat !important;
-    background-size: contain !important;
-    background-position: left center !important;
-}
-
-.lahuta-plugin-settings .form-switch .form-check-input:checked {
-    background-position: right center !important;
-}
-
-.form-table tr td .form-check .form-check-input{
-    margin-top: 0.5rem !important;
-}
-
-.lahuta-plugin-settings{
-  .row{
-    .col-12{
-      p{
-        color: $lahuta_dark !important;
-      }
-    }
-  }
-}
-.lahuta-plugin-settings > form > .row > .col-12 {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.lahuta-settings-section{
-  box-sizing: border-box;
-  flex: 0 0 48%;
-  h5 {
-    display: inline-block;
-    color: $lahuta_dark !important;
-    font-size: 1.0rem !important;
-    border-bottom: 2px solid $lahuta_dark;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-  }
 }
 
 @media (max-width: 782px) {
-  .lahuta-settings-section {
+  .lahuta-admin-container {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0 !important;
+  }
+
+  .lahuta-admin-header {
+    align-items: flex-start;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .lahuta-admin-nav {
     flex-basis: 100%;
   }
-}
-.lahuta-setting-row {
-  display: inline-block;
-  width: 100%;
-  margin-bottom: 0.5rem;
-  margin-top: 0.5rem;
-  position: relative;
-  .lahuta-setting-label, .lahuta-setting-control{
-    width: auto;
-    min-width: 240px;
-    display: inline-block;
-    float: left;
-    margin-right: 10px;
-    margin-left: 6px;
+
+  .lahuta-admin-tabs__content {
+    padding: 20px 0 !important;
   }
-  .lahuta-setting-label{
-    label{
-      font-weight: 400;
-      font-size: 0.875rem;
-      color: $lahuta_dark !important;
+
+  .lahuta-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+
+    h2 {
+      font-size: 1.7rem;
     }
-    
   }
-  .lahuta-setting-control{
-    .form-check{
-      .form-check-input{
-        margin-top: 0.5rem !important;
-      }
+
+  .lahuta-plugin-settings > form > .row > .col-12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lahuta-gallery__menu .nav-pills {
+    gap: 0;
+
+    .nav-link {
+      padding: 9px 10px;
+    }
+  }
+
+  .lahuta-card {
+    padding: 15px;
+
+    &__header {
+      flex-direction: column;
     }
 
-    .lahuta-setting-row-lahuta-contact-extra-content {
-      .lahuta-setting-label,
-      .lahuta-setting-control {
-        display: block;
-        float: none;
-        width: calc(100% - 12px);
-        max-width: 900px;
+    &__actions {
+      justify-content: flex-start;
+    }
+  }
+
+  .lahuta-setting-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+
+    .lahuta-setting-label,
+    .lahuta-setting-control {
+      width: 100%;
+      flex-basis: auto;
+    }
+
+    .lahuta-setting-control {
+      justify-content: flex-start;
+
+      .form-check {
+        justify-content: flex-start;
       }
 
-      .wp-editor-container {
-        border: 1px solid $lahuta-light !important;
+      input[type='text'],
+      input[type='number'],
+      input[type='date'],
+      input[type='url'],
+      input[type='email'],
+      select {
+        max-width: 100%;
       }
-    }
-    select, input[type="text"], input[type="number"], input[type="date"], input[type="url"], input[type="email"], textarea{
-     border: 1px solid $lahuta-light !important;
     }
   }
 }

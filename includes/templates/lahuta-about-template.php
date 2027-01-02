@@ -7,6 +7,16 @@ defined( 'ABSPATH' ) || exit;
 <div class="lahuta-plugin-settings container-fluid">
     <form id="lahuta-about-settings-form">
         <input type="hidden" name="settings_section" value="<?php echo esc_attr( LahutaPluginSettings::ABOUT_SECTION ); ?>">
+        <header class="lahuta-page-header">
+            <div>
+                <h2><?php esc_html_e( 'About', 'lahuta-rest-api' ); ?></h2>
+                <p><?php esc_html_e( 'Manage your artist profile and About page content.', 'lahuta-rest-api' ); ?></p>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <?php esc_html_e( 'Save changes', 'lahuta-rest-api' ); ?>
+            </button>
+        </header>
+        <div id="lahuta-about-settings-message" class="alert d-none mb-3" role="status" aria-live="polite"></div>
         <div class="row">
             <div class="col-12">
                 <?php
@@ -15,16 +25,6 @@ defined( 'ABSPATH' ) || exit;
                 $settings->render_settings_section( LahutaPluginSettings::ABOUT_LABELS_SECTION );
                 $settings->render_settings_section( LahutaPluginSettings::ABOUT_CONTENT_SECTION );
                 ?>
-            </div>
-        </div>
-        <div class="row align-items-center mt-3">
-            <div class="col-auto">
-                <button type="submit" class="btn btn-success">
-                    <?php esc_html_e( 'Save About Settings', 'lahuta-rest-api' ); ?>
-                </button>
-            </div>
-            <div class="col">
-                <div id="lahuta-about-settings-message" class="alert d-none mb-0" role="status" aria-live="polite"></div>
             </div>
         </div>
     </form>

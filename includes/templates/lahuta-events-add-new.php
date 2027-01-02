@@ -56,8 +56,23 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
 
         <div class="col-md-5 lahuta-form-holder">
             <div class="card mb-6 lahuta-card">
-                <h4 class="lahuta-h4" id="lahuta-event-form-title"><?php esc_html_e( 'Add event', 'lahuta-rest-api' ); ?></h4>
                 <form id="lahuta-event-form" class="lahuta-form lahuta-form--content" novalidate>
+                    <header class="lahuta-card__header">
+                        <div class="lahuta-card__heading">
+                            <span class="lahuta-card__icon bi bi-calendar-event" aria-hidden="true"></span>
+                            <div>
+                                <h4 class="lahuta-h4" id="lahuta-event-form-title"><?php esc_html_e( 'Add event', 'lahuta-rest-api' ); ?></h4>
+                                <p><?php esc_html_e( 'Add the event details and its featured image.', 'lahuta-rest-api' ); ?></p>
+                            </div>
+                        </div>
+                        <div class="lahuta-card__actions">
+                            <button type="submit" class="btn btn-primary lahuta-form__input lahuta-form__input--submit" id="lahuta-event-submit">
+                                <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
+                                <span data-event-submit-label><?php esc_html_e( 'Add event', 'lahuta-rest-api' ); ?></span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="lahuta-event-cancel" hidden><?php esc_html_e( 'Cancel edit', 'lahuta-rest-api' ); ?></button>
+                        </div>
+                    </header>
                     <input type="hidden" name="event_id" value="">
                     <div id="lahuta-event-form-message" class="alert d-none" role="alert"></div>
 
@@ -146,13 +161,6 @@ if ( isset( $event_fields['lahuta_event_gallery'] ) ) {
                         </div>
                     <?php endforeach; ?>
 
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-primary lahuta-form__input lahuta-form__input--submit" id="lahuta-event-submit">
-                            <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
-                            <span data-event-submit-label><?php esc_html_e( 'Add event', 'lahuta-rest-api' ); ?></span>
-                        </button>
-                        <button type="button" class="btn btn-secondary" id="lahuta-event-cancel" hidden><?php esc_html_e( 'Cancel edit', 'lahuta-rest-api' ); ?></button>
-                    </div>
                 </form>
             </div>
         </div>

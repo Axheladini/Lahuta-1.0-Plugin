@@ -39,15 +39,36 @@
     </div>
     <div class="col-md-5 lahuta-form-holder">
         <div class="card mb-6 lahuta-card">
-            <h4 class="lahuta-h4"><?php esc_html_e( 'Add / edit gallery category', 'lahuta-rest-api' ); ?></h4>
             <form id="lahuta-gallery-category-form" class="lahuta-form" >
-                    <input type="hidden" id="categoryTermId" value="">
-                    <div class="form-group">
+                <header class="lahuta-card__header">
+                    <div class="lahuta-card__heading">
+                        <span class="lahuta-card__icon bi bi-tags" aria-hidden="true"></span>
+                        <div>
+                            <h4 class="lahuta-h4"><?php esc_html_e( 'Add / edit gallery category', 'lahuta-rest-api' ); ?></h4>
+                            <p><?php esc_html_e( 'Create categories to keep your galleries organized.', 'lahuta-rest-api' ); ?></p>
+                        </div>
+                    </div>
+                    <div class="lahuta-card__actions">
+                        <button type="submit" class="btn btn-primary lahuta-form__input lahuta-form__input--submit" id="lahuta-create-gallery-category"
+                                data-add-label="<?php esc_attr_e( 'Create Category', 'lahuta-rest-api' ); ?>"
+                                data-update-label="<?php esc_attr_e( 'Update Category', 'lahuta-rest-api' ); ?>"
+                                data-loading-label="<?php esc_attr_e( 'Saving category...', 'lahuta-rest-api' ); ?>">
+                            <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
+                            <span class="lahuta-create-gallery-category__label"><?php esc_html_e( 'Create Category', 'lahuta-rest-api' ); ?></span>
+                            <span class="visually-hidden" role="status"><?php esc_html_e( 'Adding category...', 'lahuta-rest-api' ); ?></span>
+                        </button>
+                        <button type="button" class="btn btn-secondary lahuta-form__input lahuta-form__input--delete" id="lahuta-cancel-category-edit" hidden>
+                            <?php esc_html_e( 'Cancel edit', 'lahuta-rest-api' ); ?>
+                        </button>
+                    </div>
+                </header>
+                <input type="hidden" id="categoryTermId" value="">
+                <div class="form-group">
                     <label for="categoryName" class="lahuta-form__label"><?php esc_html_e( 'Category name', 'lahuta-rest-api' ); ?></label>
                     <input type="text" name="categoryName" id="categoryName" class="form-control lahuta-form__input lahuta-form__input--cat" aria-describedby="categoryName">
                     <small id="categoryNameError" class="form-text text-muted lahuta-form__error"><?php esc_html_e( 'Category name is required and must be between 5 and 200 characters.', 'lahuta-rest-api' ); ?></small>
                 </div>
-                    <div class="form-group">
+                <div class="form-group">
                     <label for="categoryDescription" class="lahuta-form__label"><?php esc_html_e( 'Description', 'lahuta-rest-api' ); ?></label>
                     <textarea name="categoryDescription" id="categoryDescription" class="form-control lahuta-form__input lahuta-form__input--desc" rows="3"></textarea>
                     <small id="categoryDescriptionError" class="form-text text-muted lahuta-form__error"><?php esc_html_e( 'Description is required and must not exceed 500 characters.', 'lahuta-rest-api' ); ?></small>
@@ -65,19 +86,6 @@
                             </option>
                         <?php endforeach; ?>
                         </select>
-                </div>
-                <div class="form-group lahuta-category-form__actions pt-4">
-                    <button type="submit" class="btn btn-primary lahuta-form__input lahuta-form__input--submit" id="lahuta-create-gallery-category"
-                            data-add-label="<?php esc_attr_e( 'Create Category', 'lahuta-rest-api' ); ?>"
-                            data-update-label="<?php esc_attr_e( 'Update Category', 'lahuta-rest-api' ); ?>"
-                            data-loading-label="<?php esc_attr_e( 'Saving category...', 'lahuta-rest-api' ); ?>">
-                        <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
-                        <span class="lahuta-create-gallery-category__label"><?php esc_html_e( 'Create Category', 'lahuta-rest-api' ); ?></span>
-                        <span class="visually-hidden" role="status"><?php esc_html_e( 'Adding category...', 'lahuta-rest-api' ); ?></span>
-                    </button>
-                    <button type="button" class="btn btn-secondary lahuta-form__input lahuta-form__input--delete" id="lahuta-cancel-category-edit" hidden>
-                        <?php esc_html_e( 'Cancel edit', 'lahuta-rest-api' ); ?>
-                    </button>
                 </div>
             </form>
         </div>

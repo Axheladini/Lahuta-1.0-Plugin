@@ -6,7 +6,7 @@ The About tab is rendered by `includes/templates/lahuta-about-template.php`. It 
 
 The biography and artist statement use the WordPress rich-text editor and are sanitized with `wp_kses_post()`. Heading fields are translatable by default, can be customized, and fall back to the localized defaults when empty. The artist image accepts JPEG, PNG, GIF, or WebP only and is checked as a real image upload with the WordPress size limit and 64-megapixel limit. The resume uploader accepts PDF only, checks the upload MIME, extension, PDF signature, and upload-size limit, and stores a validated attachment ID. Leaving either upload empty preserves its saved attachment.
 
-`admin/src/js/lahuta-plugin-settings.js` handles About, Contact, and Plugin Settings form saves, synchronizes TinyMCE before submission, includes unchecked switches, and previews About and Contact image selections.
+`admin/src/js/lahuta-plugin-settings.js` handles About, Contact, Home, and Plugin Settings form saves, synchronizes TinyMCE before submission, includes unchecked switches, and previews image selections.
 
 ## Public REST API
 
@@ -94,9 +94,9 @@ Test `/lahuta-about` with no `lang`, with `lang=de`, with another active languag
 
 # Home module
 
-The Home tab is the first admin tab and is rendered by `includes/templates/lahuta-home-template.php`. It has feature switches and a main-media source selector, followed by fields for the heading, short introduction, occupation, image description, and gallery selection. Home values are stored in the existing `lahuta_plugin_settings` option and are saved through the authenticated settings AJAX handler with its nonce and `manage_options` check. Text fields are sanitized and length-limited; rich text is sanitized with `wp_kses_post()`. The gallery selector includes published Lahuta galleries only and rejects IDs that do not resolve to a published gallery.
+The Home tab is the first admin tab and is rendered by `includes/templates/lahuta-home-template.php`. It has feature switches and a main-media source selector, followed by fields for the heading, short introduction, occupation, Home page image, image description, and gallery selection. Home settings, including the Home image attachment ID, are stored in `lahuta_plugin_settings`; the frontend Home page is built from the public REST endpoint rather than WordPress page metadata. Any image saved by the previous page-meta implementation is migrated once into the settings option, and its legacy metadata is removed. Home values are saved through the authenticated settings AJAX handler with its nonce and `manage_options` check. Image uploads use the existing file validation. Text fields are sanitized and length-limited; rich text is sanitized with `wp_kses_post()`. The gallery selector includes published Lahuta galleries only and rejects IDs that do not resolve to a published gallery.
 
-When the Home media source is **Artist image**, the endpoint uses the image configured on the About tab and the Home-specific image description. When it is **Gallery**, it returns the selected published gallery and its published main image. If there are no published galleries, the selector explains that a gallery must be added and published first.
+When the Home media source is **Home page image**, the endpoint uses the Home image attachment ID saved in `lahuta_plugin_settings` and the Home-specific image description. Until a Home image is uploaded, the existing About image remains a backward-compatible fallback. When the source is **Gallery**, it returns the selected published gallery and its published main image. The gallery selector displays its usage hint beneath the control and, if there are no published galleries, explains that one must be added and published first.
 
 `includes/REST/class-home-api.php` registers the public `GET /wp-json/wp/v2/lahuta-home` endpoint. It returns Home feature flags and only returns enabled text content. The optional About teaser uses the saved About biography, returns a plain-text excerpt and provides the About REST endpoint for clients that need the full content. Latest galleries are limited to two published posts; latest events are limited to four published event posts ordered by event date descending. Event results include validated dates and times, status and status label, featured image URL, and permalink. Selected and latest gallery results include their name, publication date and local publication time (`H:i`), status, excerpt, permalink, and main image details. Drafts, private posts, password-protected galleries, and unpublished gallery images are not exposed.
 
@@ -198,3 +198,7 @@ After writing changed values, the handler runs the fixed command `npm run build`
 ## Gallery REST API
 
 The public gallery endpoint in `includes/REST/class-lauhta-galleries-with-images.php` includes only the plugin's intended gallery and image metadata in each `custom_fields` object: gallery category/date and image gallery/date/main-image values. It does not expose arbitrary post metadata.
+
+# Admin interface
+
+The Lahuta admin pages use the existing green and cream palette, with clearer page and section headings, Bootstrap Icons, bordered settings cards, row dividers, and green switches without a checkmark. The main active tab has a slightly darker green background; Gallery and Events sub-tabs stay horizontal with a green underline. Settings save actions and Gallery/Event form actions are positioned at the top of their forms. These changes are limited to the plugin admin UI; settings storage, form IDs, and save handlers remain unchanged. Admin styles are authored in `admin/src/scss/admin.scss` and compiled to `dist/css/style.css`, which the plugin enqueues.

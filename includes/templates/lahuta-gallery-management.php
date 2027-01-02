@@ -1,4 +1,9 @@
-
+<header class="lahuta-page-header">
+    <div>
+        <h2><?php esc_html_e( 'Gallery', 'lahuta-rest-api' ); ?></h2>
+        <p><?php esc_html_e( 'Create and organize your galleries and categories.', 'lahuta-rest-api' ); ?></p>
+    </div>
+</header>
 <div class="lahuta-gallery">
     <div class="lahuta-gallery__menu">
         <div
@@ -68,7 +73,13 @@
             aria-labelledby="gallery-categories-tab"
             tabindex="0"
             >
-            <h4 class="lahuta-h4"><?php esc_html_e( 'Manage your gallery categories.', 'lahuta-rest-api' ); ?></h4>
+            <header class="lahuta-card__heading lahuta-card__heading--standalone">
+                <span class="lahuta-card__icon bi bi-tags" aria-hidden="true"></span>
+                <div>
+                    <h4 class="lahuta-h4"><?php esc_html_e( 'Gallery Categories', 'lahuta-rest-api' ); ?></h4>
+                    <p><?php esc_html_e( 'Organize galleries into categories.', 'lahuta-rest-api' ); ?></p>
+                </div>
+            </header>
 
             <!-- Include the gallery category management template --> 
             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-gallery-category-management.php'; ?>

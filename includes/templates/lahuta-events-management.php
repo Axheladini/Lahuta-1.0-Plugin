@@ -5,6 +5,12 @@ use LahutaRestAPI\Admin\LahutaPluginSettings;
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<header class="lahuta-page-header">
+    <div>
+        <h2><?php esc_html_e( 'Events', 'lahuta-rest-api' ); ?></h2>
+        <p><?php esc_html_e( 'Create and manage your events and event settings.', 'lahuta-rest-api' ); ?></p>
+    </div>
+</header>
 <div class="lahuta-gallery">
     <div class="lahuta-gallery__menu">
         <div
@@ -51,7 +57,6 @@ defined( 'ABSPATH' ) || exit;
             aria-labelledby="lahuta-manage-events-tab"
             tabindex="0"
             >
-            <h4 class="lahuta-h4"><?php esc_html_e( 'Events Management', 'lahuta-rest-api' ); ?></h4>
             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-events-add-new.php'; ?>
         </div>
 
@@ -65,20 +70,16 @@ defined( 'ABSPATH' ) || exit;
             <div class="lahuta-plugin-settings container-fluid">
                 <form id="lahuta-event-settings-form">
                     <input type="hidden" name="settings_section" value="<?php echo esc_attr( LahutaPluginSettings::EVENT_SECTION ); ?>">
+                    <div class="lahuta-form-toolbar">
+                        <button type="submit" class="btn btn-success"><?php esc_html_e( 'Save changes', 'lahuta-rest-api' ); ?></button>
+                    </div>
+                    <div id="lahuta-event-settings-message" class="alert d-none mb-3" role="status" aria-live="polite"></div>
                     <div class="row">
                         <div class="col-12">
                             <?php
                              $settings = new LahutaPluginSettings();
                              $settings->render_settings_section( LahutaPluginSettings::EVENT_SECTION );
                             ?>
-                        </div>
-                    </div>
-                    <div class="row align-items-center mt-3">
-                        <div class="col-auto">
-                            <button type="submit" class="btn btn-success"><?php esc_html_e( 'Save Settings', 'lahuta-rest-api' ); ?></button>
-                        </div>
-                        <div class="col">
-                            <div id="lahuta-event-settings-message" class="alert d-none mb-0" role="status" aria-live="polite"></div>
                         </div>
                     </div>
                 </form>

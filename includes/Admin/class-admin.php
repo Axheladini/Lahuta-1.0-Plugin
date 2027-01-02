@@ -118,7 +118,8 @@ class LahutaAdmin {
         ?>
 
         <div class="container-sm lahuta-admin-container">
-            <h3 class="lahuta-logo-title"><?php esc_html_e( 'Lahuta.', 'lahuta-rest-api' ); ?></h3>
+            <header class="lahuta-admin-header">
+                <h3 class="lahuta-logo-title"><?php esc_html_e( 'Lahuta.', 'lahuta-rest-api' ); ?></h3>
                     <ul class="nav nav-tabs lahuta-admin-nav" id="myTabs" role="tablist">
                         <li class="nav-item lahuta-admin-nav__item" role="presentation">
                             <button class="nav-link active"
@@ -205,6 +206,7 @@ class LahutaAdmin {
                             </button>
                         </li>
                     </ul>
+            </header>
                     <div class="tab-content lahuta-admin-tabs">
                         <div class="tab-pane fade show active lahuta-admin-tabs__content" id="tab1" role="tabpanel" aria-labelledby="home-tab">
                             <?php include LAHUTA_PLUGIN_DIR . 'includes/templates/lahuta-home-template.php'; ?>
@@ -251,8 +253,12 @@ class LahutaAdmin {
                         <div class="tab-pane fade lahuta-admin-tabs__content"
                             id="tab6" role="tabpanel"
                             aria-labelledby="shop-tab">
-                            <h4><?php esc_html_e( 'Shop', 'lahuta-rest-api' ); ?></h4>
-                            <p><?php esc_html_e( 'Manage your shop settings.', 'lahuta-rest-api' ); ?></p>
+                            <header class="lahuta-page-header">
+                                <div>
+                                    <h2><?php esc_html_e( 'Shop', 'lahuta-rest-api' ); ?></h2>
+                                    <p><?php esc_html_e( 'Manage your shop settings.', 'lahuta-rest-api' ); ?></p>
+                                </div>
+                            </header>
                         </div>
                     </div>  
 

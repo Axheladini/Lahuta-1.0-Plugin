@@ -16,7 +16,7 @@
         $forms.on('submit', handleSettingsSubmit);
         $forms.on(
             'change',
-            '[data-contact-page-image-input], [data-about-image-input]',
+            '[data-contact-page-image-input], [data-about-image-input], [data-home-image-input]',
             handleContactPageImageChange
         );
 
@@ -92,7 +92,9 @@
             const $input = $(this);
             const previewSelector = $input.is('[data-about-image-input]')
                 ? '[data-about-image-preview]'
-                : '[data-contact-page-image-preview]';
+                : $input.is('[data-home-image-input]')
+                    ? '[data-home-image-preview]'
+                    : '[data-contact-page-image-preview]';
             const $preview = $input.siblings(previewSelector);
             if (!$preview.length) {
                 return;
@@ -117,6 +119,10 @@
 
         function updateHomeMediaFields() {
             const isImageSource = $('#lahuta-home-media-source').val() === 'image';
+            $('#lahuta-home-main-image')
+                .closest('.lahuta-setting-row')
+                .toggle(isImageSource);
+            $('#lahuta-home-main-image').prop('disabled', !isImageSource);
             $('#lahuta-home-image-description')
                 .closest('.lahuta-setting-row')
                 .toggle(isImageSource);

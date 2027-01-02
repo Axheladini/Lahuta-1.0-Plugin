@@ -14,9 +14,9 @@
  * @package LahutaRestAPI
  */
 
-if (!defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) { exit; }
+
+
 
 define('LAHUTA_API_VERSION', '1.0.0');
 define('LAHUTA_API_NAMESPACE', 'LahutaRestAPI');

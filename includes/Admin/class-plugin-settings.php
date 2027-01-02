@@ -61,10 +61,14 @@ final class LahutaPluginSettings {
     private const CONTACT_FORM_ENABLED_FIELD = 'lahuta-contact-form-enabled';
     private const CONTACT_PHONE_ENABLED_FIELD = 'lahuta-contact-phone-enabled';
     private const CONTACT_PHONE_FIELD = 'lahuta-contact-phone';
-    // Home settings share the lahuta_plugin_settings option and are grouped for the Home tab.
+    // Home controls and uploaded media use the shared settings option.
     private const HOME_OCCUPATION_ENABLED_FIELD = 'lahuta-home-occupation-enabled';
     private const HOME_INTRODUCTION_ENABLED_FIELD = 'lahuta-home-introduction-enabled';
     private const HOME_MEDIA_SOURCE_FIELD = 'lahuta-home-media-source';
+    private const HOME_IMAGE_FIELD = 'lahuta-home-main-image';
+    private const HOME_IMAGE_MIGRATION_OPTION = 'lahuta_home_image_meta_migrated';
+    private const LEGACY_HOME_PAGE_FIELD = 'lahuta-home-page';
+    private const LEGACY_HOME_IMAGE_META_KEY = '_lahuta_home_main_image';
     private const HOME_ABOUT_ENABLED_FIELD = 'lahuta-home-about-enabled';
     private const HOME_GALLERIES_ENABLED_FIELD = 'lahuta-home-galleries-enabled';
     private const HOME_EVENTS_ENABLED_FIELD = 'lahuta-home-events-enabled';
@@ -225,9 +229,41 @@ final class LahutaPluginSettings {
 
     public function register(): void {
 
+        add_action( 'init', array( $this, 'migrate_legacy_home_image_meta' ), 20 );
         add_action( 'admin_init', array( $this, 'register_settings' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
         add_action( 'wp_ajax_' . self::AJAX_ACTION, array( $this, 'ajax_save_settings' ) );
+    }
+
+    public function migrate_legacy_home_image_meta(): void {
+
+        if ( get_option( self::HOME_IMAGE_MIGRATION_OPTION, false ) ) {
+            return;
+        }
+
+        $options = self::get_saved_options();
+        $legacy_page_id = absint( $options[ self::LEGACY_HOME_PAGE_FIELD ] ?? 0 );
+        $image_id = self::get_home_image_id( $options[ self::HOME_IMAGE_FIELD ] ?? 0 );
+        $options_changed = false;
+        if ( ! $image_id && $legacy_page_id ) {
+            $image_id = self::get_home_image_id(
+                get_post_meta( $legacy_page_id, self::LEGACY_HOME_IMAGE_META_KEY, true )
+            );
+            if ( $image_id ) {
+                $options[ self::HOME_IMAGE_FIELD ] = $image_id;
+                $options_changed = true;
+            }
+        }
+
+        if ( array_key_exists( self::LEGACY_HOME_PAGE_FIELD, $options ) ) {
+            unset( $options[ self::LEGACY_HOME_PAGE_FIELD ] );
+            $options_changed = true;
+        }
+        if ( $options_changed ) {
+            update_option( self::OPTION_NAME, $options );
+        }
+        delete_post_meta_by_key( self::LEGACY_HOME_IMAGE_META_KEY );
+        update_option( self::HOME_IMAGE_MIGRATION_OPTION, true );
     }
 
     public function register_settings(): void {
@@ -377,12 +413,16 @@ final class LahutaPluginSettings {
         }
 
         if ( 'image' === $field['type'] ) {
-            $input_attribute = self::ABOUT_IMAGE_FIELD === $field_id
-                ? 'data-about-image-input'
-                : 'data-contact-page-image-input';
-            $preview_attribute = self::ABOUT_IMAGE_FIELD === $field_id
-                ? 'data-about-image-preview'
-                : 'data-contact-page-image-preview';
+            if ( self::HOME_IMAGE_FIELD === $field_id ) {
+                $input_attribute = 'data-home-image-input';
+                $preview_attribute = 'data-home-image-preview';
+            } elseif ( self::ABOUT_IMAGE_FIELD === $field_id ) {
+                $input_attribute = 'data-about-image-input';
+                $preview_attribute = 'data-about-image-preview';
+            } else {
+                $input_attribute = 'data-contact-page-image-input';
+                $preview_attribute = 'data-contact-page-image-preview';
+            }
             printf(
                 '<input class="regular-text" type="file" id="%1$s" name="%2$s" accept="image/jpeg,image/png,image/gif,image/webp" %3$s>',
                 esc_attr( $field_id ),
@@ -390,9 +430,16 @@ final class LahutaPluginSettings {
                 esc_attr( $input_attribute )
             );
 
-            $attachment_id = self::ABOUT_IMAGE_FIELD === $field_id
-                ? self::get_about_image_id( $value )
-                : self::get_contact_page_image_id( $value );
+            if ( self::HOME_IMAGE_FIELD === $field_id ) {
+                $attachment_id = self::get_home_image_id( $value );
+                if ( ! $attachment_id ) {
+                    $attachment_id = self::get_about_image_id( $options[ self::ABOUT_IMAGE_FIELD ] ?? 0 );
+                }
+            } else {
+                $attachment_id = self::ABOUT_IMAGE_FIELD === $field_id
+                    ? self::get_about_image_id( $value )
+                    : self::get_contact_page_image_id( $value );
+            }
             $preview_url = $attachment_id
                 ? wp_get_attachment_image_url( $attachment_id, 'medium' )
                 : false;
@@ -465,15 +512,32 @@ final class LahutaPluginSettings {
             return;
         }
 
+        $section_icons = array(
+            self::HOME_FEATURES_SECTION         => 'bi bi-house-gear',
+            self::HOME_CONTENT_SECTION         => 'bi bi-house',
+            self::CONTACT_FEATURES_SECTION     => 'bi bi-toggles',
+            self::CONTACT_PAGE_SECTION         => 'bi bi-person-lines-fill',
+            self::ABOUT_FEATURES_SECTION       => 'bi bi-toggles',
+            self::ABOUT_LABELS_SECTION         => 'bi bi-type',
+            self::ABOUT_CONTENT_SECTION        => 'bi bi-person-vcard',
+            self::GALLERY_SECTION              => 'bi bi-images',
+            self::EVENT_SECTION                => 'bi bi-calendar-event',
+            self::SOCIAL_SECTION               => 'bi bi-share',
+            self::CONTACT_SECTION              => 'bi bi-share',
+            self::FRONTEND_STYLING_SECTION     => 'bi bi-palette',
+        );
+
         printf(
-            '<section class="lahuta-settings-section lahuta-settings-section-%1$s"><h5>%2$s</h5>',
+            '<section class="lahuta-settings-section lahuta-settings-section-%1$s"><header class="lahuta-settings-section__header"><span class="lahuta-settings-section__icon %2$s" aria-hidden="true"></span><div><h5>%3$s</h5>',
             esc_attr( sanitize_html_class( $section_id ) ),
+            esc_attr( $section_icons[ $section_id ] ?? 'bi bi-sliders' ),
             esc_html( $section['title'] )
         );
 
         if ( ! empty( $section['description'] ) ) {
             printf( '<p class="lahuta-settings-section-description">%s</p>', esc_html( $section['description'] ) );
         }
+        echo '</div></header>';
 
         $rendered_fields = 0;
         $options         = self::get_saved_options();
@@ -537,9 +601,13 @@ final class LahutaPluginSettings {
 
             if ( 'image' === $type ) {
                 $image_value = $input[ $field_id ] ?? self::get_saved_options()[ $field_id ] ?? 0;
-                $sanitized[ $field_id ] = self::ABOUT_IMAGE_FIELD === $field_id
-                    ? self::get_about_image_id( $image_value )
-                    : self::get_contact_page_image_id( $image_value );
+                if ( self::HOME_IMAGE_FIELD === $field_id ) {
+                    $sanitized[ $field_id ] = self::get_home_image_id( $image_value );
+                } elseif ( self::ABOUT_IMAGE_FIELD === $field_id ) {
+                    $sanitized[ $field_id ] = self::get_about_image_id( $image_value );
+                } else {
+                    $sanitized[ $field_id ] = self::get_contact_page_image_id( $image_value );
+                }
                 continue;
             }
 
@@ -948,6 +1016,19 @@ final class LahutaPluginSettings {
             }
             if ( null !== $uploaded_resume_id ) {
                 $sanitized[ self::ABOUT_RESUME_FIELD ] = $uploaded_resume_id;
+            }
+        }
+
+        if ( self::HOME_SECTION === $section_id ) {
+            $uploaded_image_id = $this->upload_home_image();
+            if ( is_wp_error( $uploaded_image_id ) ) {
+                wp_send_json_error(
+                    array( 'message' => $uploaded_image_id->get_error_message() ),
+                    400
+                );
+            }
+            if ( null !== $uploaded_image_id ) {
+                $sanitized[ self::HOME_IMAGE_FIELD ] = $uploaded_image_id;
             }
         }
 
@@ -1387,7 +1468,10 @@ final class LahutaPluginSettings {
             ? $media_source
             : 'image';
 
-        $image_id = self::get_about_image_id( $options[ self::ABOUT_IMAGE_FIELD ] ?? 0 );
+        $image_id = self::get_home_image_id( $options[ self::HOME_IMAGE_FIELD ] ?? 0 );
+        if ( ! $image_id ) {
+            $image_id = self::get_about_image_id( $options[ self::ABOUT_IMAGE_FIELD ] ?? 0 );
+        }
         $image_url = '';
         $image_description = $options[ self::HOME_IMAGE_DESCRIPTION_FIELD ] ?? '';
         $image_description = is_string( $image_description ) ? sanitize_text_field( $image_description ) : '';
@@ -1512,7 +1596,15 @@ final class LahutaPluginSettings {
         );
     }
 
-    private function upload_image( string $field_id, string $error_prefix, string $image_label ): int|\WP_Error|null {
+    private function upload_home_image(): int|\WP_Error|null {
+        return $this->upload_image(
+            self::HOME_IMAGE_FIELD,
+            'home_image',
+            __( 'Home page image', 'lahuta-rest-api' )
+        );
+    }
+
+    private function upload_image( string $field_id, string $error_prefix, string $image_label, int $parent_post_id = 0 ): int|\WP_Error|null {
         $file = $_FILES[ $field_id ] ?? null;
         if ( null === $file || ( is_array( $file ) && UPLOAD_ERR_NO_FILE === ( $file['error'] ?? null ) ) ) {
             return null;
@@ -1583,7 +1675,7 @@ final class LahutaPluginSettings {
 
         $attachment_id = media_handle_upload(
             $field_id,
-            0,
+            $parent_post_id,
             array(),
             array(
                 'test_form' => false,
@@ -1604,9 +1696,13 @@ final class LahutaPluginSettings {
             );
         }
 
-        $attachment_id = self::ABOUT_IMAGE_FIELD === $field_id
-            ? self::get_about_image_id( $attachment_id )
-            : self::get_contact_page_image_id( $attachment_id );
+        if ( self::ABOUT_IMAGE_FIELD === $field_id ) {
+            $attachment_id = self::get_about_image_id( $attachment_id );
+        } elseif ( self::HOME_IMAGE_FIELD === $field_id ) {
+            $attachment_id = self::get_home_image_id( $attachment_id );
+        } else {
+            $attachment_id = self::get_contact_page_image_id( $attachment_id );
+        }
         if ( ! $attachment_id ) {
             return new \WP_Error(
                 'invalid_' . $error_prefix,
@@ -1618,6 +1714,15 @@ final class LahutaPluginSettings {
     }
 
     private static function get_about_image_id( $value ): int {
+        if ( ! is_scalar( $value ) ) {
+            return 0;
+        }
+
+        $attachment_id = absint( $value );
+        return $attachment_id && wp_attachment_is_image( $attachment_id ) ? $attachment_id : 0;
+    }
+
+    private static function get_home_image_id( $value ): int {
         if ( ! is_scalar( $value ) ) {
             return 0;
         }
@@ -1758,7 +1863,7 @@ final class LahutaPluginSettings {
                 'default' => 'image',
                 'section' => self::HOME_FEATURES_SECTION,
                 'options' => array(
-                    'image'   => __( 'Artist image', 'lahuta-rest-api' ),
+                    'image'   => __( 'Home page image', 'lahuta-rest-api' ),
                     'gallery' => __( 'Gallery', 'lahuta-rest-api' ),
                 ),
             ),
@@ -1814,6 +1919,13 @@ final class LahutaPluginSettings {
                     'maxlength'   => self::HOME_OCCUPATION_MAX_LENGTH,
                     'placeholder' => __( 'Painting & mixed media', 'lahuta-rest-api' ),
                 ),
+            ),
+            self::HOME_IMAGE_FIELD => array(
+                'label'       => __( 'Home page main image', 'lahuta-rest-api' ),
+                'type'        => 'image',
+                'default'     => 0,
+                'section'     => self::HOME_CONTENT_SECTION,
+                'description' => __( 'Upload a Home-specific image. Until then, the existing About artist image remains in use.', 'lahuta-rest-api' ),
             ),
             self::HOME_IMAGE_DESCRIPTION_FIELD => array(
                 'label'      => __( 'Home page image description', 'lahuta-rest-api' ),
